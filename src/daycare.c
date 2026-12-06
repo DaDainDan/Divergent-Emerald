@@ -29,6 +29,7 @@
 #include "constants/moves.h"
 #include "constants/party_menu.h"
 #include "constants/region_map_sections.h"
+#include "randomizer.h"
 
 #define IS_DITTO(species) (gSpeciesInfo[species].eggGroups[0] == EGG_GROUP_DITTO || gSpeciesInfo[species].eggGroups[1] == EGG_GROUP_DITTO)
 
@@ -822,9 +823,9 @@ static void GiveParentSharedLevelUpMoves(struct Pokemon *egg, enum Move *fatherM
     {
         if (sharedMoves[i] == MOVE_NONE)
             break;
-        for (j = 0; levelupLearnset[j].move != LEVEL_UP_MOVE_END; i++)
+        for (j = 0; levelupLearnset[j].move != LEVEL_UP_MOVE_END; j++)
         {
-            if (sharedMoves[i] == levelupLearnset[j].move)
+            if (sharedMoves[i] == RandomizeMove(species, levelupLearnset[j].move, levelupLearnset[j].level))
             {
                 ADD_OR_REPLACE_MOVE(sharedMoves[i])
                 break;
@@ -854,7 +855,8 @@ static void GiveMoveIfParentHeldItem(struct Pokemon *egg, struct BoxPokemon *fat
             && (motherItem == sBreedingSpecialMoveItemTable[i].item ||
                 fatherItem == sBreedingSpecialMoveItemTable[i].item))
         {
-            ADD_OR_REPLACE_MOVE(sBreedingSpecialMoveItemTable[i].move)
+            enum Move move = RandomizeMove(species, sBreedingSpecialMoveItemTable[i].move, 0);
+            ADD_OR_REPLACE_MOVE(move)
         }
     }
 }

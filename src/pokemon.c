@@ -77,6 +77,7 @@
 #include "constants/trainers.h"
 #include "constants/union_room.h"
 #include "constants/weather.h"
+#include "randomizer.h"
 
 extern enum Item gSpecialVar_ItemId;
 
@@ -1797,6 +1798,7 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
     {
         s32 j;
         bool32 alreadyKnown = FALSE;
+        enum Move move = RandomizeMove(species, learnset[i].move, learnset[i].level);
 
         if (learnset[i].level > level)
             break;
@@ -1805,7 +1807,7 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
 
         for (j = 0; j < addedMoves; j++)
         {
-            if (moves[j] == learnset[i].move)
+            if (moves[j] == move)
             {
                 alreadyKnown = TRUE;
                 break;
@@ -1816,14 +1818,14 @@ void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon) //Credit: AsparagusEdua
         {
             if (addedMoves < MAX_MON_MOVES)
             {
-                moves[addedMoves] = learnset[i].move;
+                moves[addedMoves] = move;
                 addedMoves++;
             }
             else
             {
                 for (j = 0; j < MAX_MON_MOVES - 1; j++)
                     moves[j] = moves[j + 1];
-                moves[MAX_MON_MOVES - 1] = learnset[i].move;
+                moves[MAX_MON_MOVES - 1] = move;
             }
         }
     }
@@ -1850,6 +1852,7 @@ void GiveBoxMonDefaultMove(struct BoxPokemon *boxMon, u32 slot)
     {
         s32 j;
         bool32 alreadyKnown = FALSE;
+        enum Move learnsetMove = RandomizeMove(species, learnset[i].move, learnset[i].level);
 
         if (learnset[i].level > level)
             break;
@@ -1858,14 +1861,14 @@ void GiveBoxMonDefaultMove(struct BoxPokemon *boxMon, u32 slot)
 
         for (j = 0; j < slot; j++)
         {
-            if (GetBoxMonData(boxMon, MON_DATA_MOVE1 + j) == learnset[i].move)
+            if (GetBoxMonData(boxMon, MON_DATA_MOVE1 + j) == learnsetMove)
             {
                 alreadyKnown = TRUE;
                 break;
             }
         }
         if (!alreadyKnown)
-            move = learnset[i].move;
+            move = learnsetMove;
     }
 
     SetBoxMonData(boxMon, MON_DATA_MOVE1 + slot, &move);
@@ -1919,7 +1922,7 @@ enum Move MonTryLearningNewMoveAtLevel(struct Pokemon *mon, bool32 firstMove, u3
 
     if (learnset[sLearningMoveTableID].level == level)
     {
-        gMoveToLearn = learnset[sLearningMoveTableID].move;
+        gMoveToLearn = RandomizeMove(species, learnset[sLearningMoveTableID].move, level);
         sLearningMoveTableID++;
         retVal = GiveMoveToMon(mon, gMoveToLearn);
     }
@@ -2622,8 +2625,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }
                 else if (substruct0->teraType == TYPE_NONE) // Tera Type hasn't been modified so we can just use the personality
                 {
-                    const enum Type *types = gSpeciesInfo[substruct0->species].types;
-                    retVal = (boxMon->personality & 0x1) == 0 ? types[0] : types[1];
+                    retVal = GetSpeciesType(substruct0->species, boxMon->personality & 0x1);
                 }
                 else
                 {
@@ -3313,7 +3315,7 @@ enum Ability GetAbilityBySpecies(enum Species species, u8 abilityNum)
         gLastUsedAbility = GetSpeciesAbility(species, i);
     }
 
-    return gLastUsedAbility;
+    return RandomizeAbility(species, gLastUsedAbility);
 }
 
 enum Ability GetMonAbility(struct Pokemon *mon)
@@ -3426,7 +3428,7 @@ u32 GetSpeciesWeight(enum Species species)
 
 enum Type GetSpeciesType(enum Species species, u8 slot)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].types[slot];
+    return RandomizeSpeciesType(SanitizeSpeciesId(species), slot);
 }
 
 bool32 IsSpeciesAirborne(enum Species species)
@@ -3454,34 +3456,49 @@ enum Ability GetSpeciesAbility(enum Species species, u8 slot)
     return gSpeciesInfo[SanitizeSpeciesId(species)].abilities[slot];
 }
 
+enum BattleFrontierTiers GetSpeciesTier(enum Species species)
+{
+    return gSpeciesInfo[SanitizeSpeciesId(species)].monTier;
+}
+
+u32 GetSpeciesExpYield(enum Species species)
+{
+    const struct SpeciesInfo *speciesInfo = &gSpeciesInfo[SanitizeSpeciesId(species)];
+    u32 yield = (8 + speciesInfo->expYieldModifier)
+               * (GetSpeciesBaseStatTotal(species)
+               * (GetSpeciesTier(species) + 1) + 11 * GetSpeciesBaseHP(species));
+
+    return (yield + 88) / 176 + 25;
+}
+
 u32 GetSpeciesBaseHP(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseHP;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_HP);
 }
 
 u32 GetSpeciesBaseAttack(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseAttack;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_ATK);
 }
 
 u32 GetSpeciesBaseDefense(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseDefense;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_DEF);
 }
 
 u32 GetSpeciesBaseSpAttack(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpAttack;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_SPATK);
 }
 
 u32 GetSpeciesBaseSpDefense(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpDefense;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_SPDEF);
 }
 
 u32 GetSpeciesBaseSpeed(enum Species species)
 {
-    return gSpeciesInfo[SanitizeSpeciesId(species)].baseSpeed;
+    return RandomizeSpeciesBaseStat(SanitizeSpeciesId(species), STAT_SPEED);
 }
 
 u32 GetSpeciesBaseStat(enum Species species, u32 statIndex)
@@ -6511,7 +6528,7 @@ u16 MonTryLearningNewMoveEvolution(struct Pokemon *mon, bool8 firstMove)
         while ((learnset[sLearningMoveTableID].level == 0 || learnset[sLearningMoveTableID].level == level)
              && !(P_EVOLUTION_LEVEL_1_LEARN >= GEN_8 && learnset[sLearningMoveTableID].level == 1))
         {
-            gMoveToLearn = learnset[sLearningMoveTableID].move;
+            gMoveToLearn = RandomizeMove(species, learnset[sLearningMoveTableID].move, learnset[sLearningMoveTableID].level);
             sLearningMoveTableID++;
             return GiveMoveToMon(mon, gMoveToLearn);
         }
@@ -6950,8 +6967,7 @@ bool32 IsSpeciesForeignRegionalForm(enum Species species, enum Region currentReg
 
 enum Type GetTeraTypeFromPersonality(struct Pokemon *mon)
 {
-    const u8 *types = gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].types;
-    return (GetMonData(mon, MON_DATA_PERSONALITY) & 0x1) == 0 ? types[0] : types[1];
+    return GetSpeciesType(GetMonData(mon, MON_DATA_SPECIES), GetMonData(mon, MON_DATA_PERSONALITY) & 0x1);
 }
 
 struct Pokemon *GetSavedPlayerPartyMon(u32 index)
@@ -6971,8 +6987,8 @@ void SavePlayerPartyMon(u32 index, struct Pokemon *mon)
 
 bool32 IsSpeciesOfType(enum Species species, enum Type type)
 {
-    if (gSpeciesInfo[species].types[0] == type
-     || gSpeciesInfo[species].types[1] == type)
+    if (GetSpeciesType(species, 0) == type
+     || GetSpeciesType(species, 1) == type)
         return TRUE;
     return FALSE;
 }

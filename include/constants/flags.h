@@ -1526,19 +1526,19 @@
 #define FLAG_ACTIVATE_SEEKER                        (SYSTEM_FLAGS + 0x8F) // Unused Flag
 #define FLAG_FORCED_SHINY                           (SYSTEM_FLAGS + 0x90) // Unused Flag
 #define FLAG_ACTIVATE_EXP_SHARE                     (SYSTEM_FLAGS + 0x91) // Unused Flag
-#define FLAG_UNUSED_0x8F2                           (SYSTEM_FLAGS + 0x92) // Unused Flag
-#define FLAG_UNUSED_0x8F3                           (SYSTEM_FLAGS + 0x93) // Unused Flag
-#define FLAG_UNUSED_0x8F4                           (SYSTEM_FLAGS + 0x94) // Unused Flag
-#define FLAG_UNUSED_0x8F5                           (SYSTEM_FLAGS + 0x95) // Unused Flag
-#define FLAG_UNUSED_0x8F6                           (SYSTEM_FLAGS + 0x96) // Unused Flag
-#define FLAG_UNUSED_0x8F7                           (SYSTEM_FLAGS + 0x97) // Unused Flag
-#define FLAG_UNUSED_0x8F8                           (SYSTEM_FLAGS + 0x98) // Unused Flag
-#define FLAG_UNUSED_0x8F9                           (SYSTEM_FLAGS + 0x99) // Unused Flag
-#define FLAG_UNUSED_0x8FA                           (SYSTEM_FLAGS + 0x9A) // Unused Flag
-#define FLAG_UNUSED_0x8FB                           (SYSTEM_FLAGS + 0x9B) // Unused Flag
-#define FLAG_UNUSED_0x8FC                           (SYSTEM_FLAGS + 0x9C) // Unused Flag
+#define FLAG_RANDOM_WILD_MONS                       (SYSTEM_FLAGS + 0x92)
+#define FLAG_RANDOM_FIELD_ITEMS                     (SYSTEM_FLAGS + 0x93)
+#define FLAG_RANDOM_TRAINER_MONS                    (SYSTEM_FLAGS + 0x94)
+#define FLAG_RANDOM_STATIC_MONS                     (SYSTEM_FLAGS + 0x95)
+#define FLAG_RANDOM_STARTER_MONS                    (SYSTEM_FLAGS + 0x96)
+#define FLAG_RANDOM_LEARNSETS                       (SYSTEM_FLAGS + 0x97)
+#define FLAG_RANDOM_ABILITIES                       (SYSTEM_FLAGS + 0x98)
+#define FLAG_RANDOM_TYPES                           (SYSTEM_FLAGS + 0x99)
+#define FLAG_RANDOM_BASE_STATS                      (SYSTEM_FLAGS + 0x9A)
+#define FLAG_RANDOM_WILD_ONE_TO_ONE                 (SYSTEM_FLAGS + 0x9B)
+#define FLAG_RANDOM_LEARNSET_BIAS                   (SYSTEM_FLAGS + 0x9C)
 #define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
-#define FLAG_UNUSED_0x8FE                           (SYSTEM_FLAGS + 0x9E) // Unused Flag
+#define FLAG_RANDOM_STARTER_THREE_STAGE             (SYSTEM_FLAGS + 0x9E)
 #define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
 #define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag
 #define FLAG_UNUSED_0x901                           (SYSTEM_FLAGS + 0xA1) // Unused Flag

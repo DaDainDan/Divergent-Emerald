@@ -13,6 +13,7 @@
 #include "pokedex.h"
 #include "pokedex_area_screen.h"
 #include "regions.h"
+#include "randomizer.h"
 #include "region_map.h"
 #include "roamer.h"
 #include "rtc.h"
@@ -121,8 +122,8 @@ static void BuildAreaGlowTilemap(void);
 static void SetAreaHasMon(u16, u16);
 static void SetSpecialMapHasMon(u16, u16);
 static mapsec_u16_t GetRegionMapSectionId(u8, u8);
-static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species);
-static bool8 MonListHasSpecies(const struct WildPokemonInfo *, enum Species, u16);
+static bool8 MapHasSpecies(const struct WildEncounterTypes *, u32, enum Species, u8 mapGroup, u8 mapNum);
+static bool8 MonListHasSpecies(const struct WildEncounterTypes *, enum Species, enum WildPokemonArea, u8 mapGroup, u8 mapNum);
 static void DoAreaGlow(void);
 static void Task_ShowPokedexAreaScreen(u8 taskId);
 static void Task_UpdatePokedexAreaScreen(u8 taskId);
@@ -352,7 +353,8 @@ static void FindMapsWithMon(enum Species species)
                 time = TIME_NIGHT;
         }
 
-        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[time], headerSectionId, species))
+        if (MapHasSpecies(&gWildMonHeaders[i].encounterTypes[time], headerSectionId, species,
+                          gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum))
         {
             switch (gWildMonHeaders[i].mapGroup)
             {
@@ -441,7 +443,7 @@ static mapsec_u16_t GetRegionMapSectionId(u8 mapGroup, u8 mapNum)
     return Overworld_GetMapHeaderByGroupAndId(mapGroup, mapNum)->regionMapSectionId;
 }
 
-static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSectionId, enum Species species)
+static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSectionId, enum Species species, u8 mapGroup, u8 mapNum)
 {
     // If this is a header for Altering Cave, skip it if it's not the current Altering Cave encounter set
     if (headerSectionId == MAPSEC_ALTERING_CAVE)
@@ -451,32 +453,51 @@ static bool8 MapHasSpecies(const struct WildEncounterTypes *info, u32 headerSect
             return FALSE;
     }
 
-    if (MonListHasSpecies(info->landMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(info, species, WILD_AREA_LAND, mapGroup, mapNum))
         return TRUE;
-    if (MonListHasSpecies(info->waterMonsInfo, species, NUM_WATER_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(info, species, WILD_AREA_WATER, mapGroup, mapNum))
         return TRUE;
-// When searching the fishing encounters, this incorrectly uses the size of the land encounters.
-// As a result it's reading out of bounds of the fishing encounters tables.
-#ifdef BUGFIX
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_FISHING_MONS_ENCOUNTER_SLOTS))
-#else
-    if (MonListHasSpecies(info->fishingMonsInfo, species, NUM_LAND_MONS_ENCOUNTER_SLOTS))
-#endif
+    if (MonListHasSpecies(info, species, WILD_AREA_FISHING, mapGroup, mapNum))
         return TRUE;
-    if (MonListHasSpecies(info->rockSmashMonsInfo, species, NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS))
+    if (MonListHasSpecies(info, species, WILD_AREA_ROCKS, mapGroup, mapNum))
         return TRUE;
     return FALSE;
 }
 
-static bool8 MonListHasSpecies(const struct WildPokemonInfo *info, enum Species species, u16 size)
+static bool8 MonListHasSpecies(const struct WildEncounterTypes *info, enum Species species, enum WildPokemonArea area, u8 mapGroup, u8 mapNum)
 {
-    u16 i;
-    if (info != NULL)
+    u16 i, size;
+    const struct WildPokemonInfo *wildMonInfo;
+
+    switch(area){
+        case WILD_AREA_WATER:
+            wildMonInfo = info->waterMonsInfo;
+            size = NUM_WATER_MONS_ENCOUNTER_SLOTS;
+            break;
+        case WILD_AREA_ROCKS:
+            wildMonInfo = info->rockSmashMonsInfo;
+            size = NUM_ROCK_SMASH_MONS_ENCOUNTER_SLOTS;
+            break;
+        case WILD_AREA_FISHING:
+            wildMonInfo = info->fishingMonsInfo;
+            size = NUM_FISHING_MONS_ENCOUNTER_SLOTS;
+            break;
+        case WILD_AREA_LAND:
+        default:
+            wildMonInfo = info->landMonsInfo;
+            size = NUM_LAND_MONS_ENCOUNTER_SLOTS;
+            break;
+    }
+
+    if (wildMonInfo != NULL)
     {
         for (i = 0; i < size; i++)
         {
-            if (info->wildPokemon[i].species == species)
+            // Seeded the same way as real encounters (see wild_encounter.c). Note mapNum comes before mapGroup.
+            const enum Species curSpecies = RandomizeWildEncounter(wildMonInfo->wildPokemon[i].species, mapNum, mapGroup, area, i);
+            if (curSpecies == species){
                 return TRUE;
+            }
         }
     }
     return FALSE;

@@ -101,6 +101,22 @@ enum TerrainGroundCheck
     GROUND_CHECK_TARGET,
 };
 
+enum LearnTime
+{
+    LEARN_NEVER,
+    LEARN_VERY_EARLY,
+    LEARN_EARLY,
+    LEARN_MIDDLE,
+    LEARN_MID_LATE,
+    LEARN_LATE,
+    LEARN_VERY_LATE,
+    LEARN_FINAL,
+    LEARN_UNIVERSAL,
+    LEARN_SIGNATURE,
+    LEARN_LEGEND_ONLY,
+    LEARN_TIME_COUNT,
+};
+
 struct MoveInfo
 {
     const u8 *name;
@@ -188,7 +204,8 @@ struct MoveInfo
     bool32 dampBanned:1;
     //Other
     bool32 validApprenticeMove:1;
-    u32 padding2:17;
+    enum LearnTime learnTime:4;
+    u32 padding2:13;
     // end of word
 
     union {
@@ -636,6 +653,11 @@ static inline bool32 IsMoveDampBanned(enum Move moveId)
 static inline bool32 IsValidApprenticeMove(enum Move moveId)
 {
     return gMovesInfo[SanitizeMoveId(moveId)].validApprenticeMove;
+}
+
+static inline enum LearnTime GetMoveLearnTime(enum Move moveId)
+{
+    return gMovesInfo[SanitizeMoveId(moveId)].learnTime;
 }
 
 static inline u32 GetMoveTwoTurnAttackStringId(enum Move moveId)

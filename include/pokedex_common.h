@@ -139,9 +139,6 @@ struct PokemonStats
     u8 friendship;
     bool8 airborne;
     enum BattleFrontierTiers monTier;
-    bool8 isMythical;
-    bool8 isLegendary;
-    bool8 isDivine;
 };
 
 struct EvoScreenData

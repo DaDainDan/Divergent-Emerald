@@ -129,6 +129,13 @@ enum MonData {
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
 
+enum {
+    MON_RANDOMIZER_NORMAL,
+    MON_RANDOMIZER_RANDOM_FORM,
+    MON_RANDOMIZER_SPECIAL_FORM,
+    MON_RANDOMIZER_INVALID
+};
+
 struct PokemonSubstruct0
 {
     enum Species species:11; // 2047 species.
@@ -402,7 +409,8 @@ struct SpeciesInfo /*0xC4*/
     enum Type types[2];
     u8 catchRate;
     u8 forceTeraType;
-    u16 expYield; // expYield was changed from u8 to u16 for the new Exp System.
+    u16 expYield:12; // Unused: EXP yields are computed by GetSpeciesExpYield
+    u16 expYieldModifier:4; // In eighths, see EXP_MODIFIER and GetSpeciesExpYield
     u16 evYield_HP:2;
     u16 evYield_Attack:2;
     u16 evYield_Defense:2;
@@ -496,9 +504,10 @@ struct SpeciesInfo /*0xC4*/
     u32 dexForceRequired:1; // This species will be taken into account for Pokédex ratings even if they have the "isMythical" flag set.
     u32 teachingType:1; // Not used in the ROM but used in compilation (check constants/teaching_types.h for explanations)
     u32 isFrontierBanned:1; // This species is not allowed to participate in Battle Frontier facilities.
+    u32 randomizerMode:2;   // Controls how the randomizer handles this species.
     u32 isSkyBattleBanned:1;
     u32 isTelekinesisBanned:1;
-    u32 padding4:3;
+    u32 padding4:1;
     // Shadow settings
     s8 enemyShadowXOffset; // This determines the X-offset for an enemy Pokémon's shadow during battle; negative values point left, positive values point right.
     s8 enemyShadowYOffset; // This determines the Y-offset for an enemy Pokémon's shadow during battle; negative values point up, positive values point down.
@@ -874,6 +883,8 @@ bool32 IsSpeciesAirborne(enum Species species);
 bool32 IsSpeciesGodlikeLegendary(enum Species species);
 bool32 IsSpeciesLegendaryAny(enum Species species);
 enum Ability GetSpeciesAbility(enum Species species, u8 slot);
+enum BattleFrontierTiers GetSpeciesTier(enum Species species);
+u32 GetSpeciesExpYield(enum Species species);
 u32 GetSpeciesBaseHP(enum Species species);
 u32 GetSpeciesBaseAttack(enum Species species);
 u32 GetSpeciesBaseDefense(enum Species species);

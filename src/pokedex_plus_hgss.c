@@ -52,6 +52,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "config/pokedex_plus_hgss.h"
+#include "randomizer.h"
 
 // static .rodata strings
 
@@ -1173,14 +1174,14 @@ static void CreateStatBar(u8 *dst, u32 y, u32 width)
         WritePixel(dst, STAT_BAR_X_OFFSET + i, y + 4, COLOR_ID_BAR_WHITE);
     }
 }
-static const u8 sBaseStatOffsets[] =
+static const enum Stat sStatBarOrder[] =
 {
-    offsetof(struct SpeciesInfo, baseHP),
-    offsetof(struct SpeciesInfo, baseAttack),
-    offsetof(struct SpeciesInfo, baseDefense),
-    offsetof(struct SpeciesInfo, baseSpAttack),
-    offsetof(struct SpeciesInfo, baseSpDefense),
-    offsetof(struct SpeciesInfo, baseSpeed),
+    STAT_HP,
+    STAT_ATK,
+    STAT_DEF,
+    STAT_SPATK,
+    STAT_SPDEF,
+    STAT_SPEED,
 };
 void TryDestroyStatBars(void)
 {
@@ -1222,7 +1223,7 @@ static void CreateStatBars(struct PokedexListItem *dexMon)
         memcpy(gfx, sStatBarsGfx, sizeof(sStatBarsGfx));
         for (i = 0; i < NUM_STATS; i++)
         {
-            statValue = *((u8*)(&gSpeciesInfo[species]) + sBaseStatOffsets[i]);
+            statValue = GetSpeciesBaseStat(species, sStatBarOrder[i]);
             if (statValue <= 100)
             {
                 width = statValue / 3;
@@ -1999,16 +2000,13 @@ static void SaveMonDataInStruct(void)
     sPokedexView->sPokemonStats.eggGroup1           = gSpeciesInfo[species].eggGroups[0];
     sPokedexView->sPokemonStats.eggGroup2           = gSpeciesInfo[species].eggGroups[1];
     sPokedexView->sPokemonStats.eggCycles           = gSpeciesInfo[species].eggCycles;
-    sPokedexView->sPokemonStats.expYield            = gSpeciesInfo[species].expYield;
+    sPokedexView->sPokemonStats.expYield            = GetSpeciesExpYield(species);
     sPokedexView->sPokemonStats.friendship          = gSpeciesInfo[species].friendship;
     sPokedexView->sPokemonStats.ability0            = GetAbilityBySpecies(species, 0);
     sPokedexView->sPokemonStats.ability1            = GetAbilityBySpecies(species, 1);
     sPokedexView->sPokemonStats.abilityHidden       = GetAbilityBySpecies(species, 2);
     sPokedexView->sPokemonStats.airborne            = IsSpeciesAirborne(species);
-    sPokedexView->sPokemonStats.monTier             = gSpeciesInfo[species].monTier;
-    sPokedexView->sPokemonStats.isMythical          = (gSpeciesInfo[species].isMythical || gSpeciesInfo[species].isSubLegendary);
-    sPokedexView->sPokemonStats.isLegendary         = gSpeciesInfo[species].isRestrictedLegendary;
-    sPokedexView->sPokemonStats.isDivine            = gSpeciesInfo[species].isDivine;
+    sPokedexView->sPokemonStats.monTier             = GetSpeciesTier(species);
 }
 
 #define tMonSpriteId data[4]
@@ -2246,18 +2244,22 @@ static u32 CountSpeciesEggMoves(enum Species species)
     return numEggMoves;
 }
 
+// Mega and Gmax Pokémon don't have distinct learnsets from their base form; so use base species for calculation
+static enum Species GetLearnsetSpecies(enum Species species)
+{
+    if (gSpeciesInfo[species].isMegaEvolution || gSpeciesInfo[species].isGigantamax)
+        return GetFormSpeciesId(species, 0);
+    return species;
+}
+
 static bool8 CalculateMoves(void)
 {
-    enum Species species = NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum);
+    enum Species species = GetLearnsetSpecies(NationalPokedexNumToSpeciesForm(sPokedexListItem->dexNum));
 
     u32 numEggMoves = 0;
     u32 numLevelUpMoves = 0;
     u32 numTeachableMoves = 0;
     u32 i;
-
-    // Mega and Gmax Pokémon don't have distinct learnsets from their base form; so use base species for calculation
-    if (gSpeciesInfo[species].isMegaEvolution || gSpeciesInfo[species].isGigantamax)
-        species = GetFormSpeciesId(species, 0);
 
     // Egg moves
     if (HGSS_SHOW_EGG_MOVES_FOR_EVOS)
@@ -2285,6 +2287,7 @@ static bool8 CalculateMoves(void)
 
 static enum Move GetSelectedMove(enum Species species, u32 selected)
 {
+    species = GetLearnsetSpecies(species);
     if (selected < sPokedexView->numEggMoves)
     {
         if (!HGSS_SHOW_EGG_MOVES_FOR_EVOS)
@@ -2296,7 +2299,10 @@ static enum Move GetSelectedMove(enum Species species, u32 selected)
     }
     selected -= sPokedexView->numEggMoves;
     if (selected < sPokedexView->numLevelUpMoves)
-        return GetSpeciesLevelUpLearnset(species)[selected].move;
+    {
+        const struct LevelUpMove *levelUpMove = &GetSpeciesLevelUpLearnset(species)[selected];
+        return RandomizeMove(species, levelUpMove->move, levelUpMove->level);
+    }
     selected -= sPokedexView->numLevelUpMoves;
     if (selected < sPokedexView->numTeachableMoves)
         return GetSpeciesTeachableLearnset(species)[selected];
@@ -2758,12 +2764,6 @@ static void PrintStatsScreen_Left(u8 taskId)
         enum GrowthRate growthRate = sPokedexView->sPokemonStats.growthRate;
         // bool8 airborne = sPokedexView->sPokemonStats.airborne;
         u8 tier = sPokedexView->sPokemonStats.monTier;
-        bool8 myth = sPokedexView->sPokemonStats.isMythical;
-        bool8 legend = sPokedexView->sPokemonStats.isLegendary;
-        bool8 god = sPokedexView->sPokemonStats.isDivine;
-
-        if (myth || legend || god)
-            tier = 8 + legend + (2 * god);
 
         //Catch rate
         PrintStatsScreenTextSmall(WIN_STATS_LEFT, sText_Stats_CatchRate, base_x, base_y + base_y_offset*base_i);
@@ -2844,13 +2844,13 @@ static void PrintStatsScreen_Left(u8 taskId)
         case REGAL_TIER:
             StringCopy(strEV, sText_Stats_Regal);
             break;
-        case 8:
+        case MYTHICAL_TIER:
             StringCopy(strEV, sText_Stats_Mythical);
             break;
-        case 9:
+        case LEGENDARY_TIER:
             StringCopy(strEV, sText_Stats_Legendary);
             break;
-        case 10:
+        case DIVINE_TIER:
             StringCopy(strEV, sText_Stats_Divine);
             break;
         default:

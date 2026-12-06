@@ -43,6 +43,7 @@
 #include "constants/songs.h"
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
+#include "randomizer.h"
 
 #define TAG_BUTTONS 0
 
@@ -2114,9 +2115,9 @@ static void InitDomeTrainers(void)
     Free(statValues);
 }
 
-#define CALC_STAT(base, statIndex)                                                          \
+#define CALC_STAT(statIndex)                                                                \
 {                                                                                           \
-    u8 baseStat = gSpeciesInfo[fmon->species].base;                                                 \
+    u8 baseStat = GetSpeciesBaseStat(fmon->species, statIndex);                             \
     stats[statIndex] = (((2 * baseStat + ivs + evs[statIndex] / 4) * level) / 100) + 5;     \
     stats[statIndex] = (u8) ModifyStatByNature(fmon->nature, stats[statIndex], statIndex);        \
 }
@@ -2143,11 +2144,11 @@ static void CalcDomeMonStats(const struct TrainerMon *fmon, int level, u8 ivs, i
         stats[STAT_HP] = (((n + ivs + evs[STAT_HP] / 4) * level) / 100) + level + 10;
     }
 
-    CALC_STAT(baseAttack, STAT_ATK);
-    CALC_STAT(baseDefense, STAT_DEF);
-    CALC_STAT(baseSpeed, STAT_SPEED);
-    CALC_STAT(baseSpAttack, STAT_SPATK);
-    CALC_STAT(baseSpDefense, STAT_SPDEF);
+    CALC_STAT(STAT_ATK);
+    CALC_STAT(STAT_DEF);
+    CALC_STAT(STAT_SPEED);
+    CALC_STAT(STAT_SPATK);
+    CALC_STAT(STAT_SPDEF);
 }
 
 static void SwapDomeTrainers(int id1, int id2, u16 *statsArray)
@@ -4022,27 +4023,55 @@ static bool32 IsDomeStatusMove(enum Move move)
     return FALSE;
 }
 
-static bool32 IsDomeRareMove(enum Move move)
+#define DOME_CARD_MOVE_COUNT (FRONTIER_PARTY_SIZE * MAX_MON_MOVES)
+
+// Flags which of a card's moves are rare (learned by fewer than 5% of species).
+// All moves are checked in one pass over every learnset, because with
+// learnset randomization each lookup costs a RandomizeMove call.
+static void GetDomeRareMoves(const enum Move moves[DOME_CARD_MOVE_COUNT], bool8 isRare[DOME_CARD_MOVE_COUNT])
 {
-    u16 i, j;
-    enum Species species = SPECIES_NONE;
-    for (i = 0; i < NUM_SPECIES; i++)
+    u16 learnerCount[DOME_CARD_MOVE_COUNT] = {0};
+    u32 numDecided = 0;
+    u32 i, j, k;
+
+    for (k = 0; k < DOME_CARD_MOVE_COUNT; k++)
+    {
+        // Empty slots score nothing (see DisplayTrainerInfoOnCard), so there's nothing to look up
+        isRare[k] = (moves[k] != MOVE_NONE);
+        if (!isRare[k])
+            numDecided++;
+    }
+
+    // Stops early once every move has proven common
+    for (i = 0; i < NUM_SPECIES && numDecided < DOME_CARD_MOVE_COUNT; i++)
     {
         if (!IsSpeciesEnabled(i))
             continue;
+
+        bool8 learnsMove[DOME_CARD_MOVE_COUNT] = {FALSE};
         const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(i);
         for (j = 0; learnset[j].move != LEVEL_UP_MOVE_END; j++)
         {
-            if (learnset[j].move == move)
+            enum Move learnsetMove = RandomizeMove(i, learnset[j].move, learnset[j].level);
+            for (k = 0; k < DOME_CARD_MOVE_COUNT; k++)
             {
-                species++;
-                break;
+                if (learnsetMove == moves[k])
+                    learnsMove[k] = TRUE;
             }
         }
-        if (species >= NUM_SPECIES / 20) // At least 5% of all mons can learn this move
-            return FALSE;
+
+        for (k = 0; k < DOME_CARD_MOVE_COUNT; k++)
+        {
+            if (!learnsMove[k] || !isRare[k])
+                continue;
+            learnerCount[k]++;
+            if (learnerCount[k] >= NUM_SPECIES / 20) // At least 5% of all mons can learn this move
+            {
+                isRare[k] = FALSE;
+                numDecided++;
+            }
+        }
     }
-    return TRUE;
 }
 
 static bool32 IsDomeComboMove(enum Move move)
@@ -4280,70 +4309,82 @@ static void DisplayTrainerInfoOnCard(u8 flags, u8 trainerTourneyId)
     AddTextPrinter(&textPrinter, 0, NULL);
 
     // Calculate move scores to determine the trainers battle style
+    enum Move cardMoves[DOME_CARD_MOVE_COUNT];
+    bool8 cardMoveIsRare[DOME_CARD_MOVE_COUNT];
     for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
     {
         for (j = 0; j < MAX_MON_MOVES; j++)
         {
+            if (trainerId == TRAINER_FRONTIER_BRAIN)
+                cardMoves[i * MAX_MON_MOVES + j] = GetFrontierBrainMonMove(i, j);
+            else if (trainerId == TRAINER_PLAYER)
+                cardMoves[i * MAX_MON_MOVES + j] = gSaveBlock2Ptr->frontier.domePlayerPartyData[i].moves[j];
+            else
+                cardMoves[i * MAX_MON_MOVES + j] = gFacilityTrainerMons[DOME_MONS[trainerTourneyId][i]].moves[j];
+        }
+    }
+    GetDomeRareMoves(cardMoves, cardMoveIsRare);
+
+    for (i = 0; i < FRONTIER_PARTY_SIZE; i++)
+    {
+        for (j = 0; j < MAX_MON_MOVES; j++)
+        {
+            enum Move move = cardMoves[i * MAX_MON_MOVES + j];
+            if (move == MOVE_NONE)
+                continue; // Empty move slots give no points, as in vanilla
+            u32 accuracy = GetMoveAccuracy(move);
+
             for (k = 0; k < NUM_MOVE_POINT_TYPES; k++)
             {
-                enum Move move;
-                if (trainerId == TRAINER_FRONTIER_BRAIN)
-                    move = GetFrontierBrainMonMove(i, j);
-                else if (trainerId == TRAINER_PLAYER)
-                    move = gSaveBlock2Ptr->frontier.domePlayerPartyData[i].moves[j];
-                else
-                    move = gFacilityTrainerMons[DOME_MONS[trainerTourneyId][i]].moves[j];
-                u32 accuracy = GetMoveAccuracy(move);
-
                 switch (k)
                 {
                 case MOVE_POINTS_COMBO:
-                    allocatedArray[k] = IsDomeComboMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomeComboMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_STAT_RAISE:
-                    allocatedArray[k] = IsStatRaisingMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsStatRaisingMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_STAT_LOWER:
-                    allocatedArray[k] = IsStatLoweringMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsStatLoweringMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_RARE:
-                    allocatedArray[k] = IsDomeRareMove(move) ? 1 : 0;
+                    allocatedArray[k] += cardMoveIsRare[i * MAX_MON_MOVES + j];
                     break;
                 case MOVE_POINTS_HEAL:
-                    allocatedArray[k] = IsDomeHealingMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomeHealingMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_RISKY:
-                    allocatedArray[k] = IsDomeRiskyMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomeRiskyMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_STATUS:
-                    allocatedArray[k] = IsDomeStatusMove(move);
+                    allocatedArray[k] += IsDomeStatusMove(move);
                     break;
                 case MOVE_POINTS_DMG:
-                    allocatedArray[k] = (!IsBattleMoveStatus(move)) ? 1 : 0;
+                    allocatedArray[k] += (!IsBattleMoveStatus(move)) ? 1 : 0;
                     break;
                 case MOVE_POINTS_DEF:
-                    allocatedArray[k] = IsDomeDefensiveMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomeDefensiveMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_ACCURATE:
-                    allocatedArray[k] = (accuracy == 0 || accuracy == 100) ? 1 : 0;
+                    allocatedArray[k] += (accuracy == 0 || accuracy == 100) ? 1 : 0;
                     break;
                 case MOVE_POINTS_POWERFUL:
-                    allocatedArray[k] = (GetMovePower(move) >= 100) ? 1 : 0;
+                    allocatedArray[k] += (GetMovePower(move) >= 100) ? 1 : 0;
                     break;
                 case MOVE_POINTS_POPULAR:
-                    allocatedArray[k] = IsDomePopularMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomePopularMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_LUCK:
-                    allocatedArray[k] = IsDomeLuckyMove(move) ? 1 : 0;
+                    allocatedArray[k] += IsDomeLuckyMove(move) ? 1 : 0;
                     break;
                 case MOVE_POINTS_STRONG:
-                    allocatedArray[k] = (GetMovePower(move) >= 90) ? 1 : 0;
+                    allocatedArray[k] += (GetMovePower(move) >= 90) ? 1 : 0;
                     break;
                 case MOVE_POINTS_LOW_PP:
-                    allocatedArray[k] = (GetMovePP(move) <= 5) ? 1 : 0;
+                    allocatedArray[k] += (GetMovePP(move) <= 5) ? 1 : 0;
                     break;
                 case MOVE_POINTS_EFFECT:
-                    allocatedArray[k] = MoveIsAffectedBySheerForce(move);
+                    allocatedArray[k] += MoveIsAffectedBySheerForce(move);
                     break;
                 }
             }

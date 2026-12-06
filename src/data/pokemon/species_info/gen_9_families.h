@@ -257,6 +257,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Fuecoco,
             gShinyOverworldPalette_Fuecoco
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sFuecocoLevelUpLearnset,
         .teachableLearnset = sFuecocoTeachableLearnset,
         .eggMoveLearnset = sFuecocoEggMoveLearnset,
@@ -323,6 +324,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Crocalor,
             gShinyOverworldPalette_Crocalor
         )
+        .monTier = GREEN_TIER,
         .levelUpLearnset = sCrocalorLevelUpLearnset,
         .teachableLearnset = sCrocalorTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 51, SPECIES_SKELEDIRGE}),
@@ -389,6 +391,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Skeledirge,
             gShinyOverworldPalette_Skeledirge
         )
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sSkeledirgeLevelUpLearnset,
         .teachableLearnset = sSkeledirgeTeachableLearnset,
     },
@@ -713,6 +716,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_OinkologneM,
             gShinyOverworldPalette_OinkologneM
         )
+        .randomizerMode = MON_RANDOMIZER_RANDOM_FORM,
         .levelUpLearnset = sOinkologneMLevelUpLearnset,
         .teachableLearnset = sOinkologneTeachableLearnset,
         .formSpeciesIdTable = sOinkologneFormSpeciesIdTable,
@@ -777,6 +781,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_OinkologneF,
             gShinyOverworldPalette_OinkologneF
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sOinkologneFLevelUpLearnset,
         .teachableLearnset = sOinkologneTeachableLearnset,
         .formSpeciesIdTable = sOinkologneFormSpeciesIdTable,
@@ -973,6 +978,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Nymble,
             gShinyOverworldPalette_Nymble
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sNymbleLevelUpLearnset,
         .teachableLearnset = sNymbleTeachableLearnset,
         .eggMoveLearnset = sNymbleEggMoveLearnset,
@@ -1039,6 +1045,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Lokix,
             gShinyOverworldPalette_Lokix
         )
+        .monTier = EXOTIC_TIER,
         .levelUpLearnset = sLokixLevelUpLearnset,
         .teachableLearnset = sLokixTeachableLearnset,
     },
@@ -1367,6 +1374,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sMausholdLevelUpLearnset,
         .teachableLearnset = sMausholdTeachableLearnset,
         .formSpeciesIdTable = sMausholdFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_SPECIAL_FORM,
     },
 
     [SPECIES_MAUSHOLD_FOUR] =
@@ -1431,6 +1439,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sMausholdLevelUpLearnset,
         .teachableLearnset = sMausholdTeachableLearnset,
         .formSpeciesIdTable = sMausholdFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 #endif //P_FAMILY_TANDEMAUS
 
@@ -1818,6 +1827,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_SquawkabillyGreen,
             gShinyOverworldPalette_SquawkabillyGreen
         )
+        .randomizerMode = MON_RANDOMIZER_RANDOM_FORM,
         .levelUpLearnset = sSquawkabillyLevelUpLearnset,
         .teachableLearnset = sSquawkabillyTeachableLearnset,
         .eggMoveLearnset = sSquawkabillyEggMoveLearnset,
@@ -1883,6 +1893,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_SquawkabillyBlue,
             gShinyOverworldPalette_SquawkabillyBlue
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sSquawkabillyLevelUpLearnset,
         .teachableLearnset = sSquawkabillyTeachableLearnset,
         .eggMoveLearnset = sSquawkabillyEggMoveLearnset,
@@ -1948,6 +1959,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_SquawkabillyYellow,
             gShinyOverworldPalette_SquawkabillyYellow
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sSquawkabillyLevelUpLearnset,
         .teachableLearnset = sSquawkabillyTeachableLearnset,
         .eggMoveLearnset = sSquawkabillyEggMoveLearnset,
@@ -2013,6 +2025,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_SquawkabillyWhite,
             gShinyOverworldPalette_SquawkabillyWhite
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sSquawkabillyLevelUpLearnset,
         .teachableLearnset = sSquawkabillyTeachableLearnset,
         .eggMoveLearnset = sSquawkabillyEggMoveLearnset,
@@ -2080,6 +2093,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Nacli,
             gShinyOverworldPalette_Nacli
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sNacliLevelUpLearnset,
         .teachableLearnset = sNacliTeachableLearnset,
         .eggMoveLearnset = sNacliEggMoveLearnset,
@@ -2146,6 +2160,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Naclstack,
             gShinyOverworldPalette_Naclstack
         )
+        .monTier = GREEN_TIER,
         .levelUpLearnset = sNaclstackLevelUpLearnset,
         .teachableLearnset = sNaclstackTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 49, SPECIES_GARGANACL}),
@@ -2211,6 +2226,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Garganacl,
             gShinyOverworldPalette_Garganacl
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sGarganaclLevelUpLearnset,
         .teachableLearnset = sGarganaclTeachableLearnset,
     },
@@ -2276,6 +2292,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Charcadet,
             gShinyOverworldPalette_Charcadet
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sCharcadetLevelUpLearnset,
         .teachableLearnset = sCharcadetTeachableLearnset,
         .eggMoveLearnset = sCharcadetEggMoveLearnset,
@@ -2345,6 +2362,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Armarouge,
             gShinyOverworldPalette_Armarouge
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sArmarougeLevelUpLearnset,
         .teachableLearnset = sArmarougeTeachableLearnset,
     },
@@ -2409,6 +2427,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Ceruledge,
             gShinyOverworldPalette_Ceruledge
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sCeruledgeLevelUpLearnset,
         .teachableLearnset = sCeruledgeTeachableLearnset,
     },
@@ -2942,6 +2961,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Grafaiai,
             gShinyOverworldPalette_Grafaiai
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sGrafaiaiLevelUpLearnset,
         .eggMoveLearnset = sShroodleEggMoveLearnset,
         .teachableLearnset = sGrafaiaiTeachableLearnset,
@@ -3461,6 +3481,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Scovillain)
         SHADOW(1, 12, SHADOW_SIZE_M)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sScovillainLevelUpLearnset,
         .teachableLearnset = sScovillainTeachableLearnset,
         .formSpeciesIdTable = sScovillainFormSpeciesIdTable,
@@ -3529,6 +3550,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Rellor,
             gShinyOverworldPalette_Rellor
         )
+        .monTier = NEWBORN_TIER,
         .levelUpLearnset = sRellorLevelUpLearnset,
         .teachableLearnset = sRellorTeachableLearnset,
         .eggMoveLearnset = sRellorEggMoveLearnset,
@@ -3546,6 +3568,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_PSYCHIC),
         .catchRate = 45,
         .expYield = 165,
+        .expYieldModifier = EXP_MODIFIER(0.5),
         .evYield_SpDefense = 1,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3595,6 +3618,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Rabsca,
             gShinyOverworldPalette_Rabsca
         )
+        .monTier = MUNDANE_TIER,
         .levelUpLearnset = sRabscaLevelUpLearnset,
         .teachableLearnset = sRabscaTeachableLearnset,
     },
@@ -3790,6 +3814,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Tinkatink,
             gShinyOverworldPalette_Tinkatink
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sTinkatinkLevelUpLearnset,
         .teachableLearnset = sTinkatinkTeachableLearnset,
         .eggMoveLearnset = sTinkatinkEggMoveLearnset,
@@ -3856,6 +3881,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Tinkatuff,
             gShinyOverworldPalette_Tinkatuff
         )
+        .monTier = JUNIOR_TIER,
         .levelUpLearnset = sTinkatuffLevelUpLearnset,
         .teachableLearnset = sTinkatuffTeachableLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_TINKATON}),
@@ -3921,6 +3947,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Tinkaton,
             gShinyOverworldPalette_Tinkaton
         )
+        .monTier = EXOTIC_TIER,
         .levelUpLearnset = sTinkatonLevelUpLearnset,
         .teachableLearnset = sTinkatonTeachableLearnset,
     },
@@ -4247,6 +4274,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_PalafinZero,
             gShinyOverworldPalette_PalafinZero
         )
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sPalafinLevelUpLearnset,
         .teachableLearnset = sPalafinTeachableLearnset,
         .formSpeciesIdTable = sPalafinFormSpeciesIdTable,
@@ -4264,6 +4292,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_WATER, TYPE_FIGHTING),
         .catchRate = 45,
         .expYield = 228,
+        .expYieldModifier = EXP_MODIFIER(0.5),
         .evYield_Attack = 1,
         .evYield_Speed = 1,
         .evYield_SpAttack = 1,
@@ -4314,6 +4343,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_PalafinHero,
             gShinyOverworldPalette_PalafinHero
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sPalafinLevelUpLearnset,
         .teachableLearnset = sPalafinTeachableLearnset,
         .formSpeciesIdTable = sPalafinFormSpeciesIdTable,
@@ -4381,6 +4412,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Varoom,
             gShinyOverworldPalette_Varoom
         )
+        .monTier = JUNIOR_TIER,
         .levelUpLearnset = sVaroomLevelUpLearnset,
         .teachableLearnset = sVaroomTeachableLearnset,
         .eggMoveLearnset = sVaroomEggMoveLearnset,
@@ -4447,6 +4479,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Revavroom,
             gShinyOverworldPalette_Revavroom
         )
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sRevavroomLevelUpLearnset,
         .teachableLearnset = sRevavroomTeachableLearnset,
     },
@@ -4579,6 +4612,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Orthworm,
             gShinyOverworldPalette_Orthworm
         )
+        .monTier = MUNDANE_TIER,
         .levelUpLearnset = sOrthwormLevelUpLearnset,
         .teachableLearnset = sOrthwormTeachableLearnset,
         .eggMoveLearnset = sOrthwormEggMoveLearnset,
@@ -4648,6 +4682,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Glimmet,
             gShinyOverworldPalette_Glimmet
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sGlimmetLevelUpLearnset,
         .teachableLearnset = sGlimmetTeachableLearnset,
         .eggMoveLearnset = sGlimmetEggMoveLearnset,
@@ -4717,6 +4752,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Glimmora,
             gShinyOverworldPalette_Glimmora
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sGlimmoraLevelUpLearnset,
         .teachableLearnset = sGlimmoraTeachableLearnset,
         .formSpeciesIdTable = sGlimmoraFormSpeciesIdTable,
@@ -4776,6 +4812,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Glimmora)
         SHADOW(1, 18, SHADOW_SIZE_M)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sGlimmoraLevelUpLearnset,
         .teachableLearnset = sGlimmoraTeachableLearnset,
         .formSpeciesIdTable = sGlimmoraFormSpeciesIdTable,
@@ -4844,6 +4881,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Greavard,
             gShinyOverworldPalette_Greavard
         )
+        .monTier = INFANTILE_TIER,
         .levelUpLearnset = sGreavardLevelUpLearnset,
         .teachableLearnset = sGreavardTeachableLearnset,
         .eggMoveLearnset = sGreavardEggMoveLearnset,
@@ -4910,6 +4948,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Houndstone,
             gShinyOverworldPalette_Houndstone
         )
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sHoundstoneLevelUpLearnset,
         .teachableLearnset = sHoundstoneTeachableLearnset,
     },
@@ -4993,6 +5032,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_FROST, TYPE_NORMAL),
         .catchRate = 150,
         .expYield = 67,
+        .expYieldModifier = EXP_MODIFIER(0.5),
         .evYield_HP = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 25,
@@ -5041,6 +5081,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Cetoddle,
             gShinyOverworldPalette_Cetoddle
         )
+        .monTier = JUNIOR_TIER,
         .levelUpLearnset = sCetoddleLevelUpLearnset,
         .teachableLearnset = sCetoddleTeachableLearnset,
         .eggMoveLearnset = sCetoddleEggMoveLearnset,
@@ -5058,6 +5099,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_FROST, TYPE_TERRA),
         .catchRate = 50,
         .expYield = 182,
+        .expYieldModifier = EXP_MODIFIER(0.5),
         .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 25,
@@ -5106,6 +5148,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Cetitan,
             gShinyOverworldPalette_Cetitan
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sCetitanLevelUpLearnset,
         .teachableLearnset = sCetitanTeachableLearnset,
     },
@@ -5173,6 +5216,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Veluza,
             gShinyOverworldPalette_Veluza
         )
+        .monTier = PRESTIGE_TIER,
         .levelUpLearnset = sVeluzaLevelUpLearnset,
         .teachableLearnset = sVeluzaTeachableLearnset,
         // .eggMoveLearnset = sVeluzaEggMoveLearnset,
@@ -5241,6 +5285,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Dondozo,
             gShinyOverworldPalette_Dondozo
         )
+        .monTier = REGAL_TIER,
         .levelUpLearnset = sDondozoLevelUpLearnset,
         .teachableLearnset = sDondozoTeachableLearnset,
         // .eggMoveLearnset = sDondozoEggMoveLearnset,
@@ -5307,6 +5352,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_TatsugiriCurly,
             gShinyOverworldPalette_TatsugiriCurly
         )
+        .randomizerMode = MON_RANDOMIZER_SPECIAL_FORM,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -5372,6 +5418,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_TatsugiriDroopy,
             gShinyOverworldPalette_TatsugiriDroopy
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -5437,6 +5484,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_TatsugiriStretchy,
             gShinyOverworldPalette_TatsugiriStretchy
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -5496,6 +5544,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Tatsugiri)
         SHADOW(0, 2, SHADOW_SIZE_M)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -5554,6 +5603,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Tatsugiri)
         SHADOW(0, 2, SHADOW_SIZE_M)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -5612,6 +5662,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Tatsugiri)
         SHADOW(0, 2, SHADOW_SIZE_M)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sTatsugiriLevelUpLearnset,
         .teachableLearnset = sTatsugiriTeachableLearnset,
         .eggMoveLearnset = sTatsugiriEggMoveLearnset,
@@ -6676,6 +6727,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         FOOTPRINT(Baxcalibur)
         SHADOW(4, 14, SHADOW_SIZE_L)
         .isMegaEvolution = TRUE,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sBaxcaliburLevelUpLearnset,
         .teachableLearnset = sBaxcaliburTeachableLearnset,
         .formSpeciesIdTable = sBaxcaliburFormSpeciesIdTable,
@@ -6800,6 +6852,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
         SHADOW(-1, -4, SHADOW_SIZE_S)
         FOOTPRINT(GimmighoulRoaming)
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .levelUpLearnset = sGimmighoulLevelUpLearnset,
         .teachableLearnset = sGimmighoulTeachableLearnset,
         .formSpeciesIdTable = sGimmighoulFormSpeciesIdTable,
@@ -6882,6 +6935,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_GRASS),
         .catchRate = 6,
         .expYield = 285,
+        .expYieldModifier = EXP_MODIFIER(1),
         .evYield_SpDefense = 2,
         .evYield_SpAttack = 1,
         .genderRatio = MON_GENDERLESS,
@@ -6933,6 +6987,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         )
         .isMythical = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .monTier = MYTHICAL_TIER,
         .levelUpLearnset = sWoChienLevelUpLearnset,
         .teachableLearnset = sWoChienTeachableLearnset,
     },
@@ -6950,6 +7005,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_ICE),
         .catchRate = 6,
         .expYield = 285,
+        .expYieldModifier = EXP_MODIFIER(1),
         .evYield_Attack = 2,
         .evYield_Speed = 1,
         .genderRatio = MON_GENDERLESS,
@@ -7001,6 +7057,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         )
         .isMythical = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .monTier = MYTHICAL_TIER,
         .levelUpLearnset = sChienPaoLevelUpLearnset,
         .teachableLearnset = sChienPaoTeachableLearnset,
     },
@@ -7018,6 +7075,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_GROUND),
         .catchRate = 6,
         .expYield = 285,
+        .expYieldModifier = EXP_MODIFIER(1),
         .evYield_Defense = 2,
         .evYield_HP = 1,
         .genderRatio = MON_GENDERLESS,
@@ -7069,6 +7127,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         )
         .isMythical = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .monTier = MYTHICAL_TIER,
         .levelUpLearnset = sTingLuLevelUpLearnset,
         .teachableLearnset = sTingLuTeachableLearnset,
     },
@@ -7086,6 +7145,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_FIRE),
         .catchRate = 6,
         .expYield = 285,
+        .expYieldModifier = EXP_MODIFIER(1),
         .evYield_SpAttack = 3,
         .genderRatio = MON_GENDERLESS,
         .eggCycles = 50,
@@ -7137,6 +7197,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         )
         .isMythical = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .monTier = MYTHICAL_TIER,
         .levelUpLearnset = sChiYuLevelUpLearnset,
         .teachableLearnset = sChiYuTeachableLearnset,
     },
@@ -7610,6 +7671,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .teachableLearnset = sPoltchageistTeachableLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_UNREMARKABLE_TEACUP, SPECIES_SINISTCHA_UNREMARKABLE}),
         .formSpeciesIdTable = sPoltchageistFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_SPECIAL_FORM,
     },
 
     [SPECIES_POLTCHAGEIST_ARTISAN] =
@@ -7676,6 +7738,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .teachableLearnset = sPoltchageistTeachableLearnset,
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_MASTERPIECE_TEACUP, SPECIES_SINISTCHA_MASTERPIECE}),
         .formSpeciesIdTable = sPoltchageistFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 
     [SPECIES_SINISTCHA_UNREMARKABLE] =
@@ -7741,6 +7804,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sSinistchaLevelUpLearnset,
         .teachableLearnset = sSinistchaTeachableLearnset,
         .formSpeciesIdTable = sSinistchaFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_SPECIAL_FORM,
     },
 
     [SPECIES_SINISTCHA_MASTERPIECE] =
@@ -7806,6 +7870,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sSinistchaLevelUpLearnset,
         .teachableLearnset = sSinistchaTeachableLearnset,
         .formSpeciesIdTable = sSinistchaFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 #endif //P_FAMILY_POLTCHAGEIST
 
@@ -8011,7 +8076,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 #endif //P_FAMILY_FEZANDIPITI
 
 #if P_FAMILY_OGERPON
-#define OGERPON_SPECIES_INFO(Form1, Form2, type, ability, color, frontYOffset, iconpalette, isTeraform)    \
+#define OGERPON_SPECIES_INFO(Form1, Form2, type, ability, color, frontYOffset, iconpalette, isTeraform, rzMode)    \
     {                                                                                                                   \
         .baseHP        = 70,                                                                                            \
         .baseAttack    = 94,                                                                                            \
@@ -8023,6 +8088,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .forceTeraType = type,                                                                                          \
         .catchRate = 5,                                                                                                 \
         .expYield = 275,                                                                                                \
+        .expYieldModifier = EXP_MODIFIER(1),                                                                            \
         .evYield_Attack = 3,                                                                                            \
         .genderRatio = MON_FEMALE,                                                                                      \
         .eggCycles = 10,                                                                                                \
@@ -8067,6 +8133,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_Ogerpon##Form2,                                                                           \
             gShinyOverworldPalette_Ogerpon##Form2                                                                       \
         )                                                                                                               \
+        .randomizerMode = rzMode,                                                                                       \
+        .monTier = MYTHICAL_MINUS_TIER,                                                                                 \
         .levelUpLearnset = sOgerponLevelUpLearnset,                                                                     \
         .teachableLearnset = sOgerponTeachableLearnset,                                                                 \
         .formSpeciesIdTable = sOgerponFormSpeciesIdTable,                                                               \
@@ -8076,15 +8144,15 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,                                                                   \
     }
 
-    [SPECIES_OGERPON_TEAL]             = OGERPON_SPECIES_INFO(Teal,        Teal,            TYPE_DARK, ABILITY_PRANKSTER,                       BODY_COLOR_GREEN, 2, 1, FALSE),
-    [SPECIES_OGERPON_WELLSPRING]       = OGERPON_SPECIES_INFO(Wellspring,  Wellspring,      TYPE_WATER, ABILITY_SERENE_GRACE,                   BODY_COLOR_BLUE,  2, 0, FALSE),
-    [SPECIES_OGERPON_HEARTHFLAME]      = OGERPON_SPECIES_INFO(Hearthflame, Hearthflame,     TYPE_FIRE,  ABILITY_RECKLESS,                       BODY_COLOR_RED,   2, 0, FALSE),
-    [SPECIES_OGERPON_CORNERSTONE]      = OGERPON_SPECIES_INFO(Cornerstone, Cornerstone,     TYPE_ROCK,  ABILITY_STURDY,                         BODY_COLOR_GRAY,  2, 0, FALSE),
+    [SPECIES_OGERPON_TEAL]             = OGERPON_SPECIES_INFO(Teal,        Teal,            TYPE_DARK, ABILITY_PRANKSTER,                       BODY_COLOR_GREEN, 2, 1, FALSE, MON_RANDOMIZER_NORMAL),
+    [SPECIES_OGERPON_WELLSPRING]       = OGERPON_SPECIES_INFO(Wellspring,  Wellspring,      TYPE_WATER, ABILITY_SERENE_GRACE,                   BODY_COLOR_BLUE,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_HEARTHFLAME]      = OGERPON_SPECIES_INFO(Hearthflame, Hearthflame,     TYPE_FIRE,  ABILITY_RECKLESS,                       BODY_COLOR_RED,   2, 0, FALSE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_CORNERSTONE]      = OGERPON_SPECIES_INFO(Cornerstone, Cornerstone,     TYPE_ROCK,  ABILITY_STURDY,                         BODY_COLOR_GRAY,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
 #if P_TERA_FORMS
-    [SPECIES_OGERPON_TEAL_TERA]        = OGERPON_SPECIES_INFO(Teal,        TealTera,        TYPE_GRASS, ABILITY_EMBODY_ASPECT_TEAL_MASK,        BODY_COLOR_GREEN, 0, 1, TRUE),
-    [SPECIES_OGERPON_WELLSPRING_TERA]  = OGERPON_SPECIES_INFO(Wellspring,  WellspringTera,  TYPE_WATER, ABILITY_EMBODY_ASPECT_WELLSPRING_MASK,  BODY_COLOR_BLUE,  0, 0, TRUE),
-    [SPECIES_OGERPON_HEARTHFLAME_TERA] = OGERPON_SPECIES_INFO(Hearthflame, HearthflameTera, TYPE_FIRE,  ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK, BODY_COLOR_RED,   0, 0, TRUE),
-    [SPECIES_OGERPON_CORNERSTONE_TERA] = OGERPON_SPECIES_INFO(Cornerstone, CornerstoneTera, TYPE_ROCK,  ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK, BODY_COLOR_GRAY,  0, 0, TRUE),
+    [SPECIES_OGERPON_TEAL_TERA]        = OGERPON_SPECIES_INFO(Teal,        TealTera,        TYPE_GRASS, ABILITY_EMBODY_ASPECT_TEAL_MASK,        BODY_COLOR_GREEN, 0, 1, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_WELLSPRING_TERA]  = OGERPON_SPECIES_INFO(Wellspring,  WellspringTera,  TYPE_WATER, ABILITY_EMBODY_ASPECT_WELLSPRING_MASK,  BODY_COLOR_BLUE,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_HEARTHFLAME_TERA] = OGERPON_SPECIES_INFO(Hearthflame, HearthflameTera, TYPE_FIRE,  ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK, BODY_COLOR_RED,   0, 0, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_CORNERSTONE_TERA] = OGERPON_SPECIES_INFO(Cornerstone, CornerstoneTera, TYPE_ROCK,  ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK, BODY_COLOR_GRAY,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
 #endif //P_TERA_FORMS
 
 #endif //P_FAMILY_OGERPON
@@ -8488,6 +8556,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_TerapagosTerastal,
             gShinyOverworldPalette_TerapagosTerastal
         )
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .isMythical = TRUE,
         .isFrontierBanned = TRUE,
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
@@ -8548,6 +8617,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 12, SHADOW_SIZE_L)
         FOOTPRINT(TerapagosStellar)
+        .randomizerMode = MON_RANDOMIZER_INVALID,
         .isMythical = TRUE,
         .isTeraForm = TRUE,
         .isFrontierBanned = TRUE,

@@ -6489,7 +6489,7 @@ static bool32 DoesGrabFail(struct BattleCalcValues *cv)
 
 static void CalculateMagnitudeDamage(void)
 {
-    u32 magnitude = gSpeciesInfo[gBattleMons[gBattlerAttacker].species].baseHP;
+    u32 magnitude = GetSpeciesBaseHP(gBattleMons[gBattlerAttacker].species);
     // u32 magnitude = RandomUniform(RNG_MAGNITUDE, 0, 99);
 
     if (magnitude < 30)

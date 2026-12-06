@@ -263,6 +263,9 @@ bool32 IsSecondaryEffectBonusActive(enum BattlerId battler, enum Ability battler
 u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect);
 bool32 MoveEffectIsGuaranteed(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect);
 void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[static 3]);
+bool32 TypeGivesSTAB(enum Type type, enum Type moveType);
+bool32 TypeGivesPartialSTAB(enum Type type, enum Type moveType);
+bool32 DoesAbilityBoostSTAB(enum Ability ability);
 bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon);
 void RemoveBattlerType(enum BattlerId battler, enum Type type);
 enum Type GetBattleMoveType(enum Move move);

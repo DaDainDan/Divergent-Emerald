@@ -7,6 +7,7 @@
 #include "libgcnmultiboot.h"
 #include "malloc.h"
 #include "gpu_regs.h"
+#include "event_data.h"
 #include "link.h"
 #include "multiboot_pokemon_colosseum.h"
 #include "load_save.h"
@@ -1146,6 +1147,8 @@ void CB2_InitCopyrightScreenAfterBootup(void)
         LoadGameSave(SAVE_NORMAL);
         if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
             Sav2_ClearSetDefault();
+        else if (FlagGet(FLAG_SYS_GAME_CLEAR)) // Saves that cleared the game before customizationUnlocked existed
+            gSaveBlock2Ptr->customizationUnlocked = TRUE;
         SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
         InitHeap(gHeap, HEAP_SIZE);
     }

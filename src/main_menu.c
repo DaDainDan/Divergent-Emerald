@@ -26,7 +26,9 @@
 #include "pokeball.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "game_settings_menu.h"
 #include "random.h"
+#include "randomizer.h"
 #include "rtc.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -173,6 +175,7 @@
 
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
+static EWRAM_DATA u8 sKonamiCodeProgress = 0;
 
 static u8 sBirchSpeechMainTaskId;
 
@@ -566,6 +569,9 @@ static void VBlankCB_MainMenu(void)
 
 void CB2_InitMainMenu(void)
 {
+    // Only on first entry; returning from Options goes through CB2_ReinitMainMenu and keeps any choices
+    ResetRandomizerNewGameSettings();
+    ResetNewGameSettings();
     InitMainMenu(FALSE);
 }
 
@@ -576,6 +582,7 @@ void CB2_ReinitMainMenu(void)
 
 static u32 InitMainMenu(bool8 returningFromOptionsMenu)
 {
+    sKonamiCodeProgress = 0;
     SetVBlankCallback(NULL);
 
     SetGpuReg(REG_OFFSET_DISPCNT, 0);
@@ -631,6 +638,16 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
     CreateTask(Task_MainMenuCheckSaveFile, 0);
 
     return 0;
+}
+
+// The game settings screen continues into the new game intro through here. The intro expects the
+// main menu's setup, so build that and start the intro task in place of the menu's.
+void CB2_NewGameIntroFromGameSettings(void)
+{
+    InitMainMenu(TRUE);
+    gTasks[FindTaskIdByFunc(Task_MainMenuCheckSaveFile)].func = Task_NewGameBirchSpeech_Init;
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    gPlttBufferFaded[0] = RGB_BLACK;
 }
 
 #define tMenuType data[0]
@@ -901,9 +918,52 @@ static void Task_HighlightSelectedMainMenuItem(u8 taskId)
     gTasks[taskId].func = Task_HandleMainMenuInput;
 }
 
+// Entering the Konami code on the main menu unlocks new-game customization without entering the Hall of Fame
+static const u16 sKonamiCode[] =
+{
+    DPAD_UP, DPAD_UP, DPAD_DOWN, DPAD_DOWN, DPAD_LEFT, DPAD_RIGHT, DPAD_LEFT, DPAD_RIGHT, B_BUTTON, A_BUTTON,
+};
+
+// Returns TRUE to ignore the B and A button inputs when in the code chain
+static bool32 TrackKonamiCode(void)
+{
+    u32 key = gMain.newKeys & (DPAD_ANY | A_BUTTON | B_BUTTON);
+    u32 inputsMatched, i;
+
+    if (key == 0)
+        return FALSE;
+
+    // Keep the longest prefix of the code that ends with this press, so extra presses (like a third Up) don't restart it
+    for (inputsMatched = sKonamiCodeProgress + 1; inputsMatched > 0; inputsMatched--)
+    {
+        if (sKonamiCode[inputsMatched - 1] != key)
+            continue;
+        for (i = 0; i < inputsMatched - 1; i++)
+        {
+            if (sKonamiCode[i] != sKonamiCode[sKonamiCodeProgress - (inputsMatched - 1) + i])
+                break;
+        }
+        if (i == inputsMatched - 1)
+            break;
+    }
+    sKonamiCodeProgress = inputsMatched;
+
+    if (sKonamiCodeProgress == ARRAY_COUNT(sKonamiCode))
+    {
+        sKonamiCodeProgress = 0;
+        gSaveBlock2Ptr->customizationUnlocked = TRUE;
+        PlaySE(SE_SUCCESS);
+        return TRUE;
+    }
+    return key == B_BUTTON && sKonamiCodeProgress == ARRAY_COUNT(sKonamiCode) - 1;
+}
+
 static bool8 HandleMainMenuInput(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+
+    if (TrackKonamiCode())
+        return FALSE;
 
     if (JOY_NEW(A_BUTTON))
     {
@@ -1087,6 +1147,13 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                     sCurrItemAndOptionMenuCheck |= OPTION_MENU_FLAG;  // entering the options menu
                 StartNewGameSceneFrlg();
                 return;
+            }
+
+            if (ShouldShowGameSettingsMenu())
+            {
+                SetMainCallback2(CB2_InitGameSettingsMenu);
+                DestroyTask(taskId);
+                break;
             }
 
             gPlttBufferUnfaded[0] = RGB_BLACK;

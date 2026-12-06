@@ -52,6 +52,8 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "game_settings_menu.h"
+#include "randomizer.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -231,6 +233,10 @@ void NewGameInitData(void)
     ResetTrainerTowerResults();
     ResetContestLinkResults();
     SetCurrentDifficultyLevel(DIFFICULTY_NORMAL);
+
+    ApplyRandomizerNewGameSettings();
+    ApplyNewGameSettings();
+    PreloadRandomizationTables();
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();

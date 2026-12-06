@@ -32,6 +32,7 @@
 #include "mirage_tower.h"
 #include "palette.h"
 #include "random.h"
+#include "randomizer.h"
 #include "safari_zone.h"
 #include "script.h"
 #include "script_pokemon_util.h"
@@ -2306,7 +2307,7 @@ void SetMultiTrainerBattle(struct ScriptContext *ctx)
     gPartnerTrainerId = TRAINER_PARTNER(ScriptReadHalfword(ctx));
 };
 
-void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+static void CreateNPCTrainerPartyFromTrainerWithSeed(struct Pokemon *party, const struct Trainer *trainer, u16 randomizerSeed)
 {
     s32 i;
     u8 monsCount;
@@ -2328,16 +2329,22 @@ void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Traine
     for (i = 0; i < monsCount; i++)
     {
         u32 monIndex = monIndices[i];
-        GenerateMonFromTrainerMon(&party[i], &trainer->party[monIndex], trainerGen);
+        const struct TrainerMon trainerMon = RandomizeTrainerMon(trainer, monsCount, monIndex, randomizerSeed);
+        GenerateMonFromTrainerMon(&party[i], &trainerMon, trainerGen);
     }
     Free(trainerGen);
+}
+
+void CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer)
+{
+    CreateNPCTrainerPartyFromTrainerWithSeed(party, trainer, 0);
 }
 
 static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
-        CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        CreateNPCTrainerPartyFromTrainerWithSeed(party, GetTrainerStructFromId(trainerNum), trainerNum);
         return;
     }
 
@@ -2350,7 +2357,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     tempTrainer.poolSize = origTrainer->poolSize;
     if (tempTrainer.partySize == 0)
         tempTrainer.partySize = origTrainer->partySize;
-    CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
+    CreateNPCTrainerPartyFromTrainerWithSeed(party, (const struct Trainer *)(&tempTrainer), trainerNum);
 }
 
 void CreateTrainerPartyForPlayer(void)
@@ -2358,5 +2365,5 @@ void CreateTrainerPartyForPlayer(void)
     Script_RequestEffects(SCREFF_V1);
 
     gPartnerTrainerId = gSpecialVar_0x8004;
-    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_PLAYER], GetTrainerStructFromId(gSpecialVar_0x8004));
+    CreateNPCTrainerPartyFromTrainerWithSeed(gParties[B_TRAINER_PLAYER], GetTrainerStructFromId(gSpecialVar_0x8004), gSpecialVar_0x8004);
 }

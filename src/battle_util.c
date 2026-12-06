@@ -8012,14 +8012,6 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (IsHeadMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.20));
         break;
-    case ABILITY_LIBERO:
-        if (!IS_BATTLER_OF_TYPE(battlerAtk, moveType))
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
-        break;
-    case ABILITY_ETERNAL:
-        if (!IS_BATTLER_OF_TYPE(battlerAtk, moveType))
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-        break;
     case ABILITY_SHEER_FORCE:
         if (MoveIsAffectedBySheerForce(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
@@ -8574,10 +8566,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (moveType == TYPE_WIND)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
-    case ABILITY_ORIGIN_OF_LAND:
-        if (moveType == TYPE_ROCK || moveType == TYPE_GROUND || moveType == TYPE_SAND || moveType == TYPE_TERRA)
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.33));
-        break;
     case ABILITY_PROTOSYNTHESIS:
         if (ctx->weather & B_WEATHER_SUN || gBattleMons[battlerAtk].volatiles.boosterEnergyActivated)
             modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, move, STAT_ATK, STAT_SPATK));
@@ -8984,36 +8972,36 @@ static inline uq4_12_t GetParentalBondModifier(enum BattlerId battlerAtk)
     return B_PARENTAL_BOND_DMG >= GEN_7 ? UQ_4_12(0.2) : UQ_4_12(0.5);
 }
 
-static bool32 GetSubTypeSTAB(struct DamageContext *ctx)
+static bool32 TypeGivesSubTypeSTAB(enum Type type, enum Type moveType)
 {
-    switch (ctx->moveType)
+    switch (moveType)
     {
     case TYPE_FIRE:
-        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FLAME))
+        if (type == TYPE_FLAME)
             return TRUE;
         break;
     case TYPE_WATER:
-        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_OCEAN))
+        if (type == TYPE_OCEAN)
             return TRUE;
         break;
     case TYPE_ICE:
-        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FROST))
+        if (type == TYPE_FROST)
             return TRUE;
         break;
     case TYPE_WIND:
-        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_FLYING))
+        if (type == TYPE_FLYING)
             return TRUE;
         break;
     case TYPE_GHOST:
-        if (IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_UNDEAD))
+        if (type == TYPE_UNDEAD)
             return TRUE;
         break;
     case TYPE_GROUND:
     case TYPE_TERRA:
     case TYPE_MUD:
     case TYPE_SAND:
-        if (!IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType)
-         && IS_BATTLER_ANY_TYPE(ctx->battlerAtk, TYPE_GROUND, TYPE_TERRA, TYPE_MUD, TYPE_SAND))
+        if (type != moveType
+         && (type == TYPE_GROUND || type == TYPE_TERRA || type == TYPE_MUD || type == TYPE_SAND))
             return TRUE;
         break;
     default:
@@ -9023,20 +9011,86 @@ static bool32 GetSubTypeSTAB(struct DamageContext *ctx)
     return FALSE;
 }
 
+bool32 TypeGivesPartialSTAB(enum Type type, enum Type moveType)
+{
+    switch (moveType)
+    {
+    case TYPE_ICE:
+        if (type == TYPE_WATER || type == TYPE_OCEAN)
+            return TRUE;
+        break;
+    case TYPE_DARK:
+        if (type == TYPE_UNDEAD || type == TYPE_GHOST)
+            return TRUE;
+        break;
+    case TYPE_GROUND:
+    case TYPE_TERRA:
+    case TYPE_MUD:
+    case TYPE_SAND:
+        if (type == TYPE_ROCK)
+            return TRUE;
+        break;
+    default:
+        break;
+    }
+
+    return FALSE;
+}
+
+bool32 TypeGivesSTAB(enum Type type, enum Type moveType)
+{
+    return (type == moveType || TypeGivesSubTypeSTAB(type, moveType));
+}
+
+static bool32 HasSTAB(enum BattlerId battler, enum Ability ability, enum Type moveType)
+{
+    enum Type types[3];
+    GetBattlerTypes(battler, FALSE, types);
+
+    return (ability == ABILITY_ETERNAL
+         || TypeGivesSTAB(types[0], moveType)
+         || TypeGivesSTAB(types[1], moveType)
+         || TypeGivesSTAB(types[2], moveType));
+}
+
+static bool32 HasPartialSTAB(enum BattlerId battler, enum Ability ability, enum Type moveType)
+{
+    enum Type types[3];
+    GetBattlerTypes(battler, FALSE, types);
+
+    return (ability == ABILITY_LIBERO
+         || TypeGivesPartialSTAB(types[0], moveType)
+         || TypeGivesPartialSTAB(types[1], moveType)
+         || TypeGivesPartialSTAB(types[2], moveType));
+}
+
+bool32 DoesAbilityBoostSTAB(enum Ability ability)
+{
+    return (ability == ABILITY_ADAPTABILITY || ability == ABILITY_ORIGIN_OF_LAND);
+}
+
 static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
 {
     enum Type types[3];
     GetBattlerTypes(ctx->battlerAtk, TRUE, types);
-    
-    if (ctx->moveType != TYPE_MYSTERY)
+    enum BattlerId partner = GetPartnerBattler(ctx->battlerAtk);
+
+    if (ctx->moveType != TYPE_MYSTERY && ctx->move != MOVE_STRUGGLE)
     {
-        if (((IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType) || GetSubTypeSTAB(ctx)) && ctx->move != MOVE_STRUGGLE)
-         || (gBattleStruct->pledgeState == PLEDGE_COMBO_ATTACK && IS_BATTLER_OF_TYPE(GetPartnerBattler(ctx->battlerAtk), ctx->moveType)))
+        if (HasSTAB(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk], ctx->moveType)
+         || (gBattleStruct->pledgeState == PLEDGE_COMBO_ATTACK && HasSTAB(partner, ctx->abilities[partner], ctx->moveType)))
         {
-            if (types[1] == types[0] && IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType))
-                return ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY ? UQ_4_12(2.25) : UQ_4_12(1.75);
+            if (types[1] == types[0] && TypeGivesSTAB(types[0], ctx->moveType))
+                return DoesAbilityBoostSTAB(ctx->abilities[ctx->battlerAtk]) ? UQ_4_12(2.25) : UQ_4_12(1.75);
             else
-                return ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY ? UQ_4_12(2.0) : UQ_4_12(1.5);
+                return DoesAbilityBoostSTAB(ctx->abilities[ctx->battlerAtk]) ? UQ_4_12(2.0) : UQ_4_12(1.5);
+        }
+        else if (HasPartialSTAB(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk], ctx->moveType))
+        {
+            if (types[1] == types[0] && TypeGivesPartialSTAB(types[0], ctx->moveType))
+                return DoesAbilityBoostSTAB(ctx->abilities[ctx->battlerAtk]) ? UQ_4_12(1.625) : UQ_4_12(1.375);
+            else
+                return DoesAbilityBoostSTAB(ctx->abilities[ctx->battlerAtk]) ? UQ_4_12(1.5) : UQ_4_12(1.25);
         }
     }
     return UQ_4_12(1.0);

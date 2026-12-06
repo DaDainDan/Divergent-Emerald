@@ -305,7 +305,16 @@ enum BattleFrontierTiers
     EXOTIC_TIER,
     PRESTIGE_TIER,
     REGAL_TIER,
+    MYTHICAL_TIER,
+    LEGENDARY_TIER,
+    DIVINE_TIER,
+    // Distinct designations that share a value (and randomizer pool) with another tier
+    MYTHICAL_MINUS_TIER = REGAL_TIER,   // Mythical-flagged, but only Regal in power
+    REGAL_PLUS_TIER = MYTHICAL_TIER,    // Not mythical, but Mythical in power
 };
+
+// Converts an EXP yield modifier (0 to 1, in steps of 0.125) to the eighths stored in .expYieldModifier
+#define EXP_MODIFIER(m) ((u32)((m) * 8))
 
 #define F_SUMMARY_SCREEN_FLIP_SPRITE 0x80
 
