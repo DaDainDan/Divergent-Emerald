@@ -513,7 +513,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .levelUpLearnset = sTyphlosionLevelUpLearnset,
         .teachableLearnset = sTyphlosionTeachableLearnset,
         .formSpeciesIdTable = sTyphlosionFormSpeciesIdTable,
-        .shinySpecies = SPECIES_TYPHLOSION_HISUI,
+        //.shinySpecies = SPECIES_TYPHLOSION_HISUI,
     },
 
 #if P_HISUIAN_FORMS

@@ -1165,12 +1165,27 @@ void SetBoxMonPerfectIVs(struct BoxPokemon *mon, u32 numPerfect)
     }
 }
 
+static bool32 TrySwapShinySpecies(enum Species *species, bool32 *isShiny)
+{
+    enum Species shinySpecies;
+
+    if (!*isShiny)
+        return FALSE;
+    shinySpecies = GetShinySpecies(*species);
+    if (shinySpecies == SPECIES_NONE)
+        return FALSE;
+    *species = shinySpecies;
+    *isShiny = FALSE;
+    return TRUE;
+}
+
 void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32 personality, struct OriginalTrainerId trainerId)
 {
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
     u32 value;
     u16 checksum;
     bool32 isShiny;
+    bool32 isShinySpecies = FALSE;
 
     ZeroBoxMonData(boxMon);
     // Determine original trainer ID
@@ -1188,6 +1203,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
     {
         value = READ_OTID_FROM_SAVE;
         isShiny = ComputePlayerShinyOdds(personality, value);
+        isShinySpecies = TrySwapShinySpecies(&species, &isShiny);
     }
 
     SetBoxMonData(boxMon, MON_DATA_PERSONALITY, &personality);
@@ -1197,6 +1213,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
     SetBoxMonData(boxMon, MON_DATA_CHECKSUM, &checksum);
     EncryptBoxMon(boxMon);
     SetBoxMonData(boxMon, MON_DATA_IS_SHINY, &isShiny);
+    SetBoxMonData(boxMon, MON_DATA_IS_SHINY_SPECIES, &isShinySpecies);
     StringCopy(speciesName, GetSpeciesName(species));
     SetBoxMonData(boxMon, MON_DATA_NICKNAME, speciesName);
     SetBoxMonData(boxMon, MON_DATA_LANGUAGE, &gGameLanguage);
@@ -2699,6 +2716,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = (shinyValue < SHINY_ODDS) ^ boxMon->shinyModifier;
             break;
         }
+        case MON_DATA_IS_SHINY_SPECIES:
+            retVal = boxMon->isShinySpecies;
+            break;
         case MON_DATA_HIDDEN_NATURE:
         {
             u32 nature = GetNatureFromPersonality(boxMon->personality);
@@ -3131,6 +3151,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             boxMon->shinyModifier = (shinyValue < SHINY_ODDS) ^ isShiny;
             break;
         }
+        case MON_DATA_IS_SHINY_SPECIES:
+            SET8(boxMon->isShinySpecies);
+            break;
         case MON_DATA_HIDDEN_NATURE:
         {
             u32 nature = GetNatureFromPersonality(boxMon->personality);
@@ -3589,6 +3612,14 @@ const struct FormChange *GetSpeciesFormChanges(enum Species species)
     if (formChanges == NULL)
         return gSpeciesInfo[SPECIES_NONE].formChangeTable;
     return formChanges;
+}
+
+enum Species GetShinySpecies(enum Species species)
+{
+    enum Species shinySpecies = gSpeciesInfo[SanitizeSpeciesId(species)].shinySpecies;
+    if (!FlagGet(P_FLAG_SHINY_SPECIES) || shinySpecies == SPECIES_NONE || !IsSpeciesEnabled(shinySpecies))
+        return SPECIES_NONE;
+    return shinySpecies;
 }
 
 u8 CalculatePPWithBonus(enum Move move, u8 ppBonuses, u8 moveIndex)
@@ -7249,8 +7280,13 @@ void CreateMonFromTemplate(struct Pokemon *mon, const struct PokemonTemplate *mo
 {
     enum Species species = ResolveSpecies(monTemplate->species);
     u8 level = ResolveLevel(monTemplate->level);
+    bool32 forceShiny = monTemplate->doNotUseDefaultShinyness && monTemplate->isShiny != SHINY_MODE_RANDOM;
+    bool32 isShiny = forceShiny && ResolveShinyness(monTemplate->isShiny);
+    bool32 isShinySpecies = TrySwapShinySpecies(&species, &isShiny);
     u32 personality = ResolvePersonality(species, monTemplate->gender, monTemplate->nature, monTemplate->origin);
-    CreateMon(mon, species, level, personality, OTID_STRUCT_PLAYER_ID);
+    // Player's ID as a preset OT skips the shiny roll
+    CreateMon(mon, species, level, personality, forceShiny ? OTID_STRUCT_PRESET(READ_OTID_FROM_SAVE) : OTID_STRUCT_PLAYER_ID);
+    species = GetMonData(mon, MON_DATA_SPECIES);
 
     enum Item heldItem = ResolveHeldItem(monTemplate->heldItem);
     SetMonData(mon, MON_DATA_HELD_ITEM, &heldItem);
@@ -7261,10 +7297,10 @@ void CreateMonFromTemplate(struct Pokemon *mon, const struct PokemonTemplate *mo
         SetMonData(mon, MON_DATA_POKEBALL, &ball);
     }
 
-    if (monTemplate->doNotUseDefaultShinyness && monTemplate->isShiny != SHINY_MODE_RANDOM)
+    if (forceShiny)
     {
-        bool32 isShiny = ResolveShinyness(monTemplate->isShiny);
         SetMonData(mon, MON_DATA_IS_SHINY, &isShiny);
+        SetMonData(mon, MON_DATA_IS_SHINY_SPECIES, &isShinySpecies);
     }
 
     if (monTemplate->doNotUseDefaultAbility)

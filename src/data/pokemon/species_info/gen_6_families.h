@@ -5357,7 +5357,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sSliggooLevelUpLearnset,
         .teachableLearnset = sSliggooTeachableLearnset,
         .formSpeciesIdTable = sSliggooFormSpeciesIdTable,
-        .shinySpecies = SPECIES_SLIGGOO_HISUI,
+        //.shinySpecies = SPECIES_SLIGGOO_HISUI,
         .evolutions = EVOLUTION({EVO_LEVEL, 51, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_RAIN})},
                                 {EVO_LEVEL, 51, SPECIES_GOODRA, CONDITIONS({IF_WEATHER, WEATHER_FOG})}),
     },
@@ -5432,7 +5432,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sGoodraLevelUpLearnset,
         .teachableLearnset = sGoodraTeachableLearnset,
         .formSpeciesIdTable = sGoodraFormSpeciesIdTable,
-        .shinySpecies = SPECIES_GOODRA_HISUI,
+        //.shinySpecies = SPECIES_GOODRA_HISUI,
     },
 
 #if P_HISUIAN_FORMS
@@ -6491,7 +6491,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sAvaluggLevelUpLearnset,
         .teachableLearnset = sAvaluggTeachableLearnset,
         .formSpeciesIdTable = sAvaluggFormSpeciesIdTable,
-        .shinySpecies = SPECIES_AVALUGG_HISUI,
+        //.shinySpecies = SPECIES_AVALUGG_HISUI,
     },
 
 #if P_HISUIAN_FORMS

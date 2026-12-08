@@ -1537,7 +1537,7 @@
 #define FLAG_RANDOM_BASE_STATS                      (SYSTEM_FLAGS + 0x9A)
 #define FLAG_RANDOM_WILD_ONE_TO_ONE                 (SYSTEM_FLAGS + 0x9B)
 #define FLAG_RANDOM_LEARNSET_BIAS                   (SYSTEM_FLAGS + 0x9C)
-#define FLAG_UNUSED_0x8FD                           (SYSTEM_FLAGS + 0x9D) // Unused Flag
+#define FLAG_SHINY_SPECIES                          (SYSTEM_FLAGS + 0x9D)
 #define FLAG_RANDOM_STARTER_THREE_STAGE             (SYSTEM_FLAGS + 0x9E)
 #define FLAG_UNUSED_0x8FF                           (SYSTEM_FLAGS + 0x9F) // Unused Flag
 #define FLAG_UNUSED_0x900                           (SYSTEM_FLAGS + 0xA0) // Unused Flag

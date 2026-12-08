@@ -215,7 +215,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .levelUpLearnset = sDecidueyeLevelUpLearnset,
         .teachableLearnset = sDecidueyeTeachableLearnset,
         .formSpeciesIdTable = sDecidueyeFormSpeciesIdTable,
-        .shinySpecies = SPECIES_DECIDUEYE_HISUI,
+        //.shinySpecies = SPECIES_DECIDUEYE_HISUI,
     },
 
 #if P_HISUIAN_FORMS

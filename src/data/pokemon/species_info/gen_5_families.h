@@ -809,7 +809,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sSamurottLevelUpLearnset,
         .teachableLearnset = sSamurottTeachableLearnset,
         .formSpeciesIdTable = sSamurottFormSpeciesIdTable,
-        .shinySpecies = SPECIES_SAMUROTT_HISUI,
+        //.shinySpecies = SPECIES_SAMUROTT_HISUI,
     },
 
 #if P_HISUIAN_FORMS
@@ -4499,7 +4499,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sLilligantLevelUpLearnset,
         .teachableLearnset = sLilligantTeachableLearnset,
         .formSpeciesIdTable = sLilligantFormSpeciesIdTable,
-        .shinySpecies = SPECIES_LILLIGANT_HISUI,
+        //.shinySpecies = SPECIES_LILLIGANT_HISUI,
     },
 
 #if P_HISUIAN_FORMS
@@ -12120,7 +12120,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sBraviaryLevelUpLearnset,
         .teachableLearnset = sBraviaryTeachableLearnset,
         .formSpeciesIdTable = sBraviaryFormSpeciesIdTable,
-        .shinySpecies = SPECIES_BRAVIARY_HISUI,
+        //.shinySpecies = SPECIES_BRAVIARY_HISUI,
     },
 
 #if P_HISUIAN_FORMS

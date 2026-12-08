@@ -70,6 +70,7 @@
 // Eg: Replace with FLAG_UNUSED_0x264 so you can use that flag to toggle the feature.
 #define P_FLAG_FORCE_SHINY               FLAG_FORCED_SHINY  // If this flag is set, all wild and gift Pokémon will forced into being Shiny.
 #define P_FLAG_FORCE_NO_SHINY            0  // If this flag is set, all wild and gift Pokémon will forced into NOT being Shiny.
+#define P_FLAG_SHINY_SPECIES             FLAG_SHINY_SPECIES  // If this flag is set, wild and gift Pokémon that roll Shiny become their .shinySpecies instead, with standard colors.
 
 // Go here if you want to disable specific families of Pokémon.
 #include "config/species_enabled.h"

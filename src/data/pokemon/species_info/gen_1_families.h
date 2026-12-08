@@ -4112,7 +4112,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sRaichuLevelUpLearnset,
         .teachableLearnset = sRaichuTeachableLearnset,
         .formSpeciesIdTable = sRaichuFormSpeciesIdTable,
-        .shinySpecies = SPECIES_RAICHU_ALOLA,
+        //.shinySpecies = SPECIES_RAICHU_ALOLA,
     },
 
 #if P_ALOLAN_FORMS
@@ -13859,7 +13859,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sExeggutorLevelUpLearnset,
         .teachableLearnset = sExeggutorTeachableLearnset,
         .formSpeciesIdTable = sExeggutorFormSpeciesIdTable,
-        .shinySpecies = SPECIES_EXEGGUTOR_ALOLA,
+        //.shinySpecies = SPECIES_EXEGGUTOR_ALOLA,
     },
 
 #if P_ALOLAN_FORMS
@@ -14094,7 +14094,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sMarowakLevelUpLearnset,
         .teachableLearnset = sMarowakTeachableLearnset,
         .formSpeciesIdTable = sMarowakFormSpeciesIdTable,
-        .shinySpecies = SPECIES_MAROWAK_ALOLA,
+        //.shinySpecies = SPECIES_MAROWAK_ALOLA,
         .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_KANGASKHAN, CONDITIONS({IF_MIN_FRIENDSHIP, FRIENDSHIP_EVO_THRESHOLD})}),
     },
 
@@ -14859,7 +14859,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sWeezingLevelUpLearnset,
         .teachableLearnset = sWeezingTeachableLearnset,
         .formSpeciesIdTable = sWeezingFormSpeciesIdTable,
-        .shinySpecies = SPECIES_WEEZING_GALAR,
+        //.shinySpecies = SPECIES_WEEZING_GALAR,
     },
 
 #if P_GALARIAN_FORMS
@@ -16563,7 +16563,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMrMimeTeachableLearnset,
         .eggMoveLearnset = sMrMimeEggMoveLearnset,
         .formSpeciesIdTable = sMrMimeFormSpeciesIdTable,
-        .shinySpecies = SPECIES_MR_MIME_GALAR,
+        //.shinySpecies = SPECIES_MR_MIME_GALAR,
     },
 
 #if P_GALARIAN_FORMS

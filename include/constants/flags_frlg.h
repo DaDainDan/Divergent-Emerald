@@ -2627,7 +2627,7 @@
 #define FLAG_UNUSED_0x8FA                           0
 #define FLAG_UNUSED_0x8FB                           0
 #define FLAG_UNUSED_0x8FC                           0
-#define FLAG_UNUSED_0x8FD                           0
+#define FLAG_SHINY_SPECIES                          0
 #define FLAG_UNUSED_0x8FE                           0
 #define FLAG_UNUSED_0x8FF                           0
 #define FLAG_UNUSED_0x900                           0
