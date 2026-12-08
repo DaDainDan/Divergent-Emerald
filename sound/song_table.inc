@@ -580,6 +580,10 @@ gSongTable::
 	song mus_eterna_forest, MUSIC_PLAYER_BGM, 0
 	song mus_dp_canalave_night, MUSIC_PLAYER_BGM, 0
 	song mus_johto_route_47, MUSIC_PLAYER_BGM, 0
+	song mus_ns_castle_bridge, MUSIC_PLAYER_BGM, 0
+	song mus_undella_town_autumn_spring_winter, MUSIC_PLAYER_BGM, 0
+	song mus_geosenge_town, MUSIC_PLAYER_BGM, 0
+	song mus_unova_route_12_autumn_square_harp, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

@@ -4202,7 +4202,11 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_XY_ROUTE_15) \
     X(MUS_ETERNA_FOREST) \
     X(MUS_DP_CANALAVE_NIGHT) \
-    X(MUS_JOHTO_ROUTE_47)
+    X(MUS_JOHTO_ROUTE_47) \
+    X(MUS_NS_CASTLE_BRIDGE) \
+    X(MUS_UNDELLA_TOWN_AUTUMN_SPRING_WINTER) \
+    X(MUS_GEOSENGE_TOWN) \
+    X(MUS_UNOVA_ROUTE_12_AUTUMN_SQUARE_HARP)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \

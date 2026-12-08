@@ -138,3 +138,18 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - [Data Files](https://www.pokecommunity.com/showthread.php?t=417909)
 - [Complete FireRed Upgrade](https://github.com/Skeli789/Complete-Fire-Red-Upgrade)
 - [pokeemerald](https://github.com/pret/pokeemerald/)
+
+## Divergent-Emerald specifics
+### GBA Remixes of newer Pokemon music:
+- [MezmerKaiser](https://www.youtube.com/user/Master72594)
+  - Most new music, the GOAT of GBA remixes imho
+- [FL.Remix](https://www.youtube.com/@PkmnSoundFontRemix)
+  - Vs. Wally Theme
+- [ROM Hacking Music Pack - 160+ MIDI Songs ready to use with Sappy!](https://www.pokecommunity.com/threads/527582/)
+  - XY Route 15
+  - XY Boutique
+  - ORAS Soaring Illusions
+
+### NPC Objects
+- [RSE Evil Team Overworld Sprites](https://www.deviantart.com/justin8964/art/958747263)
+

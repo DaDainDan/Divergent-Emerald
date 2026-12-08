@@ -43,7 +43,7 @@ voice_group universal
     voice_directsound 60, 0, DirectSoundWaveData_unknown_viola_5A7EDC, 255, 0, 255, 127                         @ 41 viola (pinball)
     voice_directsound 60, 0, DirectSoundWaveData_unknown_contrabass_5A8470, 255, 0, 255, 127                    @ 42 contrabass (pinball)
     voice_directsound 60, 0, DirectSoundWaveData_unknown_contrabass_5A8470, 255, 0, 255, 127                    @ 43 contrabass (pinball)
-    voice_keysplit voicegroup_strings_keysplit, keysplit_strings                                                @ 44 string ensemble (tremolo strings slot, as in pinball)
+    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 216, 0, 165                    @ 45 pizzicato strings
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 246, 0, 235                                 @ 46 harp
     voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 165, 154, 153                            @ 47 timpani
@@ -94,8 +94,8 @@ voice_group universal
     voice_programmable_wave_alt 60, 0, ProgrammableWaveData_8, 0, 1, 12, 0                                      @ 92 PSG wv8 (rg_route11)
     voice_directsound 60, 0, DirectSoundWaveData_unknown_picked_bass_5A37F4, 255, 241, 0, 127                   @ 93 picked bass (pinball; no free bass slot left)
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+    voice_keysplit_all voicegroup_emerald_drumset_1                                                             @ 95 Emerald drumset 1
+    voice_keysplit_all voicegroup_pinball_drumset                                                               @ 96 Pinball RS drumset (rs_drumset + keys 44/49/51)
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
     voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -121,9 +121,9 @@ voice_group universal
     voice_directsound_no_resample 64, 54, DirectSoundWaveData_sc88pro_orchestra_cymbal_crash, 8, 0, 255, 216    @ 119 reverse cymbal (percussion)
     voice_directsound 60, 0, DirectSoundWaveData_sd90_special_scream_drive, 255, 0, 255, 165                    @ 120 scream drive
     voice_directsound 60, 0, DirectSoundWaveData_unknown_whistle_5ABE38, 255, 0, 255, 127                       @ 121 coach whistle (pinball, sfx)
-    voice_directsound 60, 0, DirectSoundWaveData_unknown_7, 255, 0, 255, 127                              @ 122 bubbles (sfx)
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-    voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+    voice_directsound 60, 0, DirectSoundWaveData_unknown_7, 255, 0, 255, 127                                    @ 122 wave? (sfx)
+    voice_directsound 60, 0, DirectSoundWaveData_sc88pro_bubbles, 255, 0, 255, 127                              @ 123 bubbles (sfx)
+    voice_directsound 60, 0, DirectSoundWaveData_sc88pro_wind, 255, 0, 255, 127                                 @ 124 wind (sfx)
     voice_noise_alt 60, 0, 0, 0, 1, 0, 0                                                                        @ 125 PSG noise (slateport)
     voice_noise_alt 60, 0, 0, 0, 2, 6, 0                                                                        @ 126 GB noise (rg_vs_wild)
     voice_noise_alt 60, 0, 0, 0, 1, 6, 1                                                                        @ 127 GB noise (rg_vs_wild)

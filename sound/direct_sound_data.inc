@@ -9109,11 +9109,3 @@ DirectSoundWaveData_unknown_viola_5A7EDC::
 	.align 2
 DirectSoundWaveData_unknown_whistle_5ABE38::
 	.incbin "sound/direct_sound_samples/unknown_whistle_5ABE38.bin"
-
-	.align 2
-DirectSoundWaveData_unknown_snare_535D10::
-	.incbin "sound/direct_sound_samples/unknown_snare_535D10.bin"
-
-	.align 2
-DirectSoundWaveData_unknown_hand_clap_536404::
-	.incbin "sound/direct_sound_samples/unknown_hand_clap_536404.bin"
