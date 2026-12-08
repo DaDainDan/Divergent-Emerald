@@ -1027,11 +1027,12 @@ void HandleMoveSwitching(enum BattlerId battler)
             moveInfo->maxPP[gMoveSelectionCursor[battler]] = moveInfo->maxPP[gMultiUsePlayerCursor];
             moveInfo->maxPP[gMultiUsePlayerCursor] = i;
 
-            if (gBattleMons[battler].volatiles.mimickedMoves & (1u << gMoveSelectionCursor[battler]))
-            {
-                gBattleMons[battler].volatiles.mimickedMoves &= ~(1u << gMoveSelectionCursor[battler]);
-                gBattleMons[battler].volatiles.mimickedMoves |= 1u << gMultiUsePlayerCursor;
-            }
+            u32 cursorBit = 1u << gMoveSelectionCursor[battler];
+            u32 otherBit = 1u << gMultiUsePlayerCursor;
+            u32 mimicked = gBattleMons[battler].volatiles.mimickedMoves;
+
+            if (!(mimicked & cursorBit) != !(mimicked & otherBit))
+                gBattleMons[battler].volatiles.mimickedMoves ^= cursorBit | otherBit;
 
             MoveSelectionDisplayMoveNames(battler);
 

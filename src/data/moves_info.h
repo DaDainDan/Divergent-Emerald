@@ -20857,17 +20857,23 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Eternabeam"),
         .description = COMPOUND_STRING(
             "Eternatus' strongest move.\n"
-            "The user rests next turn."),
-        .effect = EFFECT_HIT,
-        .power = 160,
+            "Always K.O.'s the target."),
+        .effect = EFFECT_OHKO,
+        .power = 1,
         .type = TYPE_DRAGON,
-        .accuracy = 90,
+        .accuracy = 100,
         .pp = 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .learnTime = LEARN_NEVER,
         .metronomeBanned = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .instructBanned = TRUE,
+        .assistBanned = TRUE,
+        .mimicBanned = TRUE,
+        .sketchBanned = TRUE,
         .projectileMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RECHARGE,
@@ -27800,6 +27806,61 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_SELECTED,
     },
 
+    [MOVE_LIGHT_THAT_BURNS_THE_SKY] =
+    {
+        .name = COMPOUND_STRING("Empyrean Power"),
+        .description = COMPOUND_STRING(
+            "Always K.O.'s the target.\n"
+            "Ignores Abilities."),
+        .effect = EFFECT_OHKO,
+        .power = 1,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .learnTime = LEARN_NEVER,
+        .ignoresTargetAbility = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .instructBanned = TRUE,
+        .assistBanned = TRUE,
+        .mimicBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_LightThatBurnsTheSky,
+    },
+
+    [MOVE_PRISM_BREAK] =
+    {
+        .name = COMPOUND_STRING("Prism Break"),
+        .description = COMPOUND_STRING(
+            "Necrozma breaks its armor\n"
+            "in order to transform."),
+        .effect = EFFECT_PRISM_BREAK,
+        .power = 0,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_USER,
+        .priority = 2,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .learnTime = LEARN_NEVER,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .instructBanned = TRUE,
+        .assistBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_MAKE_FOLLOWING_MONS_NERVOUS,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Harden,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {
@@ -28365,23 +28426,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_SPECIAL,
         .ignoresTargetAbility = TRUE,
         .battleAnimScript = gBattleAnimMove_MenacingMoonrazeMaelstrom,
-    },
-    [MOVE_LIGHT_THAT_BURNS_THE_SKY] =
-    {
-        .name = COMPOUND_STRING("Light That Burns the Sky"),
-        .description = COMPOUND_STRING(
-            "Uses Atk or Sp. Atk, whicher\n"
-            "is higher. Ignores Abilities."),
-        .effect = EFFECT_PHOTON_GEYSER,
-        .power = 200,
-        .type = TYPE_PSYCHIC,
-        .accuracy = 0,
-        .pp = 1,
-        .target = TARGET_SELECTED,
-        .priority = 0,
-        .category = DAMAGE_CATEGORY_SPECIAL,
-        .ignoresTargetAbility = TRUE,
-        .battleAnimScript = gBattleAnimMove_LightThatBurnsTheSky,
     },
     [MOVE_SOUL_STEALING_7_STAR_STRIKE] =
     {

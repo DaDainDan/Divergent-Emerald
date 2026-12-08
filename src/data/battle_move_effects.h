@@ -2263,4 +2263,10 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 7,
         .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
+
+    [EFFECT_PRISM_BREAK] =
+    {
+        .battleScript = BattleScript_EffectPrismBreak,
+        .battleTvScore = 0, // TODO: Assign points
+    },
 };

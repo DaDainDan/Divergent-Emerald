@@ -6495,6 +6495,14 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))
                 targetSpecies = formChanges[i].targetSpecies;
             break;
+        case FORM_CHANGE_PRISM_BREAK:
+            if (ctx.prismBreak == 2)
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
+        case FORM_CHANGE_BATTLE_STOCKPILE:
+            if (ctx.stockpileCounter >= formChanges[i].param1)
+                targetSpecies = formChanges[i].targetSpecies;
+            break;
         case FORM_CHANGE_BATTLE_BEFORE_MOVE_CATEGORY:
             if (formChanges[i].param1 == GetBattleMoveCategory(gCurrentMove)
                 && (formChanges[i].param2 == ABILITY_NONE || formChanges[i].param2 == ctx.ability))

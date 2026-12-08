@@ -3359,6 +3359,7 @@ static void Cmd_switchindataupdate(void)
     }
 
     SwitchInClearSetData(battler, &oldData.volatiles);
+    UpdateFormSignatureMoves(battler);
 
     if (gBattleTypeFlags & BATTLE_TYPE_PALACE
         && gBattleMons[battler].maxHP / 2 >= gBattleMons[battler].hp
@@ -5547,16 +5548,17 @@ static void Cmd_stockpiletohpheal(void)
 
     if (gBattleMons[gBattlerAttacker].maxHP == gBattleMons[gBattlerAttacker].hp)
     {
-        gBattleMons[gBattlerAttacker].volatiles.stockpileCounter = 0;
         gBattlescriptCurrInstr = failInstr;
         gBattlerTarget = gBattlerAttacker;
     }
     else
     {
-        if (gBattleMons[gBattlerAttacker].volatiles.stockpileCounter > 0)
+        u32 stockpileCount = gBattleMons[gBattlerAttacker].volatiles.stockpileCounter;
+
+        if (stockpileCount > 0)
         {
-            SetHealAmount(gBattlerAttacker, GetNonDynamaxMaxHP(gBattlerAttacker) / (1 << (3 - gBattleMons[gBattlerAttacker].volatiles.stockpileCounter)), gFieldStatuses);
-            gBattleScripting.animTurn = gBattleMons[gBattlerAttacker].volatiles.stockpileCounter;
+            SetHealAmount(gBattlerAttacker, GetSwallowHealAmount(GetNonDynamaxMaxHP(gBattlerAttacker), stockpileCount), gFieldStatuses);
+            gBattleScripting.animTurn = min(stockpileCount, 3); // The animation only has versions for up to 3
         }
         else // Snatched move
         {
@@ -12965,22 +12967,27 @@ void BS_ExpendStockpile(void)
     bool8 attack = FALSE, spatk = FALSE, speed = FALSE;
     enum Ability abilityAtk = GetBattlerAbility(gBattlerAttacker);
 
-    if (gBattleMons[gBattlerAttacker].volatiles.stockpileCounter > 0)
+    u32 stockpileCount = gBattleMons[gBattlerAttacker].volatiles.stockpileCounter;
+
+    if (stockpileCount > 0)
     {
+        // Net of the Sp. Atk Energy Sink gave
+        s32 spAtkChange = stockpileCount - gBattleMons[gBattlerAttacker].volatiles.stockpileSpAtk;
+
         if (CompareStat(gBattlerAttacker, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, abilityAtk))
         {
             attack = TRUE;
-            SetStatChange(gBattlerAttacker, STAT_ATK, gBattleMons[gBattlerAttacker].volatiles.stockpileCounter);
-        }  
-        if (CompareStat(gBattlerAttacker, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, abilityAtk))
+            SetStatChange(gBattlerAttacker, STAT_ATK, stockpileCount);
+        }
+        if (spAtkChange > 0 && CompareStat(gBattlerAttacker, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, abilityAtk))
         {
             spatk = TRUE;
-            SetStatChange(gBattlerAttacker, STAT_SPATK, gBattleMons[gBattlerAttacker].volatiles.stockpileCounter);
+            SetStatChange(gBattlerAttacker, STAT_SPATK, spAtkChange);
         }
         if (CompareStat(gBattlerAttacker, STAT_SPEED, MAX_STAT_STAGE, CMP_LESS_THAN, abilityAtk))
         {
             speed = TRUE;
-            SetStatChange(gBattlerAttacker, STAT_SPEED, gBattleMons[gBattlerAttacker].volatiles.stockpileCounter);
+            SetStatChange(gBattlerAttacker, STAT_SPEED, stockpileCount);
         }
     }
     else // Snatch
@@ -13003,9 +13010,14 @@ void BS_ExpendStockpile(void)
     }
 
     if (!attack && !spatk && !speed)
+    {
         gBattlescriptCurrInstr = cmd->failInstr;
+    }
     else
+    {
+        gBattleMons[gBattlerAttacker].volatiles.stockpileSpAtk = 0;
         gBattlescriptCurrInstr = cmd->nextInstr;
+    }
 }
 
 void BS_ShiftStatsToTarget(void)

@@ -1707,6 +1707,7 @@ static const struct FormChange sNecrozmaDuskManeFormChangeTable[] =
 {
 #if P_ULTRA_BURST_FORMS
     {FORM_CHANGE_BATTLE_ULTRA_BURST,    SPECIES_NECROZMA_ULTRA, ITEM_ULTRANECROZIUM_Z},
+    {FORM_CHANGE_PRISM_BREAK,           SPECIES_NECROZMA_ULTRA},
 #endif
     {FORM_CHANGE_FAINT,                 SPECIES_NECROZMA_DUSK_MANE},
     {FORM_CHANGE_END_BATTLE,            SPECIES_NECROZMA_DUSK_MANE},
@@ -1716,6 +1717,7 @@ static const struct FormChange sNecrozmaDawnWingsFormChangeTable[] =
 {
 #if P_ULTRA_BURST_FORMS
     {FORM_CHANGE_BATTLE_ULTRA_BURST,    SPECIES_NECROZMA_ULTRA, ITEM_ULTRANECROZIUM_Z},
+    {FORM_CHANGE_PRISM_BREAK,           SPECIES_NECROZMA_ULTRA},
 #endif
     {FORM_CHANGE_FAINT,                 SPECIES_NECROZMA_DAWN_WINGS},
     {FORM_CHANGE_END_BATTLE,            SPECIES_NECROZMA_DAWN_WINGS},
@@ -1723,6 +1725,7 @@ static const struct FormChange sNecrozmaDawnWingsFormChangeTable[] =
 };
 static const struct FormChange sNecrozmaUltraFormChangeTable[] =
 {
+    {FORM_CHANGE_BATTLE_AFTER_MOVE, SPECIES_NONE, MOVE_LIGHT_THAT_BURNS_THE_SKY},
     {FORM_CHANGE_FAINT},
     {FORM_CHANGE_END_BATTLE},
     {FORM_CHANGE_TERMINATOR},
@@ -2057,6 +2060,22 @@ static const struct FormChange sZamazentaFormChangeTable[] =
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_ZAMAZENTA
+
+#if P_FAMILY_ETERNATUS
+static const struct FormChange sEternatusFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_STOCKPILE, SPECIES_ETERNATUS_ETERNAMAX, 6},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+static const struct FormChange sEternatusEternamaxFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_AFTER_MOVE, SPECIES_ETERNATUS, MOVE_ETERNABEAM},
+    {FORM_CHANGE_FAINT,             SPECIES_ETERNATUS},
+    {FORM_CHANGE_END_BATTLE,        SPECIES_ETERNATUS},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_ETERNATUS
 
 #if P_FAMILY_KUBFU
 static const struct FormChange sUrshifuSingleStrikeFormChangeTable[] =

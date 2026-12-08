@@ -1273,6 +1273,11 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         if (GetConfig(B_DARK_VOID_FAIL) >= GEN_7 && gBattleMons[cv->battlerAtk].species != SPECIES_DARKRAI)
             battleScript = BattleScript_PokemonCantUseTheMove;
         break;
+    case EFFECT_PRISM_BREAK:
+        if (gBattleMons[cv->battlerAtk].species != SPECIES_NECROZMA_DAWN_WINGS
+         && gBattleMons[cv->battlerAtk].species != SPECIES_NECROZMA_DUSK_MANE)
+            battleScript = BattleScript_PokemonCantUseTheMove;
+        break;
     case EFFECT_AURA_WHEEL:
         if (gBattleMons[cv->battlerAtk].species != SPECIES_MORPEKO_FULL_BELLY
          && gBattleMons[cv->battlerAtk].species != SPECIES_MORPEKO_HANGRY)
@@ -1419,7 +1424,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_STOCKPILE:
-        if (gBattleMons[cv->battlerAtk].volatiles.stockpileCounter >= 3)
+        if (gBattleMons[cv->battlerAtk].volatiles.stockpileCounter >= GetStockpileCap(cv->battlerAtk))
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_STUFF_CHEEKS:
@@ -3951,8 +3956,11 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
                 u32 moveIndex = gBattleStruct->chosenMovePositions[cv->battlerAtk];
 
                 gBattleMons[cv->battlerAtk].pp[moveIndex] = 0;
-                BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, moveIndex + REQUEST_PPMOVE1_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].pp[moveIndex]), &gBattleMons[cv->battlerAtk].pp[moveIndex]);
-                MarkBattlerForControllerExec(cv->battlerAtk);
+                if (MOVE_IS_PERMANENT(cv->battlerAtk, moveIndex))
+                {
+                    BtlController_EmitSetMonData(cv->battlerAtk, B_COMM_TO_CONTROLLER, moveIndex + REQUEST_PPMOVE1_BATTLE, 0, sizeof(gBattleMons[cv->battlerAtk].pp[moveIndex]), &gBattleMons[cv->battlerAtk].pp[moveIndex]);
+                    MarkBattlerForControllerExec(cv->battlerAtk);
+                }
                 PREPARE_MOVE_BUFFER(gBattleTextBuff1, gBattleMons[cv->battlerAtk].moves[moveIndex])
                 BattleScriptCall(BattleScript_GrudgeTakesPP);
                 result = MOVEEND_RESULT_RUN_SCRIPT;
@@ -4475,12 +4483,18 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
 
         switch (cv->moveEffect)
         {
-        case EFFECT_SPIT_UP:
-        case EFFECT_SWALLOW:
+        // Spit Up and Swallow keep their stockpiles; only Expend uses them up
         case EFFECT_EXPEND:
             if (!gBattleStruct->unableToUseMove)
             {
                 gBattleMons[cv->battlerAtk].volatiles.stockpileCounter = 0;
+
+                // Expend failed
+                if (gBattleMons[gBattlerAttacker].volatiles.stockpileSpAtk > 0)
+                {
+                    SetStatChange(gBattlerAttacker, STAT_SPATK, -1 * gBattleMons[gBattlerAttacker].volatiles.stockpileSpAtk);
+                    gBattleMons[gBattlerAttacker].volatiles.stockpileSpAtk = 0;
+                }
 
                 if (gBattleMons[cv->battlerAtk].volatiles.stockpileDef > 0)
                 {
@@ -4947,8 +4961,11 @@ static enum MoveEndResult MoveEndFormChange(struct BattleCalcValues *cv)
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
 
     if (gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId == PARTY_SIZE
-     && TryBattleFormChange(cv->battlerAtk, FORM_CHANGE_BATTLE_AFTER_MOVE, cv->abilities[cv->battlerAtk]))
+     && (TryBattleFormChange(cv->battlerAtk, FORM_CHANGE_BATTLE_AFTER_MOVE, cv->abilities[cv->battlerAtk])
+      || TryBattleFormChange(cv->battlerAtk, FORM_CHANGE_PRISM_BREAK, cv->abilities[cv->battlerAtk])))
     {
+        // Prevents re-bursting after reverting
+        gBattleMons[cv->battlerAtk].volatiles.prismBreak = 0;
         result = MOVEEND_RESULT_RUN_SCRIPT;
         BattleScriptCall(BattleScript_AttackerFormChangeMoveEffect);
     }

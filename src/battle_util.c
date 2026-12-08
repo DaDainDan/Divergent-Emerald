@@ -4634,12 +4634,31 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (gBattlerAttacker != gBattlerTarget
             && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
             && IsBattlerAlive(battler)
-            && IsBattleMoveSpecial(move)
-            && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            && IsBattleMoveSpecial(move))
             {
+                // Stockpiles even at max Sp. Atk
+                bool32 canRaiseSpAtk = CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility);
+                bool32 canStockpile = gBattleMons[battler].volatiles.stockpileCounter < GetStockpileCap(battler);
+
+                if (!canRaiseSpAtk && !canStockpile)
+                    break;
+
                 gEffectBattler = gBattlerAbility = battler;
-                SetStatChange(battler, STAT_SPATK, 1);
-                BattleScriptCall(BattleScript_AbilityStatChange);
+                if (canRaiseSpAtk)
+                    SetStatChange(battler, STAT_SPATK, 1);
+
+                if (canStockpile)
+                {
+                    if (canRaiseSpAtk)
+                        gBattleMons[battler].volatiles.stockpileSpAtk++;
+                    gBattleMons[battler].volatiles.stockpileCounter++;
+                    PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff3, 1, gBattleMons[battler].volatiles.stockpileCounter);
+                    BattleScriptCall(BattleScript_EnergySink);
+                }
+                else
+                {
+                    BattleScriptCall(BattleScript_AbilityStatChange);
+                }
                 effect++;
             }
             break;
@@ -7541,6 +7560,41 @@ static inline u32 IsFieldWaterSportAffected(enum Type moveType)
     return FALSE;
 }
 
+#define STOCKPILE_CAP              3
+#define STOCKPILE_CAP_ENERGY_SINK  6
+
+// Indexed by stockpile count
+static const u8 sSpitUpPower[STOCKPILE_CAP_ENERGY_SINK + 1] = {0, 50, 100, 150, 175, 200, 225};
+
+static const u8 sSwallowHealFraction[STOCKPILE_CAP_ENERGY_SINK + 1][2] =
+{
+    {0, 1},
+    {1, 4},
+    {1, 3},
+    {1, 2},
+    {3, 5},
+    {27, 40},
+    {3, 4},
+};
+
+u32 GetStockpileCap(enum BattlerId battler)
+{
+    if (GetBattlerAbility(battler) == ABILITY_ENERGY_SINK)
+        return STOCKPILE_CAP_ENERGY_SINK;
+    return STOCKPILE_CAP;
+}
+
+u32 GetSpitUpPower(u32 stockpileCount)
+{
+    return sSpitUpPower[min(stockpileCount, STOCKPILE_CAP_ENERGY_SINK)];
+}
+
+u32 GetSwallowHealAmount(u32 maxHP, u32 stockpileCount)
+{
+    stockpileCount = min(stockpileCount, STOCKPILE_CAP_ENERGY_SINK);
+    return maxHP * sSwallowHealFraction[stockpileCount][0] / sSwallowHealFraction[stockpileCount][1];
+}
+
 static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
 {
     enum BattlerId battlerAtk = ctx->battlerAtk;
@@ -7625,7 +7679,7 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
         basePower *= 1 + GetMoveStrikeCount(move) - gMultiHitCounter;
         break;
     case EFFECT_SPIT_UP:
-        basePower = 100 * gBattleMons[battlerAtk].volatiles.stockpileCounter;
+        basePower = GetSpitUpPower(gBattleMons[battlerAtk].volatiles.stockpileCounter);
         break;
     case EFFECT_REVENGE:
         if (gProtectStructs[battlerAtk].revengeDoubled & 1u << battlerDef)
@@ -10710,6 +10764,8 @@ enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormC
         .teraType = GetBattlerTeraType(battler),
         .level = gBattleMons[battler].level,
         .friendship = gBattleMons[battler].friendship,
+        .prismBreak = gBattleMons[battler].volatiles.prismBreak,
+        .stockpileCounter = gBattleMons[battler].volatiles.stockpileCounter,
     };
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
@@ -10768,6 +10824,65 @@ bool32 TryRevertPartyMonFormChange(u32 partyIndex)
     return changedForm;
 }
 
+struct FormSignatureMove
+{
+    enum Species species;
+    enum Move baseMove;
+    enum Move signatureMove;
+};
+
+// Battle-only move swaps, flagged like Mimic slots
+static const struct FormSignatureMove sFormSignatureMoves[] =
+{
+#if P_FAMILY_NECROZMA && P_ULTRA_BURST_FORMS
+    {SPECIES_NECROZMA_ULTRA, MOVE_PHOTON_GEYSER, MOVE_LIGHT_THAT_BURNS_THE_SKY},
+#endif
+#if P_FAMILY_ETERNATUS
+    {SPECIES_ETERNATUS_ETERNAMAX, MOVE_HYPER_BEAM, MOVE_ETERNABEAM},
+#endif
+    {SPECIES_NONE},
+};
+
+void UpdateFormSignatureMoves(enum BattlerId battler)
+{
+    struct Pokemon *mon = GetBattlerMon(battler);
+
+    if (gBattleMons[battler].volatiles.transformed)
+        return;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move partyMove = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+        for (u32 j = 0; sFormSignatureMoves[j].species != SPECIES_NONE; j++)
+        {
+            const struct FormSignatureMove *entry = &sFormSignatureMoves[j];
+
+            if (entry->baseMove != partyMove)
+                continue;
+
+            if (entry->species == gBattleMons[battler].species)
+            {
+                if (gBattleMons[battler].moves[i] != entry->signatureMove)
+                {
+                    gBattleMons[battler].moves[i] = entry->signatureMove;
+                    gBattleMons[battler].pp[i] = CalculatePPWithBonus(entry->signatureMove, gBattleMons[battler].ppBonuses, i);
+                    gBattleMons[battler].volatiles.mimickedMoves |= 1u << i;
+                }
+                break;
+            }
+            else if (gBattleMons[battler].moves[i] == entry->signatureMove)
+            {
+                // Left the form
+                gBattleMons[battler].moves[i] = partyMove;
+                gBattleMons[battler].pp[i] = GetMonData(mon, MON_DATA_PP1 + i);
+                gBattleMons[battler].volatiles.mimickedMoves &= ~(1u << i);
+                break;
+            }
+        }
+    }
+}
+
 bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum Ability ability)
 {
     struct Pokemon *mon = GetBattlerMon(battler);
@@ -10807,6 +10922,7 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         if (GetConfig(B_AUTOTOMIZE_FORM_CHANGE) >= GEN_6)
             gBattleMons[battler].volatiles.autotomizeCount = 0;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
+        UpdateFormSignatureMoves(battler);
         return TRUE;
     }
 

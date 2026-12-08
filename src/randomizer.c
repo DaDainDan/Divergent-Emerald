@@ -1951,6 +1951,9 @@ static enum Move RandomizeMoveWithBias(struct Sfc32State *state, enum Species sp
 enum Move RandomizeMove(enum Species species, enum Move move, u16 level) {
     if (!IsRandomizerFeatureEnabled(RANDOMIZER_FEATURE_LEARNSET))
         return move;
+    // Prism Break only works for Necrozma
+    if (move == MOVE_PRISM_BREAK)
+        return move;
 
     // We need to create a very stable seed that will always
     // return the same thing for the same pokemon at the same level

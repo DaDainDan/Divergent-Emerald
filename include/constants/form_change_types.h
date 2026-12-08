@@ -156,6 +156,11 @@ enum FormChanges
     // Form change that activates after using a move.
     // param1: move to check
     FORM_CHANGE_BATTLE_AFTER_MOVE,
+    // Form change that activates on 2nd use of Prism Break.
+    FORM_CHANGE_PRISM_BREAK,
+    // Form change that activates at the end of the turn once enough stockpiles are built. Uses up the stockpile.
+    // param1: stockpile count needed
+    FORM_CHANGE_BATTLE_STOCKPILE,
     // Form change that activates when Battle Bond is triggered.
     // param1: ability to check
     FORM_CHANGE_BATTLE_BOND,

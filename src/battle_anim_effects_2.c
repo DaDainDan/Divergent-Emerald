@@ -3811,6 +3811,6 @@ void AnimTask_GetFuryCutterHitCount(u8 taskId)
 
 void AnimTask_GetStockpileCounter(u8 taskId)
 {
-    gBattleAnimArgs[ARG_RET_ID] = gAnimDisableStructPtr->stockpileCounter;
+    gBattleAnimArgs[ARG_RET_ID] = min(gAnimDisableStructPtr->stockpileCounter, 3); // Spit Up only has versions for up to 3
     DestroyAnimVisualTask(taskId);
 }

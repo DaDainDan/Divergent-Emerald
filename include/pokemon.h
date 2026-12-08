@@ -694,9 +694,11 @@ struct FormChangeContext
     u16 hp;
     u16 maxHP;
     u32 gmaxFactor:1;
+    u32 prismBreak:2;
     enum Type teraType;
     u32 level:7;
-    u32 padding:8;
+    u32 stockpileCounter:3;
+    u32 padding:5;
     u16 friendship;
 };
 

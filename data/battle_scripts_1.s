@@ -222,6 +222,13 @@ BattleScript_AbilityStatChangeNoPopUp::
 	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
 	return
 
+BattleScript_EnergySink::
+	call BattleScript_AbilityPopUp
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	printstring STRINGID_DEFPKMNSTOCKPILED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_SpeedBoostActivates::
 	call BattleScript_AbilityPopUp
 	healthbarupdate BS_ATTACKER,
@@ -2847,7 +2854,7 @@ BattleScript_NotAffectedAbilityPopUp::
 BattleScript_Stockpile::
 	attackanimation
 	waitanimation
-	printstring STRINGID_PKMNSTOCKPILED
+	printstring STRINGID_ATKPKMNSTOCKPILED
 	waitmessage B_WAIT_TIME_LONG
     return
 
@@ -3034,6 +3041,24 @@ BattleScript_EffectIngrain::
 	attackanimation
 	waitanimation
 	printstring STRINGID_PKMNPLANTEDROOTS
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_EffectPrismBreak::
+	attackcanceler
+	jumpifvolatile BS_ATTACKER, VOLATILE_PRISM_BREAK, BattleScript_PrismBreak2ndUse
+	setvolatile BS_ATTACKER, VOLATILE_PRISM_BREAK, 1
+	attackanimation
+	waitanimation
+	printstring STRINGID_NECROZMAARMORCRACKING
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_PrismBreak2ndUse::
+	setvolatile BS_ATTACKER, VOLATILE_PRISM_BREAK, 2
+	attackanimation
+	waitanimation
+	printstring STRINGID_NECROZMAARMORSHATTERED
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 

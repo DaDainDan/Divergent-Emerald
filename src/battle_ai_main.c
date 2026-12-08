@@ -1947,7 +1947,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         }
         break;
     case EFFECT_STOCKPILE:
-        if (gBattleMons[battlerAtk].volatiles.stockpileCounter >= 3)
+        if (gBattleMons[battlerAtk].volatiles.stockpileCounter >= GetStockpileCap(battlerAtk))
             ADJUST_SCORE(-10);
         else if (!AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
             ADJUST_SCORE(-10);
@@ -4892,21 +4892,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         }
         else
         {
-            u32 healPercent = 0;
-            switch (gBattleMons[battlerAtk].volatiles.stockpileCounter)
-            {
-            case 1:
-                healPercent = 25;
-                break;
-            case 2:
-                healPercent = 50;
-                break;
-            case 3:
-                healPercent = 100;
-                break;
-            default:
-                break;
-            }
+            u32 healPercent = GetSwallowHealAmount(100, gBattleMons[battlerAtk].volatiles.stockpileCounter);
 
             if (ShouldRecover(battlerAtk, battlerDef, move, healPercent))
                 ADJUST_SCORE(DECENT_EFFECT);

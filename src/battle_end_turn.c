@@ -1530,6 +1530,18 @@ static bool32 HandleEndTurnMirrorHerb(enum BattlerId battler)
     return effect;
 }
 
+static bool32 TryStockpileFormChange(enum BattlerId battler, enum Ability ability)
+{
+    if (!TryBattleFormChange(battler, FORM_CHANGE_BATTLE_STOCKPILE, ability))
+        return FALSE;
+
+    gBattleMons[battler].volatiles.stockpileCounter = 0;
+    gBattleMons[battler].volatiles.stockpileDef = 0;
+    gBattleMons[battler].volatiles.stockpileSpDef = 0;
+    gBattleMons[battler].volatiles.stockpileSpAtk = 0;
+    return TRUE;
+}
+
 static bool32 HandleEndTurnFormChange(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1542,7 +1554,8 @@ static bool32 HandleEndTurnFormChange(enum BattlerId battler)
     enum Ability ability = GetBattlerAbility(battler);
 
     if (TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TURN_END, ability)
-        || TryBattleFormChange(battler, FORM_CHANGE_BATTLE_HP_PERCENT_TURN_END, ability))
+        || TryBattleFormChange(battler, FORM_CHANGE_BATTLE_HP_PERCENT_TURN_END, ability)
+        || TryStockpileFormChange(battler, ability))
     {
         gBattleScripting.battler = battler;
         gBattleScripting.abilityPopupOverwrite = ability; // To prevent the new form's ability from pop up

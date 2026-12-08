@@ -731,9 +731,13 @@ TEST("Battle strings fit on the battle message window")
         PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 2, 99);
         break;
     // Buffer "9" to B_BUFF1
-    case STRINGID_PKMNSTOCKPILED:
+    case STRINGID_ATKPKMNSTOCKPILED:
     case STRINGID_PKMNPERISHCOUNTFELL:
         PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 1, 9);
+        break;
+    // Buffer "9" to B_BUFF3
+    case STRINGID_DEFPKMNSTOCKPILED:
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 1, 9);
         break;
     // Buffer Ability name to B_BUFF1
     case STRINGID_PKMNMADESLEEP:

@@ -65,6 +65,8 @@ TEST("(Randomizer) Learn time mode keeps a move's category and learnTime")
     {
         if (GetMoveCategory(move) == DAMAGE_CATEGORY_NONE)
             continue;
+        if (move == MOVE_PRISM_BREAK)
+            continue;
 
         enum LearnTime learnTime = GetMoveLearnTime(move);
         enum Move result = RandomizeMove(species, move, 10);
@@ -118,7 +120,23 @@ TEST("(Randomizer) Random learnset mode never gives out LEARN_NEVER moves")
 
     SetLearnsetRandomizer(LEARNSET_RANDOM, bias);
     for (u32 move = MOVE_NONE + 1; move < MOVES_COUNT; move++)
-        EXPECT_NE(GetMoveLearnTime(RandomizeMove(SPECIES_EEVEE, move, 30)), LEARN_NEVER);
+    {
+        if (move != MOVE_PRISM_BREAK)
+            EXPECT_NE(GetMoveLearnTime(RandomizeMove(SPECIES_EEVEE, move, 30)), LEARN_NEVER);
+    }
+}
+
+TEST("(Randomizer) Prism Break is never randomized away")
+{
+    enum RandomizerLearnsetMode mode;
+    bool32 bias;
+    PARAMETRIZE { mode = LEARNSET_RANDOM;     bias = FALSE; }
+    PARAMETRIZE { mode = LEARNSET_LEARN_TIME; bias = FALSE; }
+    PARAMETRIZE { mode = LEARNSET_RANDOM;     bias = TRUE; }
+    PARAMETRIZE { mode = LEARNSET_LEARN_TIME; bias = TRUE; }
+
+    SetLearnsetRandomizer(mode, bias);
+    EXPECT_EQ(RandomizeMove(SPECIES_NECROZMA, MOVE_PRISM_BREAK, 100), MOVE_PRISM_BREAK);
 }
 
 TEST("(Randomizer) Move bias favors moves the Pokémon gets STAB or partial STAB from")
@@ -201,6 +219,9 @@ TEST("(Randomizer) Move bias with randomized base stats keeps learn time mode's 
     ASSUME(HasRandomizedBaseStats(SPECIES_EEVEE));
     for (u32 move = MOVE_NONE + 1; move < MOVES_COUNT; move++)
     {
+        if (move == MOVE_PRISM_BREAK)
+            continue;
+
         enum LearnTime learnTime = GetMoveLearnTime(move);
         enum Move result = RandomizeMove(SPECIES_EEVEE, move, 30);
 
@@ -222,7 +243,10 @@ TEST("(Randomizer) Move bias keeps learn time mode's categories for a Pokémon w
     SetBaseStatRandomizer();
     ASSUME(!HasRandomizedBaseStats(SPECIES_ETERNATUS_ETERNAMAX));
     for (u32 move = MOVE_NONE + 1; move < MOVES_COUNT; move++)
-        EXPECT_EQ(GetMoveCategory(RandomizeMove(SPECIES_ETERNATUS_ETERNAMAX, move, 30)), GetMoveCategory(move));
+    {
+        if (move != MOVE_PRISM_BREAK)
+            EXPECT_EQ(GetMoveCategory(RandomizeMove(SPECIES_ETERNATUS_ETERNAMAX, move, 30)), GetMoveCategory(move));
+    }
 }
 
 TEST("(Randomizer) Move bias gives the same result for the same species, move and level")

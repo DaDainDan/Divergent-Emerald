@@ -271,6 +271,7 @@ enum VolatileFlags
     F(VOLATILE_STOCKPILE_COUNTER,           stockpileCounter,              (u32, MAX_STAT_STAGE)) \
     F(VOLATILE_STOCKPILE_DEF,               stockpileDef,                  (u32, MAX_STAT_STAGE)) \
     F(VOLATILE_STOCKPILE_SP_DEF,            stockpileSpDef,                (u32, MAX_STAT_STAGE)) \
+    F(VOLATILE_STOCKPILE_SP_ATK,            stockpileSpAtk,                (u32, MAX_STAT_STAGE)) \
     F(VOLATILE_STOCKPILE_BEFORE_DEF,        stockpileBeforeDef,            (u32, MAX_STAT_STAGE)) \
     F(VOLATILE_STOCKPILE_BEFORE_SP_DEF,     stockpileBeforeSpDef,          (u32, MAX_STAT_STAGE)) \
     F(VOLATILE_SUBSTITUTE_HP,               substituteHP,                  (u32, UINT8_MAX)) \
@@ -328,6 +329,7 @@ enum VolatileFlags
     F(VOLATILE_TRUCE_TIMER,                 truceTimer,                    (u32, B_TRUCE_TIMER)) \
     F(VOLATILE_LIQUIFY,                     liquify,                       (u32, 1)) \
     F(VOLATILE_COIL,                        coil,                          (u32, 1)) \
+    F(VOLATILE_PRISM_BREAK,                 prismBreak,                    (u32, 2)) \
     F(VOLATILE_SPEED_SWAP,                  speedSwapped,                  (u32, 1))
     // F(VOLATILE_GUARD_SWAP,               guardSwapped,                  (u32, 1))
     // F(VOLATILE_POWER_SWAP,               powerSwapped,                  (u32, 1))

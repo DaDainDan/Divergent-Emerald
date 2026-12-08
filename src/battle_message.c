@@ -289,7 +289,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_PKMNCAUSEDUPROAR]                     = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} caused an uproar!"),
     [STRINGID_PKMNMAKINGUPROAR]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is making an uproar!"),
     [STRINGID_PKMNCALMEDDOWN]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} calmed down."),
-    [STRINGID_PKMNSTOCKPILED]                       = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stockpiled {B_BUFF1}!"),
+    [STRINGID_ATKPKMNSTOCKPILED]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} stockpiled {B_BUFF1}!"),
+    [STRINGID_DEFPKMNSTOCKPILED]                    = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} stockpiled {B_BUFF3}!"),
     [STRINGID_PKMNCANTSLEEPINUPROAR2]               = COMPOUND_STRING("But {B_DEF_NAME_WITH_PREFIX2} can't sleep in an uproar!"),
     [STRINGID_UPROARKEPTPKMNAWAKE]                  = COMPOUND_STRING("But the uproar kept {B_DEF_NAME_WITH_PREFIX2} awake!"),
     [STRINGID_PKMNSTAYEDAWAKEUSING]                 = COMPOUND_STRING("{B_DEF_NAME_WITH_PREFIX} stayed awake!"),
@@ -1019,6 +1020,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_AURABREAKTERRAIN]                     = COMPOUND_STRING("Terrain effects were nullified."),
     [STRINGID_SWITCHEDATKANDSPATK]                  = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} switched its Attack and Sp. Atk with the target!"),
     [STRINGID_SWITCHEDDEFANDSPDEF]                  = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} switched its Defense and Sp. Def with the target!"),
+    [STRINGID_NECROZMAARMORCRACKING]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Prism Armor is starting to crack!"),
+    [STRINGID_NECROZMAARMORSHATTERED]               = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Prism Armor shattered!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
