@@ -81,7 +81,9 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
     SPECIES_RATICATE,
 #if P_ALOLAN_FORMS
     SPECIES_RATICATE_ALOLA,
+#if P_TOTEM_FORMS
     SPECIES_RATICATE_ALOLA_TOTEM,
+#endif
 #endif
     FORM_SPECIES_END,
 };
@@ -91,7 +93,9 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
 #if P_GEN_2_CROSS_EVOS
 static const u16 sPichuFormSpeciesIdTable[] = {
     SPECIES_PICHU,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_PICHU_SPIKY_EARED,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -119,7 +123,9 @@ static const u16 sPikachuFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_PIKACHU_GMAX,
 #endif
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_PIKACHU_STARTER,
+#endif
     FORM_SPECIES_END,
 };
 
@@ -443,7 +449,9 @@ static const u16 sMarowakFormSpeciesIdTable[] = {
     SPECIES_MAROWAK,
 #if P_ALOLAN_FORMS
     SPECIES_MAROWAK_ALOLA,
+#if P_TOTEM_FORMS
     SPECIES_MAROWAK_ALOLA_TOTEM,
+#endif
 #endif
     FORM_SPECIES_END,
 };
@@ -549,7 +557,9 @@ static const u16 sEeveeFormSpeciesIdTable[] = {
 #if P_GIGANTAMAX_FORMS
     SPECIES_EEVEE_GMAX,
 #endif
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_EEVEE_STARTER,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_EEVEE
@@ -717,13 +727,13 @@ static const u16 sUnownFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_UNOWN
 
-#if P_FAMILY_DUNSPARCE
+#if P_FAMILY_DUNSPARCE && !P_DISABLE_CERTAIN_FAMILY_MEMBERS
 static const u16 sDudunsparceFormSpeciesIdTable[] = {
     SPECIES_DUDUNSPARCE_TWO_SEGMENT,
     SPECIES_DUDUNSPARCE_THREE_SEGMENT,
     FORM_SPECIES_END,
 };
-#endif //P_FAMILY_DUNSPARCE
+#endif //P_FAMILY_DUNSPARCE && !P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
 #if P_FAMILY_QWILFISH
 static const u16 sQwilfishFormSpeciesIdTable[] = {
@@ -1353,7 +1363,9 @@ static const u16 sLilligantFormSpeciesIdTable[] = {
 static const u16 sBasculinFormSpeciesIdTable[] = {
     SPECIES_BASCULIN_RED_STRIPED,
     SPECIES_BASCULIN_BLUE_STRIPED,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_BASCULIN_WHITE_STRIPED,
+#endif
     FORM_SPECIES_END,
 };
 
@@ -1583,7 +1595,9 @@ static const u16 sDelphoxFormSpeciesIdTable[] = {
 #if P_FAMILY_FROAKIE
 static const u16 sGreninjaFormSpeciesIdTable[] = {
     SPECIES_GRENINJA,
-    // SPECIES_GRENINJA_BATTLE_BOND,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
+    SPECIES_GRENINJA_BATTLE_BOND,
+#endif
     SPECIES_GRENINJA_ASH,
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_GRENINJA_MEGA,
@@ -1842,9 +1856,13 @@ static const u16 sXerneasFormSpeciesIdTable[] = {
 #if P_FAMILY_ZYGARDE
 static const u16 sZygardeFormSpeciesIdTable[] = {
     SPECIES_ZYGARDE_50,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_ZYGARDE_10_AURA_BREAK,
+#endif
     SPECIES_ZYGARDE_10_POWER_CONSTRUCT,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_ZYGARDE_50_POWER_CONSTRUCT,
+#endif
     SPECIES_ZYGARDE_COMPLETE,
 #if P_GEN_9_MEGA_EVOLUTIONS
     SPECIES_ZYGARDE_MEGA,
@@ -1884,7 +1902,9 @@ static const u16 sDecidueyeFormSpeciesIdTable[] = {
 #if P_FAMILY_YUNGOOS
 static const u16 sGumshoosFormSpeciesIdTable[] = {
     SPECIES_GUMSHOOS,
+#if P_TOTEM_FORMS
     SPECIES_GUMSHOOS_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_YUNGOOS
@@ -1892,7 +1912,9 @@ static const u16 sGumshoosFormSpeciesIdTable[] = {
 #if P_FAMILY_GRUBBIN
 static const u16 sVikavoltFormSpeciesIdTable[] = {
     SPECIES_VIKAVOLT,
+#if P_TOTEM_FORMS
     SPECIES_VIKAVOLT_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GRUBBIN
@@ -1920,7 +1942,9 @@ static const u16 sOricorioFormSpeciesIdTable[] = {
 #if P_FAMILY_CUTIEFLY
 static const u16 sRibombeeFormSpeciesIdTable[] = {
     SPECIES_RIBOMBEE,
+#if P_TOTEM_FORMS
     SPECIES_RIBOMBEE_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CUTIEFLY
@@ -1928,7 +1952,9 @@ static const u16 sRibombeeFormSpeciesIdTable[] = {
 #if P_FAMILY_ROCKRUFF
 static const u16 sRockruffFormSpeciesIdTable[] = {
     SPECIES_ROCKRUFF,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_ROCKRUFF_OWN_TEMPO,
+#endif
     FORM_SPECIES_END,
 };
 
@@ -1951,7 +1977,9 @@ static const u16 sWishiwashiFormSpeciesIdTable[] = {
 #if P_FAMILY_DEWPIDER
 static const u16 sAraquanidFormSpeciesIdTable[] = {
     SPECIES_ARAQUANID,
+#if P_TOTEM_FORMS
     SPECIES_ARAQUANID_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_DEWPIDER
@@ -1959,7 +1987,9 @@ static const u16 sAraquanidFormSpeciesIdTable[] = {
 #if P_FAMILY_FOMANTIS
 static const u16 sLurantisFormSpeciesIdTable[] = {
     SPECIES_LURANTIS,
+#if P_TOTEM_FORMS
     SPECIES_LURANTIS_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_FOMANTIS
@@ -1967,7 +1997,9 @@ static const u16 sLurantisFormSpeciesIdTable[] = {
 #if P_FAMILY_SALANDIT
 static const u16 sSalazzleFormSpeciesIdTable[] = {
     SPECIES_SALAZZLE,
+#if P_TOTEM_FORMS
     SPECIES_SALAZZLE_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_FOMANTIS
@@ -2029,7 +2061,9 @@ static const u16 sMiniorFormSpeciesIdTable[] = {
 #if P_FAMILY_TOGEDEMARU
 static const u16 sTogedemaruFormSpeciesIdTable[] = {
     SPECIES_TOGEDEMARU,
+#if P_TOTEM_FORMS
     SPECIES_TOGEDEMARU_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TOGEDEMARU
@@ -2038,8 +2072,10 @@ static const u16 sTogedemaruFormSpeciesIdTable[] = {
 static const u16 sMimikyuFormSpeciesIdTable[] = {
     SPECIES_MIMIKYU_DISGUISED,
     SPECIES_MIMIKYU_BUSTED,
+#if P_TOTEM_FORMS
     SPECIES_MIMIKYU_TOTEM_DISGUISED,
     SPECIES_MIMIKYU_BUSTED_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_MIMIKYU
@@ -2057,7 +2093,9 @@ static const u16 sDrampaFormSpeciesIdTable[] = {
 #if P_FAMILY_JANGMO_O
 static const u16 sKommoOFormSpeciesIdTable[] = {
     SPECIES_KOMMO_O,
+#if P_TOTEM_FORMS
     SPECIES_KOMMO_O_TOTEM,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_JANGMO_O
@@ -2436,7 +2474,9 @@ static const u16 sUrshifuFormSpeciesIdTable[] = {
 #if P_FAMILY_ZARUDE
 static const u16 sZarudeFormSpeciesIdTable[] = {
     SPECIES_ZARUDE,
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     SPECIES_ZARUDE_DADA,
+#endif
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_ZARUDE

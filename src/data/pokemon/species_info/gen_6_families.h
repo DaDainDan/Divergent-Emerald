@@ -2231,6 +2231,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_FLOETTE_ETERNAL] =
     {
         FLOETTE_MISC_INFO(Eternal, ETERNAL, 0),
@@ -2260,6 +2261,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .formChangeTable = sFloetteEternalFormChangeTable,
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
 #define FLORGES_MISC_INFO(Form, iconPal)                                        \
         .baseHP        = 64,                                                    \
@@ -6951,7 +6953,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_AURA_BREAK, ABILITY_NONE, ABILITY_NONE },
+        .abilities = { ABILITY_AURA_BREAK, ABILITY_NONE, ABILITY_POWER_CONSTRUCT },
         .bodyColor = BODY_COLOR_GREEN,
         .noFlip = TRUE,
         .speciesName = _("Zygarde"),
@@ -6997,9 +6999,10 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .levelUpLearnset = sZygardeLevelUpLearnset,
         .teachableLearnset = sZygardeTeachableLearnset,
         .formSpeciesIdTable = sZygardeFormSpeciesIdTable,
-        .formChangeTable = sZygarde50AuraBreakFormChangeTable,
+        .formChangeTable = sZygarde50FormChangeTable,
     },
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_ZYGARDE_50_POWER_CONSTRUCT] =
     {
         .baseHP        = 104,
@@ -7138,6 +7141,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .formSpeciesIdTable = sZygardeFormSpeciesIdTable,
         .formChangeTable = sZygarde10AuraBreakFormChangeTable,
     },
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
     [SPECIES_ZYGARDE_10_POWER_CONSTRUCT] =
     {

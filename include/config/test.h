@@ -8,6 +8,8 @@
 #define P_MEGA_EVOLUTIONS                TRUE
 #undef P_PRIMAL_REVERSIONS
 #define P_PRIMAL_REVERSIONS              TRUE
+#undef P_TOTEM_FORMS
+#define P_TOTEM_FORMS                    TRUE
 #undef P_ULTRA_BURST_FORMS
 #define P_ULTRA_BURST_FORMS              TRUE
 #undef P_GIGANTAMAX_FORMS

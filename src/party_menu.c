@@ -111,8 +111,33 @@ enum {
     MENU_CATALOG_MOWER,
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
+    MENU_RESET_EVS,
+    MENU_CHANGE_TYPE,
+    // Order has to match the FORM_CHANGE_ITEM_USE_MULTICHOICE entries in the Silvally and Arceus form change tables
+    MENU_TYPE_NORMAL,
+    MENU_TYPE_FIGHTING,
+    MENU_TYPE_FLYING,
+    MENU_TYPE_POISON,
+    MENU_TYPE_GROUND,
+    MENU_TYPE_ROCK,
+    MENU_TYPE_BUG,
+    MENU_TYPE_GHOST,
+    MENU_TYPE_STEEL,
+    MENU_TYPE_FIRE,
+    MENU_TYPE_WATER,
+    MENU_TYPE_GRASS,
+    MENU_TYPE_ELECTRIC,
+    MENU_TYPE_PSYCHIC,
+    MENU_TYPE_ICE,
+    MENU_TYPE_DRAGON,
+    MENU_TYPE_DARK,
+    MENU_TYPE_FAIRY,
+    MENU_TYPE_NEXT_PAGE,
     MENU_FIELD_MOVES
 };
+
+#define TYPE_SELECT_PER_PAGE   6
+#define TYPE_SELECT_PAGE_COUNT ((MENU_TYPE_NEXT_PAGE - MENU_TYPE_NORMAL) / TYPE_SELECT_PER_PAGE)
 
 // IDs for the action lists that appear when a party mon is selected
 enum {
@@ -132,6 +157,7 @@ enum {
     ACTIONS_TAKEITEM_TOSS,
     ACTIONS_ROTOM_CATALOG,
     ACTIONS_ZYGARDE_CUBE,
+    ACTIONS_BLANK_SLATE,
 };
 
 enum {
@@ -481,6 +507,12 @@ static void CursorCb_CatalogFan(u8);
 static void CursorCb_CatalogMower(u8);
 static void CursorCb_ChangeForm(u8);
 static void CursorCb_ChangeAbility(u8);
+static void CursorCb_ResetEVs(u8);
+static void CursorCb_ChangeType(u8);
+static void CursorCb_TypeSelect(u8);
+static void CursorCb_TypeNextPage(u8);
+static bool32 HasItemUseMultichoiceFormChange(struct Pokemon *mon);
+static void ShowTypeSelectMenu(u8 taskId, u32 page);
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer);
 static void ShowMoveSelectWindow(u8 slot);
 static void Task_HandleWhichMoveInput(u8 taskId);
@@ -2790,6 +2822,7 @@ void DisplayPartyMenuStdMessage(u32 stringId)
         switch (stringId)
         {
         case PARTY_MSG_DO_WHAT_WITH_MON:
+        case PARTY_MSG_WHICH_TYPE:
             *windowPtr = AddWindow(&sDoWhatWithMonMsgWindowTemplate);
             break;
         case PARTY_MSG_DO_WHAT_WITH_ITEM:
@@ -5282,7 +5315,7 @@ static void Task_ClosePartyMenuAfterText(u8 taskId)
     }
 }
 
-void ItemUseCB_ResetEVs(u8 taskId, TaskFunc task)
+static void ResetEVs(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
     enum Item item = gSpecialVar_ItemId;
@@ -5310,6 +5343,23 @@ void ItemUseCB_ResetEVs(u8 taskId, TaskFunc task)
         ScheduleBgCopyTilemapToVram(2);
         gTasks[taskId].func = task;
     }
+}
+
+void ItemUseCB_ResetEVs(u8 taskId, TaskFunc task)
+{
+    if (HasItemUseMultichoiceFormChange(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]))
+    {
+        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+        PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+        SetPartyMonSelectionActions(gParties[B_TRAINER_PLAYER], gPartyMenu.slotId, ACTIONS_BLANK_SLATE);
+        DisplaySelectionWindow(SELECTWINDOW_ACTIONS);
+        DisplayPartyMenuStdMessage(PARTY_MSG_DO_WHAT_WITH_MON);
+        gTasks[taskId].data[0] = 0xFF;
+        gTasks[taskId].func = Task_HandleSelectionMenuInput;
+        return;
+    }
+
+    ResetEVs(taskId, task);
 }
 
 void ItemUseCB_ReduceEV(u8 taskId, TaskFunc task)
@@ -6748,6 +6798,12 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
     const struct Fusion *itemFusion = gFusionTablePointers[species];
 
     PlaySE(SE_SELECT);
+    if (task->fusionType != FUSE_MON && HasItemUseMultichoiceFormChange(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]))
+    {
+        ShowTypeSelectMenu(taskId, 0);
+        return;
+    }
+
     switch (IsFusionMon(species))
     {
     case FALSE: // Cancel if Not a Fuse Mon
@@ -7073,6 +7129,62 @@ static void CursorCb_ChangeAbility(u8 taskId)
 {
     gSpecialVar_Result = 1;
     TryMultichoiceFormChange(taskId);
+}
+
+static bool32 HasItemUseMultichoiceFormChange(struct Pokemon *mon)
+{
+    const struct FormChange *formChanges = GetSpeciesFormChanges(GetMonData(mon, MON_DATA_SPECIES));
+
+    for (u32 i = 0; formChanges != NULL && formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)
+    {
+        if (formChanges[i].method == FORM_CHANGE_ITEM_USE_MULTICHOICE && formChanges[i].param1 == gSpecialVar_ItemId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void ShowTypeSelectMenu(u8 taskId, u32 page)
+{
+    u32 i;
+
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    sPartyMenuInternal->numActions = 0;
+    for (i = 0; i < TYPE_SELECT_PER_PAGE; i++)
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_TYPE_NORMAL + page * TYPE_SELECT_PER_PAGE + i);
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_TYPE_NEXT_PAGE);
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);
+    DisplaySelectionWindow(SELECTWINDOW_ACTIONS);
+    DisplayPartyMenuStdMessage(PARTY_MSG_WHICH_TYPE);
+    gTasks[taskId].data[0] = 0xFF;
+    gTasks[taskId].func = Task_HandleSelectionMenuInput;
+}
+
+static void CursorCb_ResetEVs(u8 taskId)
+{
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
+    PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
+    ResetEVs(taskId, Task_ClosePartyMenuAfterText);
+}
+
+static void CursorCb_ChangeType(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    ShowTypeSelectMenu(taskId, 0);
+}
+
+static void CursorCb_TypeSelect(u8 taskId)
+{
+    gSpecialVar_Result = sPartyMenuInternal->actions[Menu_GetCursorPos()] - MENU_TYPE_NORMAL;
+    TryMultichoiceFormChange(taskId);
+}
+
+static void CursorCb_TypeNextPage(u8 taskId)
+{
+    u32 page = (sPartyMenuInternal->actions[0] - MENU_TYPE_NORMAL) / TYPE_SELECT_PER_PAGE;
+
+    PlaySE(SE_SELECT);
+    ShowTypeSelectMenu(taskId, (page + 1) % TYPE_SELECT_PAGE_COUNT);
 }
 
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer)

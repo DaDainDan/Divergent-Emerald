@@ -758,6 +758,7 @@ static const u8 *const sActionStringTable[] =
     [PARTY_MSG_NO_POKEMON]             = COMPOUND_STRING("You have no POKéMON."),
     [PARTY_MSG_CHOOSE_MON_FOR_BOX]     = gText_SendWhichMonToPC,
     [PARTY_MSG_MOVE_ITEM_WHERE]        = gText_MoveItemWhere,
+    [PARTY_MSG_WHICH_TYPE]             = COMPOUND_STRING("Change to which type?"),
 };
 
 static const u8 *const sDescriptionStringTable[] =
@@ -821,6 +822,27 @@ struct
     [MENU_CATALOG_MOWER]   = {COMPOUND_STRING("Lawn mower"),      CursorCb_CatalogMower},
     [MENU_CHANGE_FORM]     = {COMPOUND_STRING("Change form"),     CursorCb_ChangeForm},
     [MENU_CHANGE_ABILITY]  = {COMPOUND_STRING("Change Ability"),  CursorCb_ChangeAbility},
+    [MENU_RESET_EVS]       = {COMPOUND_STRING("Reset EVs"),       CursorCb_ResetEVs},
+    [MENU_CHANGE_TYPE]     = {COMPOUND_STRING("Change type"),     CursorCb_ChangeType},
+    [MENU_TYPE_NORMAL]     = {COMPOUND_STRING("Normal"),          CursorCb_TypeSelect},
+    [MENU_TYPE_FIGHTING]   = {COMPOUND_STRING("Fighting"),        CursorCb_TypeSelect},
+    [MENU_TYPE_FLYING]     = {COMPOUND_STRING("Flying"),          CursorCb_TypeSelect},
+    [MENU_TYPE_POISON]     = {COMPOUND_STRING("Poison"),          CursorCb_TypeSelect},
+    [MENU_TYPE_GROUND]     = {COMPOUND_STRING("Ground"),          CursorCb_TypeSelect},
+    [MENU_TYPE_ROCK]       = {COMPOUND_STRING("Rock"),            CursorCb_TypeSelect},
+    [MENU_TYPE_BUG]        = {COMPOUND_STRING("Bug"),             CursorCb_TypeSelect},
+    [MENU_TYPE_GHOST]      = {COMPOUND_STRING("Ghost"),           CursorCb_TypeSelect},
+    [MENU_TYPE_STEEL]      = {COMPOUND_STRING("Steel"),           CursorCb_TypeSelect},
+    [MENU_TYPE_FIRE]       = {COMPOUND_STRING("Fire"),            CursorCb_TypeSelect},
+    [MENU_TYPE_WATER]      = {COMPOUND_STRING("Water"),           CursorCb_TypeSelect},
+    [MENU_TYPE_GRASS]      = {COMPOUND_STRING("Grass"),           CursorCb_TypeSelect},
+    [MENU_TYPE_ELECTRIC]   = {COMPOUND_STRING("Electric"),        CursorCb_TypeSelect},
+    [MENU_TYPE_PSYCHIC]    = {COMPOUND_STRING("Psychic"),         CursorCb_TypeSelect},
+    [MENU_TYPE_ICE]        = {COMPOUND_STRING("Ice"),             CursorCb_TypeSelect},
+    [MENU_TYPE_DRAGON]     = {COMPOUND_STRING("Dragon"),          CursorCb_TypeSelect},
+    [MENU_TYPE_DARK]       = {COMPOUND_STRING("Dark"),            CursorCb_TypeSelect},
+    [MENU_TYPE_FAIRY]      = {COMPOUND_STRING("Fairy"),           CursorCb_TypeSelect},
+    [MENU_TYPE_NEXT_PAGE]  = {COMPOUND_STRING("Next"),            CursorCb_TypeNextPage},
 };
 
 static const u8 sPartyMenuAction_SummarySwitchCancel[] = {MENU_SUMMARY, MENU_SWITCH, MENU_CANCEL1};
@@ -838,6 +860,7 @@ static const u8 sPartyMenuAction_TradeSummaryCancel2[] = {MENU_TRADE2, MENU_SUMM
 static const u8 sPartyMenuAction_TakeItemTossCancel[] = {MENU_TAKE_ITEM, MENU_TOSS, MENU_CANCEL1};
 static const u8 sPartyMenuAction_RotomCatalog[] = {MENU_CATALOG_BULB, MENU_CATALOG_OVEN, MENU_CATALOG_WASHING, MENU_CATALOG_FRIDGE, MENU_CATALOG_FAN, MENU_CATALOG_MOWER, MENU_CANCEL1};
 static const u8 sPartyMenuAction_ZygardeCube[] = {MENU_CHANGE_FORM, MENU_CHANGE_ABILITY, MENU_CANCEL1};
+static const u8 sPartyMenuAction_BlankSlate[] = {MENU_RESET_EVS, MENU_CHANGE_TYPE, MENU_CANCEL1};
 
 
 
@@ -859,6 +882,7 @@ static const u8 *const sPartyMenuActions[] =
     [ACTIONS_TAKEITEM_TOSS] = sPartyMenuAction_TakeItemTossCancel,
     [ACTIONS_ROTOM_CATALOG] = sPartyMenuAction_RotomCatalog,
     [ACTIONS_ZYGARDE_CUBE]  = sPartyMenuAction_ZygardeCube,
+    [ACTIONS_BLANK_SLATE]   = sPartyMenuAction_BlankSlate,
 };
 
 static const u8 sPartyMenuActionCounts[] =
@@ -879,6 +903,7 @@ static const u8 sPartyMenuActionCounts[] =
     [ACTIONS_TAKEITEM_TOSS] = ARRAY_COUNT(sPartyMenuAction_TakeItemTossCancel),
     [ACTIONS_ROTOM_CATALOG] = ARRAY_COUNT(sPartyMenuAction_RotomCatalog),
     [ACTIONS_ZYGARDE_CUBE]  = ARRAY_COUNT(sPartyMenuAction_ZygardeCube),
+    [ACTIONS_BLANK_SLATE]   = ARRAY_COUNT(sPartyMenuAction_BlankSlate),
 };
 
 static const u8 *const sUnionRoomTradeMessages[] =

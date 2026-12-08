@@ -2405,8 +2405,11 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sRattataAlolaTeachableLearnset,
         .eggMoveLearnset = sRattataAlolaEggMoveLearnset,
         .formSpeciesIdTable = sRattataFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_RATICATE_ALOLA, CONDITIONS({IF_TIME, TIME_NIGHT})},
-                                {EVO_NONE, 0, SPECIES_RATICATE_ALOLA_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_RATICATE_ALOLA, CONDITIONS({IF_TIME, TIME_NIGHT})}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_RATICATE_ALOLA_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_RATICATE_ALOLA] =
@@ -2474,6 +2477,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sRaticateFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_RATICATE_ALOLA_TOTEM] =
     {
         .baseHP        = 75,
@@ -2539,6 +2543,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sRaticateAlolaTeachableLearnset,
         .formSpeciesIdTable = sRaticateFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_ALOLAN_FORMS
 #endif //P_FAMILY_RATTATA
 
@@ -2917,6 +2922,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 10, SPECIES_PIKACHU}),
     },
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_PICHU_SPIKY_EARED] =
     {
         .baseHP        = 20,
@@ -2987,6 +2993,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPichuFormSpeciesIdTable,
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 #endif //P_GEN_2_CROSS_EVOS
 
 #define PIKACHU_DEFENSE (P_UPDATED_STATS >= GEN_6 ? 40 : 30)
@@ -3931,7 +3938,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
         .formChangeTable = sPikachuFormChangeTable,
     },
+#endif //P_GIGANTAMAX_FORMS
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_PIKACHU_STARTER] =
     {
         .baseHP        = 45,
@@ -4011,7 +4020,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
-#endif //P_GIGANTAMAX_FORMS
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
 #if P_UPDATED_EXP_YIELDS >= GEN_8
     #define RAICHU_EXP_YIELD 199
@@ -14004,8 +14013,10 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggMoveLearnset = sCuboneEggMoveLearnset,
         .evolutions = EVOLUTION({EVO_LEVEL, 23, SPECIES_MAROWAK}
                             #if P_ALOLAN_FORMS
-                                ,{EVO_NONE, 0, SPECIES_MAROWAK_ALOLA},
-                                {EVO_NONE, 0, SPECIES_MAROWAK_ALOLA_TOTEM}
+                                ,{EVO_NONE, 0, SPECIES_MAROWAK_ALOLA}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_MAROWAK_ALOLA_TOTEM}
+                            #endif
                             #endif
                             ),
     },
@@ -14153,6 +14164,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sMarowakFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_MAROWAK_ALOLA_TOTEM] =
     {
         .baseHP        = 60,
@@ -14217,6 +14229,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMarowakAlolaTeachableLearnset,
         .formSpeciesIdTable = sMarowakFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_ALOLAN_FORMS
 #endif //P_FAMILY_CUBONE
 
@@ -18735,7 +18748,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sEeveeFormSpeciesIdTable,
         .formChangeTable = sEeveeFormChangeTable,
     },
+#endif //P_GIGANTAMAX_FORMS
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_EEVEE_STARTER] =
     {
         .baseHP        = 65,
@@ -18812,7 +18827,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .eggMoveLearnset = sEeveeEggMoveLearnset,
         .formSpeciesIdTable = sEeveeFormSpeciesIdTable,
     },
-#endif //P_GIGANTAMAX_FORMS
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
     [SPECIES_VAPOREON] =
     {

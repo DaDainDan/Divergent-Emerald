@@ -7693,6 +7693,67 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
 
 
 #if P_FAMILY_ZARUDE
+    [SPECIES_ZARUDE] =
+    {
+        .baseHP        = 81,
+        .baseAttack    = 101,
+        .baseDefense   = 89,
+        .baseSpeed     = 102,
+        .baseSpAttack  = 77,
+        .baseSpDefense = 88,
+        .types = MON_TYPES(TYPE_POISON, TYPE_DARK),
+        .catchRate = 35,
+        .expYield = 175,
+        .evYield_Attack = 1,
+        .evYield_Speed = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = 0,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_PICKPOCKET, ABILITY_MALICE, ABILITY_CONTRARY },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Crimono"),
+        .cryId = CRY_ZARUDE,
+        .natDexNum = NATIONAL_DEX_ZARUDE,
+        .categoryName = _("Rogue Monkey"),
+        .height = 18,
+        .weight = 700,
+        .description = COMPOUND_STRING(
+            "Within dense forests, this Pokémon lives\n"
+            "in a pack with others of its kind. It's\n"
+            "incredibly aggressive, and the other\n"
+            "Pokémon of the forest fear it."),
+        .pokemonScale = 267,
+        .pokemonOffset = 2,
+        .trainerScale = 286,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_ZarudeDada,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_ZarudeDada,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 5,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_ZarudeDada,
+        .shinyPalette = gMonShinyPalette_ZarudeDada,
+        .iconSprite = gMonIcon_ZarudeDada,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(5, 11, SHADOW_SIZE_L)
+        FOOTPRINT(Zarude)
+        // .isMythical = TRUE,
+        // .isFrontierBanned = TRUE,
+        // .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
+        .monTier = EXOTIC_TIER,
+        .levelUpLearnset = sZarudeLevelUpLearnset,
+        .teachableLearnset = sZarudeTeachableLearnset,
+        // .formSpeciesIdTable = sZarudeFormSpeciesIdTable,
+    },
+
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_ZARUDE_DADA] =
     {
         .baseHP        = 105,
@@ -7761,66 +7822,7 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .teachableLearnset = sZarudeTeachableLearnset,
         // .formSpeciesIdTable = sZarudeFormSpeciesIdTable,
     },
-
-    [SPECIES_ZARUDE] =
-    {
-        .baseHP        = 81,
-        .baseAttack    = 101,
-        .baseDefense   = 89,
-        .baseSpeed     = 102,
-        .baseSpAttack  = 77,
-        .baseSpDefense = 88,
-        .types = MON_TYPES(TYPE_POISON, TYPE_DARK),
-        .catchRate = 35,
-        .expYield = 175,
-        .evYield_Attack = 1,
-        .evYield_Speed = 1,
-        .genderRatio = PERCENT_FEMALE(50),
-        .eggCycles = 20,
-        .friendship = 0,
-        .growthRate = GROWTH_MEDIUM_SLOW,
-        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
-        .abilities = { ABILITY_PICKPOCKET, ABILITY_MALICE, ABILITY_CONTRARY },
-        .bodyColor = BODY_COLOR_PURPLE,
-        .speciesName = _("Crimono"),
-        .cryId = CRY_ZARUDE,
-        .natDexNum = NATIONAL_DEX_ZARUDE,
-        .categoryName = _("Rogue Monkey"),
-        .height = 18,
-        .weight = 700,
-        .description = COMPOUND_STRING(
-            "Within dense forests, this Pokémon lives\n"
-            "in a pack with others of its kind. It's\n"
-            "incredibly aggressive, and the other\n"
-            "Pokémon of the forest fear it."),
-        .pokemonScale = 267,
-        .pokemonOffset = 2,
-        .trainerScale = 286,
-        .trainerOffset = 1,
-        .frontPic = gMonFrontPic_ZarudeDada,
-        .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 2,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_ZarudeDada,
-        .backPicSize = MON_COORDS_SIZE(64, 56),
-        .backPicYOffset = 5,
-        //.backAnimId = BACK_ANIM_NONE,
-        .palette = gMonPalette_ZarudeDada,
-        .shinyPalette = gMonShinyPalette_ZarudeDada,
-        .iconSprite = gMonIcon_ZarudeDada,
-        .iconPalIndex = 2,
-        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(5, 11, SHADOW_SIZE_L)
-        FOOTPRINT(Zarude)
-        // .isMythical = TRUE,
-        // .isFrontierBanned = TRUE,
-        // .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,
-        .monTier = EXOTIC_TIER,
-        .levelUpLearnset = sZarudeLevelUpLearnset,
-        .teachableLearnset = sZarudeTeachableLearnset,
-        // .formSpeciesIdTable = sZarudeFormSpeciesIdTable,
-    },
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 #endif //P_FAMILY_ZARUDE
 
 #if P_FAMILY_REGIELEKI

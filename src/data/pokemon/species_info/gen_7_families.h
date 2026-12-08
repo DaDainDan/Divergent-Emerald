@@ -1058,6 +1058,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sGumshoosFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_GUMSHOOS_TOTEM] =
     {
         .baseHP        = 88,
@@ -1121,6 +1122,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sGumshoosTeachableLearnset,
         .formSpeciesIdTable = sGumshoosFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_YUNGOOS
 
 #if P_FAMILY_GRUBBIN
@@ -1260,9 +1262,12 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .monTier = JUNIOR_TIER,
         .levelUpLearnset = sCharjabugLevelUpLearnset,
         .teachableLearnset = sCharjabugTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_VIKAVOLT},
+        .evolutions = EVOLUTION({EVO_LEVEL, 42, SPECIES_VIKAVOLT}
                                 // {EVO_ITEM, ITEM_THUNDER_STONE, SPECIES_VIKAVOLT},
-                                {EVO_NONE, 0, SPECIES_VIKAVOLT_TOTEM}),
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_VIKAVOLT_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_VIKAVOLT] =
@@ -1329,6 +1334,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sVikavoltFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_VIKAVOLT_TOTEM] =
     {
         .baseHP        = 77,
@@ -1392,6 +1398,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sVikavoltTeachableLearnset,
         .formSpeciesIdTable = sVikavoltFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_GRUBBIN
 
 #if P_FAMILY_CRABRAWLER
@@ -1996,8 +2003,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .levelUpLearnset = sCutieflyLevelUpLearnset,
         .teachableLearnset = sCutieflyTeachableLearnset,
         .eggMoveLearnset = sCutieflyEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 19, SPECIES_RIBOMBEE},
-                                {EVO_NONE, 0, SPECIES_RIBOMBEE_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 19, SPECIES_RIBOMBEE}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_RIBOMBEE_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_RIBOMBEE] =
@@ -2064,6 +2074,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sRibombeeFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_RIBOMBEE_TOTEM] =
     {
         .baseHP        = 60,
@@ -2128,6 +2139,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sRibombeeTeachableLearnset,
         .formSpeciesIdTable = sRibombeeFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_CUTIEFLY
 
 #if P_FAMILY_ROCKRUFF
@@ -2196,6 +2208,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
                                 {EVO_LEVEL, 25, SPECIES_LYCANROC_MIDNIGHT, CONDITIONS({IF_TIME, TIME_NIGHT})}),
     },
 
+#if !P_DISABLE_CERTAIN_FAMILY_MEMBERS
     [SPECIES_ROCKRUFF_OWN_TEMPO] =
     {
         .baseHP        = 45,
@@ -2258,6 +2271,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_LYCANROC_DUSK, CONDITIONS({IF_TIME, TIME_EVENING})}),
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
+#endif //!P_DISABLE_CERTAIN_FAMILY_MEMBERS
 
     [SPECIES_LYCANROC_MIDDAY] =
     {
@@ -2963,8 +2977,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .levelUpLearnset = sDewpiderLevelUpLearnset,
         .teachableLearnset = sDewpiderTeachableLearnset,
         .eggMoveLearnset = sDewpiderEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_ARAQUANID},
-                                {EVO_NONE, 0, SPECIES_ARAQUANID_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 31, SPECIES_ARAQUANID}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_ARAQUANID_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_ARAQUANID] =
@@ -3030,6 +3047,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sAraquanidFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_ARAQUANID_TOTEM] =
     {
         .baseHP        = 68,
@@ -3093,6 +3111,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sAraquanidTeachableLearnset,
         .formSpeciesIdTable = sAraquanidFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_DEWPIDER
 
 #if P_FAMILY_FOMANTIS
@@ -3167,8 +3186,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .levelUpLearnset = sFomantisLevelUpLearnset,
         .teachableLearnset = sFomantisTeachableLearnset,
         .eggMoveLearnset = sFomantisEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 29, SPECIES_LURANTIS, CONDITIONS({IF_TIME, TIME_DAY})},
-                                {EVO_NONE, 0, SPECIES_LURANTIS_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 29, SPECIES_LURANTIS, CONDITIONS({IF_TIME, TIME_DAY})}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_LURANTIS_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_LURANTIS] =
@@ -3234,6 +3256,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sLurantisFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_LURANTIS_TOTEM] =
     {
         .baseHP        = 70,
@@ -3297,6 +3320,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sLurantisTeachableLearnset,
         .formSpeciesIdTable = sLurantisFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_FOMANTIS
 
 #if P_FAMILY_MORELULL
@@ -3511,8 +3535,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .levelUpLearnset = sSalanditLevelUpLearnset,
         .teachableLearnset = sSalanditTeachableLearnset,
         .eggMoveLearnset = sSalanditEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_SALAZZLE, CONDITIONS({IF_GENDER, MON_FEMALE})},
-                                {EVO_NONE, 0, SPECIES_SALAZZLE_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_SALAZZLE, CONDITIONS({IF_GENDER, MON_FEMALE})}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_SALAZZLE_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_SALAZZLE] =
@@ -3577,6 +3604,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sSalazzleFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_SALAZZLE_TOTEM] =
     {
         .baseHP        = 68,
@@ -3640,6 +3668,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sSalazzleTeachableLearnset,
         .formSpeciesIdTable = sSalazzleFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_SALANDIT
 
 #if P_FAMILY_STUFFUL
@@ -5126,6 +5155,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sTogedemaruFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_TOGEDEMARU_TOTEM] =
     {
         .baseHP        = 65,
@@ -5190,6 +5220,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .eggMoveLearnset = sTogedemaruEggMoveLearnset,
         .formSpeciesIdTable = sTogedemaruFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_TOGEDEMARU
 
 #if P_FAMILY_MIMIKYU
@@ -5315,6 +5346,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formChangeTable = sMimikyuFormChangeTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_MIMIKYU_TOTEM_DISGUISED] =
     {
         .baseHP        = 55,
@@ -5437,6 +5469,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sMimikyuFormSpeciesIdTable,
         .formChangeTable = sMimikyuTotemFormChangeTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_MIMIKYU
 
 #if P_FAMILY_BRUXISH
@@ -5863,8 +5896,11 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .monTier = MUNDANE_TIER,
         .levelUpLearnset = sHakamoOLevelUpLearnset,
         .teachableLearnset = sHakamoOTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 56, SPECIES_KOMMO_O},
-                                {EVO_NONE, 0, SPECIES_KOMMO_O_TOTEM}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 56, SPECIES_KOMMO_O}
+                            #if P_TOTEM_FORMS
+                                ,{EVO_NONE, 0, SPECIES_KOMMO_O_TOTEM}
+                            #endif
+                            ),
     },
 
     [SPECIES_KOMMO_O] =
@@ -5931,6 +5967,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .formSpeciesIdTable = sKommoOFormSpeciesIdTable,
     },
 
+#if P_TOTEM_FORMS
     [SPECIES_KOMMO_O_TOTEM] =
     {
         .baseHP        = 75,
@@ -5994,6 +6031,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .teachableLearnset = sKommoOTeachableLearnset,
         .formSpeciesIdTable = sKommoOFormSpeciesIdTable,
     },
+#endif //P_TOTEM_FORMS
 #endif //P_FAMILY_JANGMO_O
 
 #if P_FAMILY_TAPU_KOKO

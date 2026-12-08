@@ -6371,8 +6371,8 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_BATTLE_SWITCH_OUT:
-            if ((formChanges[i].param1 == ctx.ability || formChanges[i].param1 == ABILITY_NONE)
-             && (formChanges[i].param2 == ctx.heldItem || formChanges[i].param2 == ITEM_NONE))
+            if ((formChanges[i].param1 == ctx.heldItem || formChanges[i].param1 == ITEM_NONE)
+             && (formChanges[i].param4 == ctx.ability || formChanges[i].param4 == ABILITY_NONE))
                 targetSpecies = formChanges[i].targetSpecies;
             break;
         case FORM_CHANGE_BATTLE_HP_PERCENT_DURING_MOVE:
@@ -6701,7 +6701,7 @@ void TryToSetBattleFormChangeMoves(struct Pokemon *mon, enum FormChanges method)
     const struct FormChange *formChanges = GetSpeciesFormChanges(species);
 
     if (formChanges == NULL
-        || (method != FORM_CHANGE_BEGIN_BATTLE && method != FORM_CHANGE_END_BATTLE))
+        || (method != FORM_CHANGE_BEGIN_BATTLE && method != FORM_CHANGE_END_BATTLE && method != FORM_CHANGE_BATTLE_SWITCH_OUT))
         return;
 
     for (i = 0; formChanges[i].method != FORM_CHANGE_TERMINATOR; i++)

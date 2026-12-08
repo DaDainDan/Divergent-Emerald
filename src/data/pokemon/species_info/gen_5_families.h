@@ -5222,7 +5222,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .eggMoveLearnset = sDarumakaEggMoveLearnset,
         .formSpeciesIdTable = sDarumakaFormSpeciesIdTable,
         .shinySpecies = SPECIES_DARUMAKA_GALAR,
-        .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_DARMANITAN_STANDARD}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_DARMANITAN_STANDARD},
+                                {EVO_LEVEL, 0, SPECIES_DARMANITAN_ZEN, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_CALM_MIND, 20})}),
     },
 
     [SPECIES_DARMANITAN_STANDARD] =
@@ -5297,7 +5298,6 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .formSpeciesIdTable = sDarmanitanFormSpeciesIdTable,
         .formChangeTable = sDarmanitanFormChangeTable,
         .shinySpecies = SPECIES_DARMANITAN_GALAR_STANDARD,
-        .evolutions = EVOLUTION({EVO_LEVEL, 0, SPECIES_DARMANITAN_ZEN, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_CALM_MIND, 20})}),
     },
 
     [SPECIES_DARMANITAN_ZEN] =
@@ -5429,7 +5429,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .teachableLearnset = sDarumakaGalarTeachableLearnset,
         .eggMoveLearnset = sDarumakaGalarEggMoveLearnset,
         .formSpeciesIdTable = sDarumakaFormSpeciesIdTable,
-        .evolutions = EVOLUTION({EVO_ITEM, ITEM_ICE_STONE, SPECIES_DARMANITAN_GALAR_STANDARD}),
+        .evolutions = EVOLUTION({EVO_LEVEL, 25, SPECIES_DARMANITAN_GALAR_STANDARD},
+                                {EVO_LEVEL, 0, SPECIES_DARMANITAN_GALAR_ZEN, CONDITIONS({IF_USED_MOVE_X_TIMES, MOVE_RAGING_FURY, 20})}),
     },
 
     [SPECIES_DARMANITAN_GALAR_STANDARD] =
