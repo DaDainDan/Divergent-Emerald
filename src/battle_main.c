@@ -4438,7 +4438,8 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed = (speed * 115) / 100;
     else if (holdEffect == HOLD_EFFECT_FLOAT_STONE)
         speed = (speed * 110) / 100;
-    else if (holdEffect == HOLD_EFFECT_PROTECTOR)
+    else if (holdEffect == HOLD_EFFECT_PROTECTOR
+         || (holdEffect == HOLD_EFFECT_CORNERSTONE_MASK && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_OGERPON))
         speed = (speed * 60) / 100;
     else if (holdEffect == HOLD_EFFECT_LUSTROUS_ORB && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_PALKIA
         && IsBattlerGrounded(battler, ability, holdEffect))

@@ -1278,6 +1278,10 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
     case HOLD_EFFECT_FROZEN_ORB:
         effect = TryFrozenOrb(itemBattler);
         break;
+    case HOLD_EFFECT_WELLSPRING_MASK:
+        if (GET_BASE_SPECIES_ID(gBattleMons[itemBattler].species) != SPECIES_OGERPON)
+            break;
+        // fallthrough
     case HOLD_EFFECT_LIFE_ORB:
         effect = TryLeftovers(itemBattler, holdEffect);
         break;

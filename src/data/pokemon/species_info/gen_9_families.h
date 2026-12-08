@@ -8076,14 +8076,14 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 #endif //P_FAMILY_FEZANDIPITI
 
 #if P_FAMILY_OGERPON
-#define OGERPON_SPECIES_INFO(Form1, Form2, type, ability, color, frontYOffset, iconpalette, isTeraform, rzMode)    \
+#define OGERPON_SPECIES_INFO(Form1, Form2, type, atk, def, spe, spa, spd, ability, color, frontYOffset, iconpalette, isTeraform, rzMode)    \
     {                                                                                                                   \
         .baseHP        = 70,                                                                                            \
-        .baseAttack    = 94,                                                                                            \
-        .baseDefense   = 94,                                                                                            \
-        .baseSpeed     = 101,                                                                                           \
-        .baseSpAttack  = 95,                                                                                            \
-        .baseSpDefense = 96,                                                                                            \
+        .baseAttack    = atk,                                                                                           \
+        .baseDefense   = def,                                                                                           \
+        .baseSpeed     = spe,                                                                                           \
+        .baseSpAttack  = spa,                                                                                           \
+        .baseSpDefense = spd,                                                                                           \
         .types = MON_TYPES(TYPE_GRASS, type),                                                                           \
         .forceTeraType = type,                                                                                          \
         .catchRate = 5,                                                                                                 \
@@ -8144,15 +8144,15 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .perfectIVCount = LEGENDARY_PERFECT_IV_COUNT,                                                                   \
     }
 
-    [SPECIES_OGERPON_TEAL]             = OGERPON_SPECIES_INFO(Teal,        Teal,            TYPE_DARK, ABILITY_PRANKSTER,                       BODY_COLOR_GREEN, 2, 1, FALSE, MON_RANDOMIZER_NORMAL),
-    [SPECIES_OGERPON_WELLSPRING]       = OGERPON_SPECIES_INFO(Wellspring,  Wellspring,      TYPE_WATER, ABILITY_SERENE_GRACE,                   BODY_COLOR_BLUE,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
-    [SPECIES_OGERPON_HEARTHFLAME]      = OGERPON_SPECIES_INFO(Hearthflame, Hearthflame,     TYPE_FIRE,  ABILITY_RECKLESS,                       BODY_COLOR_RED,   2, 0, FALSE, MON_RANDOMIZER_INVALID),
-    [SPECIES_OGERPON_CORNERSTONE]      = OGERPON_SPECIES_INFO(Cornerstone, Cornerstone,     TYPE_ROCK,  ABILITY_STURDY,                         BODY_COLOR_GRAY,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_TEAL]             = OGERPON_SPECIES_INFO(Teal,        Teal,            TYPE_DARK,  92,  94,  106, 95,  96,  ABILITY_PRANKSTER,                       BODY_COLOR_GREEN, 2, 1, FALSE, MON_RANDOMIZER_NORMAL),
+    [SPECIES_OGERPON_WELLSPRING]       = OGERPON_SPECIES_INFO(Wellspring,  Wellspring,      TYPE_WATER, 92,  94,  96,  95,  106, ABILITY_SERENE_GRACE,                    BODY_COLOR_BLUE,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_HEARTHFLAME]      = OGERPON_SPECIES_INFO(Hearthflame, Hearthflame,     TYPE_FIRE,  97,  89,  106, 100, 91,  ABILITY_RECKLESS,                        BODY_COLOR_RED,   2, 0, FALSE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_CORNERSTONE]      = OGERPON_SPECIES_INFO(Cornerstone, Cornerstone,     TYPE_ROCK,  97,  104, 96,  90,  96,  ABILITY_STURDY,                          BODY_COLOR_GRAY,  2, 0, FALSE, MON_RANDOMIZER_INVALID),
 #if P_TERA_FORMS
-    [SPECIES_OGERPON_TEAL_TERA]        = OGERPON_SPECIES_INFO(Teal,        TealTera,        TYPE_GRASS, ABILITY_EMBODY_ASPECT_TEAL_MASK,        BODY_COLOR_GREEN, 0, 1, TRUE, MON_RANDOMIZER_INVALID),
-    [SPECIES_OGERPON_WELLSPRING_TERA]  = OGERPON_SPECIES_INFO(Wellspring,  WellspringTera,  TYPE_WATER, ABILITY_EMBODY_ASPECT_WELLSPRING_MASK,  BODY_COLOR_BLUE,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
-    [SPECIES_OGERPON_HEARTHFLAME_TERA] = OGERPON_SPECIES_INFO(Hearthflame, HearthflameTera, TYPE_FIRE,  ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK, BODY_COLOR_RED,   0, 0, TRUE, MON_RANDOMIZER_INVALID),
-    [SPECIES_OGERPON_CORNERSTONE_TERA] = OGERPON_SPECIES_INFO(Cornerstone, CornerstoneTera, TYPE_ROCK,  ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK, BODY_COLOR_GRAY,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_TEAL_TERA]        = OGERPON_SPECIES_INFO(Teal,        TealTera,        TYPE_GRASS, 120, 84,  110, 60,  96,  ABILITY_EMBODY_ASPECT_TEAL_MASK,         BODY_COLOR_GREEN, 0, 1, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_WELLSPRING_TERA]  = OGERPON_SPECIES_INFO(Wellspring,  WellspringTera,  TYPE_WATER, 120, 84,  110, 60,  96,  ABILITY_EMBODY_ASPECT_WELLSPRING_MASK,   BODY_COLOR_BLUE,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_HEARTHFLAME_TERA] = OGERPON_SPECIES_INFO(Hearthflame, HearthflameTera, TYPE_FIRE,  120, 84,  110, 60,  96,  ABILITY_EMBODY_ASPECT_HEARTHFLAME_MASK,  BODY_COLOR_RED,   0, 0, TRUE, MON_RANDOMIZER_INVALID),
+    [SPECIES_OGERPON_CORNERSTONE_TERA] = OGERPON_SPECIES_INFO(Cornerstone, CornerstoneTera, TYPE_ROCK,  120, 84,  110, 60,  96,  ABILITY_EMBODY_ASPECT_CORNERSTONE_MASK,  BODY_COLOR_GRAY,  0, 0, TRUE, MON_RANDOMIZER_INVALID),
 #endif //P_TERA_FORMS
 
 #endif //P_FAMILY_OGERPON

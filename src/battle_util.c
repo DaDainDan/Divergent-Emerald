@@ -8296,10 +8296,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (IsPunchingMove(move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.1));
         break;
-    case HOLD_EFFECT_OGERPON_MASK:
-        if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_OGERPON)
-           modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
-        break;
+    // case HOLD_EFFECT_OGERPON_MASK:
+    //     if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_OGERPON)
+    //        modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+    //     break;
     case HOLD_EFFECT_BIG_ROOT:
         if (MoveHasAdditionalEffect(move, MOVE_EFFECT_ABSORB) && IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GRASS))
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
@@ -8968,6 +8968,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         if (ctx->moveType == TYPE_DRAGON)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.6));
         break;
+    case HOLD_EFFECT_CORNERSTONE_MASK:
+        if (GET_BASE_SPECIES_ID(gBattleMons[battlerDef].species) != SPECIES_OGERPON)
+            break;
+        // fallthrough
     case HOLD_EFFECT_PROTECTOR:
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.2));
         break;
@@ -9846,6 +9850,10 @@ static inline u32 GetHoldEffectCritChanceIncrease(enum BattlerId battler, enum H
 
     switch (holdEffect)
     {
+    case HOLD_EFFECT_HEARTHFLAME_MASK:
+        if (GET_BASE_SPECIES_ID(gBattleMons[battler].species) != SPECIES_OGERPON)
+            break;
+        // fallthrough
     case HOLD_EFFECT_SCOPE_LENS:
         critStageIncrease = 2;
         break;
@@ -10972,7 +10980,7 @@ bool32 CanBattlerGetOrLoseItem(enum BattlerId fromBattler, enum BattlerId battle
     else if (holdEffect == HOLD_EFFECT_BOOSTER_ENERGY
          && (gSpeciesInfo[fromSpecies].isParadox || gSpeciesInfo[otherSpecies].isParadox))
         return FALSE;
-    else if (holdEffect == HOLD_EFFECT_OGERPON_MASK && GET_BASE_SPECIES_ID(fromSpecies) == SPECIES_OGERPON)
+    else if (IsHoldEffectOgerponMask(holdEffect) && GET_BASE_SPECIES_ID(fromSpecies) == SPECIES_OGERPON)
         return FALSE;
     else
         return TRUE;

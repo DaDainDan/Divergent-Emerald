@@ -15797,8 +15797,8 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Cornerstone Mask"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_OGERPON_MASK,
-        .holdEffectParam = 20,
+        .holdEffect = HOLD_EFFECT_CORNERSTONE_MASK,
+        // .holdEffectParam = 20,
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Rock\n"
@@ -15815,8 +15815,8 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Wellspring Mask"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_OGERPON_MASK,
-        .holdEffectParam = 20,
+        .holdEffect = HOLD_EFFECT_WELLSPRING_MASK,
+        // .holdEffectParam = 20,
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Water\n"
@@ -15833,8 +15833,8 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Hearthflame Mask"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_OGERPON_MASK,
-        .holdEffectParam = 20,
+        .holdEffect = HOLD_EFFECT_HEARTHFLAME_MASK,
+        // .holdEffectParam = 20,
         .description = COMPOUND_STRING(
             "Allows Ogerpon to\n"
             "wield the Fire\n"

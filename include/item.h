@@ -279,6 +279,7 @@ u32 GetItemStatus1Mask(enum Item itemId);
 u32 GetItemSellPrice(enum Item itemId);
 bool32 IsHoldEffectChoice(enum HoldEffect holdEffect);
 bool32 IsHoldEffectChoiceNew(enum HoldEffect holdEffect);
+bool32 IsHoldEffectOgerponMask(enum HoldEffect holdEffect);
 ShopCriteriaFunc GetItemShopCriteriaFunc(enum Item itemId);
 bool32 IsItemShopCriteriaFulfilled(enum Item itemId);
 

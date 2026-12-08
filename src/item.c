@@ -977,6 +977,13 @@ bool32 IsHoldEffectChoiceNew(enum HoldEffect holdEffect)
         || holdEffect == HOLD_EFFECT_CHOICE_SPECS_NEW;
 }
 
+bool32 IsHoldEffectOgerponMask(enum HoldEffect holdEffect)
+{
+    return holdEffect == HOLD_EFFECT_WELLSPRING_MASK
+        || holdEffect == HOLD_EFFECT_HEARTHFLAME_MASK
+        || holdEffect == HOLD_EFFECT_CORNERSTONE_MASK;
+}
+
 ShopCriteriaFunc GetItemShopCriteriaFunc(enum Item itemId)
 {
     return gItemsInfo[SanitizeItemId(itemId)].shopCriteriaFunc;

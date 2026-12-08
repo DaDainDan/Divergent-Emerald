@@ -622,7 +622,16 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .boosterEnergy = TRUE,
     },
 
-    [HOLD_EFFECT_OGERPON_MASK] =
+    [HOLD_EFFECT_WELLSPRING_MASK] =
+    {
+        .leftovers = TRUE,
+    },
+
+    [HOLD_EFFECT_HEARTHFLAME_MASK] =
+    {
+    },
+
+    [HOLD_EFFECT_CORNERSTONE_MASK] =
     {
     },
 
