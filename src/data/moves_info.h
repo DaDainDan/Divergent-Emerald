@@ -621,7 +621,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_NORMAL,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 90 : 75,
+        .accuracy = 90, // B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 75,
         .pp = 30,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -682,15 +682,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Lashes the foe with vines.\n"
             "Can flinch."),
-        #if B_UPDATED_MOVE_DATA >= GEN_6
-            .pp = 35,
-        #elif B_UPDATED_MOVE_DATA >= GEN_4
-            .pp = 15,
-        #else
-            .pp = 10,
-        #endif
+        .pp = 35, // Gen 6+: 25, Gen 4-5: 15, else 10
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 35 : 45,
+        .power = 35, // B_UPDATED_MOVE_DATA >= GEN_6 ? 45 : 35,
         .type = TYPE_GRASS,
         .accuracy = 100,
         .target = TARGET_SELECTED,
@@ -810,13 +804,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "A jump kick using both feet\n"
             "that lowers the user's Spd."),
-        #if B_UPDATED_MOVE_DATA >= GEN_5
-            .power = 105,
-        #elif B_UPDATED_MOVE_DATA == GEN_4
-            .power = 85,
-        #else
-            .power = 70,
-        #endif
+        .power = 105, // Gen 5+: 100, Gen 4: 85, else 70
         .effect = EFFECT_RECOIL_IF_MISS,
         .type = TYPE_FIGHTING,
         .accuracy = 95,
@@ -1088,7 +1076,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 30,
         .type = TYPE_DARK,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 85,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 90 : 85,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -1528,13 +1516,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "For 2-5 turns, prevents foe\n"
         #endif
             "from using last used move."),
-        #if B_UPDATED_MOVE_DATA >= GEN_5
-            .accuracy = 0,
-        #elif B_UPDATED_MOVE_DATA == GEN_4
-            .accuracy = 80,
-        #else
-            .accuracy = 55,
-        #endif
+        .accuracy = 0, // Gen 5+: 100, Gen 4: 80, else 55
         .effect = EFFECT_DISABLE,
         .power = 0,
         .type = TYPE_GHOST,
@@ -1704,7 +1686,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Blasts water at high power.\n"
             "Lowers user's SpAtk."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 115 : 120,
+        .power = 115, // B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_WATER,
         .accuracy = 100,
         .pp = 10,
@@ -1737,7 +1719,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "crashes it down on the foes."),
         #endif
         .effect = EFFECT_LEVEL_SCALED,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 95,
+        .power = 120, // B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 95,
         .type = TYPE_WATER,
         .accuracy = 0,
         .pp = 5,
@@ -1811,7 +1793,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "storm that may freeze."),
         #endif
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 115 : 120,
+        .power = 115, // B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_ICE,
         .accuracy = 0,
         .pp = 5,
@@ -2017,7 +1999,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 110,
         .type = TYPE_FIGHTING,
         .accuracy = 90,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 10 : 25,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 25,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
@@ -2193,7 +2175,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 30,
         .type = TYPE_GRASS,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_4 ? 40 : 20,
+        .pp = 40, // B_UPDATED_MOVE_DATA >= GEN_4 ? 25 : 20,
         .target = TARGET_SELECTED,
         .priority = 1,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -2221,7 +2203,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 55,
         .type = TYPE_GRASS,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_4 ? 25 : 10,
+        .pp = 25, // B_UPDATED_MOVE_DATA >= GEN_4 ? 15 : 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -2280,7 +2262,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = B_UPDATED_MOVE_TYPES >= GEN_CHAMPIONS ? TYPE_GRASS : TYPE_NORMAL,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 10 : 40,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 40,
         .target = TARGET_USER,
         .priority = -2,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -2453,13 +2435,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Restores the user's HP and\n"
             "raises their Sp. Atk."),
-    #if B_UPDATED_MOVE_DATA >= GEN_5
-        .power = 0,
-    #elif B_UPDATED_MOVE_DATA == GEN_4
-        .power = 90,
-    #else
-        .power = 70,
-    #endif
+        .power = 0, // Gen 5+: 120, Gen 4: 90, else 70
         .effect = EFFECT_SOFTBOILED,
         .type = TYPE_GRASS,
         .accuracy = 0,
@@ -2550,9 +2526,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Traps the foe in a ring of\n"
             "fire for "BINDING_TURNS" turns."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 55 : 15,
+        .power = 55, // B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_FIRE,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 70,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 70,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -2635,7 +2611,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT, // EFFECT_NON_VOLATILE_STATUS
         .power = 10,
         .type = TYPE_ELECTRIC,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_7 ? 100 : 90,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_7 ? 90 : 100,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -2662,7 +2638,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A lightning attack that may\n"
             "cause paralysis."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 115 : 120,
+        .power = 115, // B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_ELECTRIC,
         .accuracy = 90,
         .pp = 5,
@@ -2788,13 +2764,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Digs underground the first\n"
             "turn and strikes next turn."),
         .effect = EFFECT_SEMI_INVULNERABLE,
-    #if B_UPDATED_MOVE_DATA >= GEN_4
-        .power = 90,
-    #elif B_UPDATED_MOVE_DATA >= GEN_2
-        .power = 60,
-    #else
-        .power = 100,
-    #endif
+        .power = 90, // Gen 4+: 80, Gen 2-3: 60, else 100
         .type = TYPE_TERRA,
         .accuracy = 100,
         .pp = 15,
@@ -3270,7 +3240,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_FAIRY,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 5 : 20,
+        .pp = 5, // B_UPDATED_MOVE_DATA >= GEN_6 ? 10 : 20,
         .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -3436,7 +3406,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_PSYCHIC,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 15 : 30,
+        .pp = 15, // B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 30,
         .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -3739,7 +3709,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Licks with a long tongue to\n"
             "make the target flinch."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 1 : 20,
+        .power = 1, // B_UPDATED_MOVE_DATA >= GEN_6 ? 30 : 20,
         .type = TYPE_NORMAL,
         .accuracy = 100,
         .pp = 40,
@@ -3767,7 +3737,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "An exhaust-gas attack\n"
             "that may also poison."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 30,
+        .power = 20, // B_UPDATED_MOVE_DATA >= GEN_6 ? 30 : 20,
         .type = TYPE_POISON,
         .accuracy = 100,
         .pp = 25,
@@ -3922,8 +3892,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 35,
         .type = TYPE_WATER,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 75,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_5 ? 20 : 10,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 75,
+        .pp = 20, // B_UPDATED_MOVE_DATA >= GEN_5 ? 15 : 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
@@ -3978,11 +3948,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A reckless, full-force head\n"
             "charge into the foe."),
         .effect = EFFECT_RECOIL, // EFFECT_TWO_TURNS_ATTACK
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 125 : 100,
+        .power = 125, // B_UPDATED_MOVE_DATA >= GEN_6 ? 130 : 100,
         .type = TYPE_ROCK,
         .accuracy = 95,
         .criticalHitStage = 2,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 5 : 15,
+        .pp = 5, // B_UPDATED_MOVE_DATA >= GEN_6 ? 10 : 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
@@ -4131,7 +4101,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_FAIRY,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER_OR_ALLY,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -4159,13 +4129,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "A jumping knee slam. If it\n"
             "misses, the user is hurt."),
-    #if B_UPDATED_MOVE_DATA >= GEN_5
-        .power = 110,
-    #elif B_UPDATED_MOVE_DATA == GEN_4
-        .power = 100,
-    #else
-        .power = 85,
-    #endif
+        .power = 110, // Gen 5+: 130, Gen 4: 100, else 85
         .effect = EFFECT_RECOIL_IF_MISS,
         .type = TYPE_FIGHTING,
         .accuracy = 95,
@@ -4192,13 +4156,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Intimidates and frightens\n"
             "the foe into paralysis."),
-    #if B_UPDATED_MOVE_DATA >= GEN_6
-        .accuracy = 0,
-    #elif B_UPDATED_MOVE_DATA == GEN_5
-        .accuracy = 90,
-    #else
-        .accuracy = 75,
-    #endif
+        .accuracy = 0, // Gen 6+: 100, Gen 5: 90, else 75
         .effect = EFFECT_NON_VOLATILE_STATUS,
         .power = 0,
         .type = TYPE_GHOST, // DARK?
@@ -4321,11 +4279,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Jab the foe to suck blood,\n"
             "healing for damage dealt."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 55 : 20,
+        .power = 55, // B_UPDATED_MOVE_DATA >= GEN_7 ? 80 : 20,
         .type = TYPE_BUG,
         .accuracy = 100,
         .criticalHitStage = 1,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_7 ? 20 : 15,
+        .pp = 20, // B_UPDATED_MOVE_DATA >= GEN_7 ? 10 : 15,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
@@ -4453,7 +4411,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "An attack using bubbles.\n"
             "May lower the foes' Speed."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 40,
+        .power = 20, // B_UPDATED_MOVE_DATA >= GEN_6 ? 40 : 20,
         .type = TYPE_WATER,
         .accuracy = 100,
         .pp = 40,
@@ -4666,13 +4624,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 85, // B_UPDATED_MOVE_DATA >= GEN_6 ? 100 : 90,
         .type = TYPE_WATER,
-    #if B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS
-        .accuracy = 100,
-    #elif B_UPDATED_MOVE_DATA >= GEN_5
-        .accuracy = 90,
-    #else
-        .accuracy = 85,
-    #endif
+        .accuracy = 100, // Champions: 95, Gen 5+: 90, else 85
         // .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 15,
         .target = TARGET_SELECTED,
@@ -5881,7 +5833,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Powerful, one-time blast\n"
             "that causes paralysis."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 135 : 100,
+        .power = 135, // B_UPDATED_MOVE_DATA >= GEN_4 ? 120 : 100,
         .type = TYPE_ELECTRIC,
         .accuracy = 100,
         .pp = 1,
@@ -6107,10 +6059,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "User begins to rampage and\n"
             "violently attack foes."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 110 : 90,
+        .power = 110, // B_UPDATED_MOVE_DATA >= GEN_4 ? 120 : 90,
         .type = TYPE_DRAGON,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_5 ? 5 : 15,
+        .pp = 5, // B_UPDATED_MOVE_DATA >= GEN_5 ? 10 : 15,
         .target = TARGET_FOES_AND_ALLY,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -6168,10 +6120,10 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "An attack that heals half\n"
             "the damage inflicted."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 80 : 60,
+        .power = 80, // B_UPDATED_MOVE_DATA >= GEN_5 ? 75 : 60,
         .type = TYPE_GRASS,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_4 ? 15 : 5,
+        .pp = 15, // B_UPDATED_MOVE_DATA >= GEN_4 ? 10 : 5,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -6354,7 +6306,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_NORMAL,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER_OR_ALLY,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -6409,13 +6361,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "A slash that intensifies\n"
             "on each successive hit."),
-    #if B_UPDATED_MOVE_DATA >= GEN_6
-        .power = 55,
-    #elif B_UPDATED_MOVE_DATA == GEN_5
-        .power = 20,
-    #else
-        .power = 10,
-    #endif
+        .power = 55, // Gen 6+: 40, Gen 5: 20, else 10
         .effect = EFFECT_HIT, // EFFECT_FURY_CUTTER
         .type = TYPE_BUG,
         .accuracy = 100,
@@ -7243,7 +7189,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 100,
         .type = TYPE_FIGHTING,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -7578,7 +7524,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A rock-crushing attack\n"
             "that lowers Defense."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 60 : 20,
+        .power = 60, // B_UPDATED_MOVE_DATA >= GEN_4 ? 40 : 20,
         .type = TYPE_FIGHTING,
         .accuracy = 100,
         .pp = 20,
@@ -7608,9 +7554,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Traps the foe in a whirlpool\n"
             "for "BINDING_TURNS" turns."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 55 : 15,
+        .power = 55, // B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_WATER,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 70,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 70,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -7700,7 +7646,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "The user yells violently,\n"
             "causing others to wake up."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 50 : 90,
+        .power = 50, // B_UPDATED_MOVE_DATA >= GEN_5 ? 90 : 50,
         .type = TYPE_NORMAL,
         .accuracy = 0,
         .pp = 20,
@@ -7968,7 +7914,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_MEMENTO,
         .power = 0,
         .type = TYPE_DARK,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_4 ? 0 : 100,
+        .accuracy = 0, // B_UPDATED_MOVE_DATA >= GEN_4 ? 100 : 0,
         .pp = 1,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -8812,7 +8758,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Dives underwater the first\n"
             "turn and strikes next turn."),
         .effect = EFFECT_SEMI_INVULNERABLE,
-        .power = B_UPDATED_MOVE_DATA >= GEN_4 ? 90 : 60,
+        .power = 90, // B_UPDATED_MOVE_DATA >= GEN_4 ? 80 : 60,
         .type = TYPE_WATER,
         .accuracy = 100,
         .pp = 15,
@@ -9166,7 +9112,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_NORMAL,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 20 : 10,
+        .pp = 20, // B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER,
         .priority = -1,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -9233,7 +9179,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .bitingMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_TOXIC,
-            .chance = B_UPDATED_MOVE_DATA >= GEN_6 ? 30 : 50,
+            .chance = 30, // B_UPDATED_MOVE_DATA >= GEN_6 ? 50 : 30,
         },
         {
             .moveEffect = MOVE_EFFECT_FLINCH,
@@ -9348,9 +9294,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Fires a meteor-like punch.\n"
             "May confuse."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 80 : 100,
+        .power = 80, // B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 100,
         .type = TYPE_FAIRY,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_6 ? 100 : 85,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 85,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -9495,7 +9441,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 70, // B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 55,
         .type = TYPE_WIND,
         .accuracy = 0,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 15,
         .target = TARGET_BOTH,
         .priority = 0,
@@ -9910,9 +9856,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Traps the foe in a sand\n"
             "tornado for "BINDING_TURNS" turns."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 55 : 15,
+        .power = 55, // B_UPDATED_MOVE_DATA >= GEN_5 ? 35 : 15,
         .type = TYPE_SAND,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 70,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 85 : 70,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -10064,7 +10010,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Attacks the foe by firing\n"
             MULTIHIT_COUNT" sharp icicles."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_5 ? 22 : 10,
+        .power = 22, // B_UPDATED_MOVE_DATA >= GEN_5 ? 25 : 10,
         .type = TYPE_ICE,
         .accuracy = 100,
         .criticalHitStage = 2,
@@ -10520,7 +10466,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 80, // B_UPDATED_MOVE_DATA >= GEN_4 ? 90 : 70,
         .type = TYPE_GRASS,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -10580,7 +10526,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_HIT,
         .power = 25,
         .type = TYPE_ROCK,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_5 ? 100 : 80,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_5 ? 90 : 80,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -11917,7 +11863,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 80,
         .type = TYPE_DARK,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 20 : 15,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -11997,7 +11943,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .type = TYPE_WIND,
         .accuracy = 100,
         .criticalHitStage = 2,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_6 ? 20 : 15,
+        .pp = 20, // B_UPDATED_MOVE_DATA >= GEN_6 ? 15 : 20,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
@@ -12081,7 +12027,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "A draconic shockwave that\n"
             "can lower Sp. Def."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 90 : 85,
+        .power = 90, // B_UPDATED_MOVE_DATA >= GEN_6 ? 85 : 90,
         .type = TYPE_DRAGON,
         .accuracy = 100,
         .pp = 15,
@@ -12494,7 +12440,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 70,
         .type = TYPE_GHOST,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -12681,7 +12627,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 80,
         .type = TYPE_PSYCHIC,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -13044,7 +12990,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 70,
         .type = TYPE_POISON,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -13117,7 +13063,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .headMove = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_FLINCH,
-            .chance = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 40 : 30,
+            .chance = 40, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 20 : 30,
         }),
         .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
         .contestCategory = CONTEST_CATEGORY_TOUGH,
@@ -13166,7 +13112,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 90,
         .type = TYPE_ROCK,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -14979,7 +14925,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Burns up held items\n"
             "preventing their use."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 65 : 30,
+        .power = 65, // B_UPDATED_MOVE_DATA >= GEN_6 ? 60 : 30,
         .type = TYPE_FIRE,
         .accuracy = 95,
         .pp = 20,
@@ -15295,7 +15241,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Defiant user attacks foes.\n"
             "Stronger at low health."),
         .effect = EFFECT_FLAIL,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 65 : 30,
+        .power = 65, // B_UPDATED_MOVE_DATA >= GEN_6 ? 50 : 30,
         .type = TYPE_BUG,
         .accuracy = 100,
         .pp = 15,
@@ -15498,7 +15444,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 95,
         .type = TYPE_STEEL,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -15774,7 +15720,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Looses a pitch-black shock\n"
             "wave. May lower Sp. Atk."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 85,
+        .power = 100, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 85,
         .type = TYPE_DARK,
         .accuracy = 0,
         .pp = 10,
@@ -15850,7 +15796,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Traps the foe in a fierce\n"
             "wind. May cause confusion."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 125 : 120,
+        .power = 125, // B_UPDATED_MOVE_DATA >= GEN_6 ? 110 : 120,
         .type = TYPE_WIND,
         .accuracy = 0,
         .pp = 5,
@@ -15909,9 +15855,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Throws two steel gears\n"
             "that strike twice."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 75 : 50,
+        .power = 75, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 60 : 50,
         .type = TYPE_STEEL,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 85,
+        .accuracy = 100, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 85,
         .criticalHitStage = 1,
         .pp = 15,
         .target = TARGET_SELECTED,
@@ -15967,7 +15913,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "The type varies with the\n"
             "kind of Drive held."),
         .effect = EFFECT_CHANGE_TYPE_ON_ITEM,
-        .power = B_UPDATED_MOVE_DATA >= GEN_6 ? 100 : 85,
+        .power = 100, // B_UPDATED_MOVE_DATA >= GEN_6 ? 120 : 85,
         .type = TYPE_STEEL,
         .accuracy = 100,
         .pp = 10,
@@ -17095,7 +17041,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_MINUS,
             .spAtk = 1,
-            .chance = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 40 : 30,
+            .chance = 40, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 10 : 30,
         }),
         .contestEffect = CONTEST_EFFECT_BADLY_STARTLE_FRONT_MON,
         .contestCategory = CONTEST_CATEGORY_BEAUTY,
@@ -17273,7 +17219,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_MINUS, // PLUS
-            .defense = B_UPDATED_MOVE_DATA >= GEN_7 ? 1 : 2,
+            .defense = 1, // B_UPDATED_MOVE_DATA >= GEN_7 ? 2 : 1,
             // .self = TRUE,
             .chance = 50,
         }),
@@ -17380,7 +17326,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Breathes a special, hot\n"
             "fire. Lowers Sp. Atk."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_7 ? 80 : 65,
+        .power = 80, // B_UPDATED_MOVE_DATA >= GEN_7 ? 75 : 65,
         .type = TYPE_FIRE,
         .accuracy = 100,
         .pp = 15,
@@ -18145,7 +18091,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_SAND,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -18409,7 +18355,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_GRASS,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 10 : 5,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 5 : 10,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -18534,7 +18480,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {COMBO_STARTER_TOXIC},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = STAT_CHANGE_EFFECT_MINUS,
-            .speed = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 2 : 1,
+            .speed = 1, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 2 : 1,
         }),
         .battleAnimScript = gBattleAnimMove_ToxicThread,
     },
@@ -18655,7 +18601,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Strangles the foe with a\n"
             "chain. The foe can't escape."),
         .effect = EFFECT_SMACK_DOWN,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 100 : 80,
+        .power = 100, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_STEEL,
         .accuracy = 100,
         .pp = 10,
@@ -18742,7 +18688,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Whips the foe with fire\n"
             "causing them to flinch."),
         .effect = EFFECT_HIT,
-        .power = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 75 : 80,
+        .power = 75, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 90 : 80,
         .type = TYPE_FIRE,
         .accuracy = 100,
         .criticalHitStage = 1,
@@ -18873,7 +18819,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_POISON,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 5 : 20,
+        .pp = 15, // B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 5 : 20,
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -21989,7 +21935,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Hits with a full-body tackle.\n"
             "It also hurts the user."),
         .effect = EFFECT_RECOIL,
-        .power = B_UPDATED_MOVE_DATA >= GEN_9 ? 115 : 100,
+        .power = 115, // B_UPDATED_MOVE_DATA >= GEN_9 ? 120 : 100,
         .type = TYPE_TERRA,
         .accuracy = 100,
         .pp = 10,
@@ -22124,7 +22070,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 25, // B_UPDATED_MOVE_DATA >= GEN_9 ? 90 : 50,
         .type = TYPE_GRASS,
         .accuracy = 100,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 15 : 10,
+        .pp = 15, // B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 15,
         // .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -22274,7 +22220,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 0,
         .type = TYPE_PSYCHIC,
         .accuracy = 0,
-        .pp = B_UPDATED_MOVE_DATA >= GEN_9 ? 10 : 5,
+        .pp = 10, // B_UPDATED_MOVE_DATA >= GEN_9 ? 5 : 10,
         .target = TARGET_USER,
         .priority = 0,
         .category = DAMAGE_CATEGORY_STATUS,
@@ -23323,7 +23269,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .power = 80,
         .type = TYPE_WATER,
         .accuracy = 100,
-        .criticalHitStage = B_UPDATED_MOVE_DATA >= GEN_3 ? 2 : 1,
+        .criticalHitStage = 2, // B_UPDATED_MOVE_DATA >= GEN_3 ? 1 : 2,
         .pp = 20,
         .target = TARGET_SELECTED,
         .priority = 0,
@@ -24427,7 +24373,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .learnTime = LEARN_VERY_LATE,
-        .makesContact = B_UPDATED_MOVE_DATA < GEN_4,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_PARALYSIS,
             .chance = 10,
@@ -24460,13 +24405,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
         .learnTime = LEARN_VERY_LATE,
-    #if B_UPDATED_MOVE_DATA >= GEN_3
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_STAT_MINUS,
             .spAtk = 2,
             .self = TRUE,
         }),
-    #endif
         .contestEffect = CONTEST_EFFECT_AFFECTED_BY_PREV_APPEAL,
         .contestCategory = CONTEST_CATEGORY_SMART,
         .contestComboStarterId = 0,
@@ -25960,7 +25903,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_ROAR,
         .power = 0,
         .type = TYPE_FAIRY,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_6 ? 0 : 100,
+        .accuracy = 0,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = -6,
@@ -26169,7 +26112,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_EMBRACE_ESCAPE,
         .power = 0,
         .type = TYPE_FAIRY,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_6 ? 0 : 100,
+        .accuracy = 0,
         .pp = 15,
         .target = TARGET_ALLY,
         .priority = -6,
@@ -26809,7 +26752,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .effect = EFFECT_ROAR,
         .power = 0,
         .type = TYPE_DARK,
-        .accuracy = B_UPDATED_MOVE_DATA >= GEN_6 ? 0 : 100,
+        .accuracy = 0,
         .pp = 15,
         .target = TARGET_SELECTED,
         .priority = -6,
@@ -27027,7 +26970,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .accuracy = 0,
         .pp = 20,
         .target = TARGET_USER,
-        .priority = B_UPDATED_MOVE_DATA >= GEN_6 ? 2 : 3,
+        .priority = 2,
         .category = DAMAGE_CATEGORY_STATUS,
         .learnTime = LEARN_MID_LATE,
         .zMove = { .effect = Z_EFFECT_RESET_STATS },
@@ -27213,8 +27156,8 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Moves 1st and flinches. Only\n"
             "works on user's 1st turn."),
-        .priority = B_UPDATED_MOVE_DATA >= GEN_5 ? 3 : 1,
-        .makesContact = B_UPDATED_MOVE_DATA >= GEN_4,
+        .priority = 3,
+        .makesContact = TRUE,
         .effect = EFFECT_FIRST_TURN_ONLY,
         .power = 20,
         .type = TYPE_ICE,
