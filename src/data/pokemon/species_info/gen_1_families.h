@@ -1512,7 +1512,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_SHIELD_DUST, ABILITY_POISON_TOUCH, ABILITY_SILK_SPEW },
+        .abilities = { ABILITY_SHIELD_DUST, ABILITY_TOXIC_BODY, ABILITY_SILK_SPEW },
         .bodyColor = BODY_COLOR_BROWN,
         .speciesName = _("Weedle"),
         .cryId = CRY_WEEDLE,
@@ -1588,7 +1588,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
-        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_POISON_TOUCH, ABILITY_SHED_SKIN },
+        .abilities = { ABILITY_SHELL_ARMOR, ABILITY_TOXIC_BODY, ABILITY_SHED_SKIN },
         .bodyColor = BODY_COLOR_YELLOW,
         .speciesName = _("Kakuna"),
         .cryId = CRY_KAKUNA,
@@ -3876,7 +3876,6 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sPikachuFormSpeciesIdTable,
         .randomizerMode = MON_RANDOMIZER_INVALID,
     },
-
 #endif //P_CAP_PIKACHU_FORMS
 
 #if P_GIGANTAMAX_FORMS
@@ -4637,7 +4636,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_TINTED_LENS, ABILITY_RUN_AWAY, ABILITY_OWN_TEMPO },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_HUSTLE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Nidoran♀"),
@@ -4720,7 +4719,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_TINTED_LENS, ABILITY_RUN_AWAY, ABILITY_GUTS },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_HUSTLE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Nidorina"),
@@ -4802,7 +4801,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_TINTED_LENS, ABILITY_BATTLE_ARMOR, ABILITY_GUTS },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_SHEER_FORCE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_SHEER_FORCE },
     #endif
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Nidoqueen"),
@@ -4873,7 +4872,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_RECKLESS, ABILITY_DEFIANT, ABILITY_IRRITABILITY },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_HUSTLE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Nidoran♂"),
@@ -4948,7 +4947,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_RECKLESS, ABILITY_DEFIANT, ABILITY_IRRITABILITY },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_HUSTLE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_HUSTLE },
     #endif
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Nidorino"),
@@ -5031,7 +5030,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
     #if P_UPDATED_ABILITIES >= GEN_4
         .abilities = { ABILITY_SHEER_FORCE, ABILITY_BATTLE_ARMOR, ABILITY_MOXIE },
     #else
-        .abilities = { ABILITY_POISON_TOUCH, ABILITY_NONE, ABILITY_SHEER_FORCE },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_SHEER_FORCE },
     #endif
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Nidoking"),
@@ -6781,7 +6780,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_BUG),
     #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_MIRACLE_EYE, ABILITY_POISON_TOUCH, ABILITY_SWARM },
+        .abilities = { ABILITY_MIRACLE_EYE, ABILITY_TOXIC_BODY, ABILITY_SWARM },
     #else
         .abilities = { ABILITY_COMPOUND_EYES, ABILITY_NONE, ABILITY_RUN_AWAY },
     #endif
@@ -11956,7 +11955,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
-        .abilities = { ABILITY_GUNK_MUNCHER, ABILITY_STICKY_HOLD, ABILITY_POISON_TOUCH },
+        .abilities = { ABILITY_GUNK_MUNCHER, ABILITY_STICKY_HOLD, ABILITY_TOXIC_BODY },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Grimer"),
         .cryId = CRY_GRIMER,
@@ -12032,7 +12031,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
-        .abilities = { ABILITY_GUNK_MUNCHER, ABILITY_STICKY_HOLD, ABILITY_POISON_TOUCH },
+        .abilities = { ABILITY_GUNK_MUNCHER, ABILITY_STICKY_HOLD, ABILITY_TOXIC_BODY },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Muk"),
         .cryId = CRY_MUK,
@@ -15861,9 +15860,9 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_DRAGON),
     #if P_UPDATED_ABILITIES >= GEN_4
-        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_MEGA_LAUNCHER, ABILITY_POISON_TOUCH },
+        .abilities = { ABILITY_SWIFT_SWIM, ABILITY_MEGA_LAUNCHER, ABILITY_TOXIC_BODY },
     #else
-        .abilities = { ABILITY_POISON_POINT, ABILITY_NONE, ABILITY_DAMP },
+        .abilities = { ABILITY_TOXIC_BODY, ABILITY_NONE, ABILITY_DAMP },
     #endif
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Seadra"),
@@ -21151,7 +21150,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .friendship = 0,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
-        .abilities = { ABILITY_MAGIC_GUARD, ABILITY_NONE, ABILITY_UNNERVE },
+        .abilities = { ABILITY_SUPERIOR, ABILITY_NONE, ABILITY_SUPERIOR },
         .bodyColor = BODY_COLOR_PURPLE,
         .speciesName = _("Mewtwo"),
         .cryId = CRY_MEWTWO,

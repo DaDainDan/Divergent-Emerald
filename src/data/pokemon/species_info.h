@@ -245,18 +245,19 @@ const struct SpeciesInfo gSpeciesInfo[] =
                                 {EVO_ITEM, ITEM_MOOMOO_MILK, SPECIES_NONE}),
         //.formSpeciesIdTable = sNoneFormSpeciesIdTable,
         //.formChangeTable = sNoneFormChangeTable,
+        //.monTier = NEWBORN_TIER,
         //.perfectIVCount = NUM_STATS,
     },
     */
 
     //     [SPECIES_MARSUPAWIL] =
 //     {
-//         .baseHP        = 90,
+//         .baseHP        = 93,
 //         .baseAttack    = 110,
-//         .baseDefense   = 80,
-//         .baseSpeed     = 65,
+//         .baseDefense   = 83,
+//         .baseSpeed     = 66,
 //         .baseSpAttack  = 110,
-//         .baseSpDefense = 90,
+//         .baseSpDefense = 88,
 //         .types = MON_TYPES(TYPE_NORMAL, TYPE_UNDEAD),
 //         .catchRate = 60,
 //         .expYield = 67,
