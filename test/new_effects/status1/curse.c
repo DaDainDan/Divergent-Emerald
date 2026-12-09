@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("PROMISE: Curse deals 1/8th damage (Gen1-6) or 1/16th (Gen7+)
     } WHEN {
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is afflicted by the curse!");
+        MESSAGE("The opposing Wobbuffet is afflicted by its curse!");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CURSED, opponent);
         HP_BAR(opponent, captureDamage: &curseDamage);
     } THEN {

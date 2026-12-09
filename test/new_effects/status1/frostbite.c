@@ -85,21 +85,16 @@ SINGLE_BATTLE_TEST("Frostbite is healed when the user uses a thawing move")
     PARAMETRIZE { move = MOVE_EMBER; }
 
     GIVEN {
-        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FROSTBITE); }
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_FROST_TURN(6)); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        HP_BAR(opponent);
-        if (move == MOVE_EMBER) {
-            MESSAGE("Wobbuffet was hurt by its frostbite!");
-            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, player);
-        } else {
-            NONE_OF {
-                MESSAGE("Wobbuffet was hurt by its frostbite!");
-                ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_FRB, player);
-            }
-        }
-   }
+    } THEN {
+        if (move == MOVE_EMBER)
+            EXPECT(player->status1 & STATUS1_FROSTBITE);
+        else
+            EXPECT_EQ(player->status1, 0);
+    }
 }

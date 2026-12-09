@@ -2878,6 +2878,8 @@ BattleScript_EffectSwallow::
 BattleScript_EffectExpend::
 	attackcanceler
 	expendstockpile BattleScript_ButItFailed
+	attackanimation
+	waitanimation
 	trybattlerstatchange BS_ATTACKER, STAT_CHANGE_CERTAIN
 	goto BattleScript_MoveEnd
 
