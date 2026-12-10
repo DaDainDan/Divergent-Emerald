@@ -178,6 +178,12 @@ BattleScript_NoRetreatMessage::
 	trymovestatchanges
 	goto BattleScript_MoveEnd
 
+BattleScript_MagnetRiseMessage::
+	printstring STRINGID_PKMNLEVITATEDONELECTROMAGNETISM
+	waitmessage B_WAIT_TIME_LONG
+	trymovestatchanges
+	goto BattleScript_MoveEnd
+
 BattleScript_FocusEnergyMessage::
 	jumpifmove MOVE_NASTY_PLOT, BattleScript_FocusEnergyMessage_SetNastyPlot
 	jumpifmove MOVE_HONE_CLAWS, BattleScript_FocusEnergyMessage_SetHoneEdge
@@ -949,8 +955,15 @@ BattleScript_PurifyWorks:
 	goto BattleScript_RestoreHp
 
 BattleScript_EffectRecover::
-	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_EffectPurify
-	goto BattleScript_EffectRestoreHp
+	attackcanceler
+	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_PurifyWorks
+	goto BattleScript_RestoreHpTryHeal
+
+BattleScript_EffectTimeRewind::
+	attackcanceler
+	removestatchanges TARGET_ALL
+	tryhealhealth BS_TARGET, FULL, BattleScript_RoostNoHeal
+	goto BattleScript_RoostAnim
 
 BattleScript_MoveEffectIncinerate::
 	printstring STRINGID_INCINERATEBURN
@@ -1667,6 +1680,7 @@ BattleScript_EffectRoost::
 BattleScript_SlackOff::
 	removestatchanges SELF_ALL
 	tryhealhealth BS_TARGET, ONE_QUARTER, BattleScript_RoostNoHeal
+BattleScript_RoostAnim::
 	attackanimation
 	waitanimation
 	healthbarupdate BS_ATTACKER
@@ -1954,26 +1968,31 @@ BattleScript_EffectRoar::
 BattleScript_EffectEmbraceEscape::
 	attackcanceler
 	jumpifnoally BS_ATTACKER, BattleScript_ButItFailed
-	jumpifroarfails BattleScript_ButItFailed
-	jumpifcommanderactive BS_TARGET, BattleScript_ButItFailed
-	jumpifability BS_TARGET, ABILITY_GUARD_DOG, BattleScript_ButItFailed
-	jumpifability BS_TARGET, ABILITY_SUCTION_CUPS, BattleScript_AbilityPreventsPhasingOut
-	jumpifability BS_TARGET, ABILITY_STICKY_HOLD, BattleScript_AbilityPreventsPhasingOut
-	jumpifvolatile BS_TARGET, VOLATILE_ROOT, BattleScript_PrintMonIsRooted
-	jumpiftargetdynamaxed BattleScript_RoarBlockedByDynamax
-	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_ButItFailed
+	jumpifvolatile BS_ATTACKER, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_EmbraceEscapeNoHeal
+	jumpifvolatile BS_TARGET, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_EmbraceEscapeNoHeal
+	tryhealpulse BattleScript_EmbraceEscapeNoHeal
 	attackanimation
 	waitanimation
-BattleScript_EmbraceEscapeHeal::
-	jumpifvolatile BS_ATTACKER, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_EmbraceEscapeSwitch @ stops pollen puff
-	jumpifvolatile BS_TARGET, VOLATILE_HEAL_BLOCK_TIMER, BattleScript_EmbraceEscapeSwitch
-	tryhealpulse BattleScript_EmbraceEscapeSwitch
 	healthbarupdate BS_TARGET
 	datahpupdate BS_TARGET, ASSURANCE_DOUBLE
 	printstring STRINGID_PKMNREGAINEDHEALTH
 	waitmessage B_WAIT_TIME_LONG
-BattleScript_EmbraceEscapeSwitch::
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_MoveEnd
+	jumpifcommanderactive BS_TARGET, BattleScript_MoveEnd
+	copybyte gEffectBattler, gBattlerTarget
+	jumpifvolatile BS_TARGET, VOLATILE_ROOT, BattleScript_PrintMonIsRooted
+	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_TARGET, BattleScript_MoveEnd
+	goto BattleScript_EmbraceEscapeSwitch
+
+BattleScript_EmbraceEscapeNoHeal::
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_ButItFailed
+	jumpifcommanderactive BS_TARGET, BattleScript_ButItFailed
+	copybyte gEffectBattler, gBattlerTarget
+	jumpifvolatile BS_TARGET, VOLATILE_ROOT, BattleScript_PrintMonIsRooted
 	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_TARGET, BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+BattleScript_EmbraceEscapeSwitch::
 	returntoball BS_TARGET, FALSE
 	switchoutabilities BS_TARGET
 	openpartyscreen BS_TARGET, BattleScript_ButItFailed
@@ -1985,7 +2004,7 @@ BattleScript_EmbraceEscapeSwitch::
 	trytoclearprimalweather
 	flushtextbox
 	printstring STRINGID_SWITCHINMON
-	switchinanim BS_TARGET, FALSE, TRUE
+	switchinanim BS_TARGET, FALSE, FALSE
 	waitstate
 	switchineffects BS_TARGET
 	switchinevents
@@ -2024,6 +2043,7 @@ BattleScript_EffectConversion::
 
 BattleScript_EffectRestoreHp::
 	attackcanceler
+BattleScript_RestoreHpTryHeal:
 	tryhealhealth BS_ATTACKER, ONE_HALF, BattleScript_AlreadyAtFullHp
 	attackanimation
 	waitanimation
@@ -2896,10 +2916,17 @@ BattleScript_EffectTorment::
 BattleScript_EffectFlinch::
 	attackcanceler
 	jumpiftargethasacted BattleScript_ButItFailed
+BattleScript_EffectFlinchApply:
 	attackanimation
 	waitanimation
 	seteffectprimary BS_ATTACKER, BS_TARGET, MOVE_EFFECT_FLINCH
 	goto BattleScript_MoveEnd
+
+BattleScript_EffectBugOut::
+	attackcanceler
+	jumpifbouncedmove BattleScript_EffectFlinchApply
+	jumpiftargethasacted BattleScript_ButItFailed
+	goto BattleScript_EffectFlinchApply
 
 BattleScript_EffectHocusPocus::
 	attackcanceler
@@ -4372,6 +4399,11 @@ BattleScript_PrintMonIsRootedRet::
 BattleScript_KnockedOff::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_KNOCKOFF
 	printstring STRINGID_PKMNKNOCKEDOFF
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_Poltergeist::
+	printstring STRINGID_POLTERGEISTDESTROYED
 	waitmessage B_WAIT_TIME_LONG
 	return
 

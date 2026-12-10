@@ -6120,6 +6120,18 @@ gBattleAnimMove_StruggleBug::
 	blendoff
 	end
 
+gBattleAnimMove_BugOut::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	createvisualtask AnimTask_FlailMovement, 2, ANIM_ATTACKER
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_TARGET
+	delay 20
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_TARGET
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
 gBattleAnimMove_Bulldoze::
 	createvisualtask AnimTask_Splash, 2, ANIM_ATTACKER, 3
 	delay 8
@@ -31619,6 +31631,7 @@ gBattleAnimGeneral_TurnTrap::
 	jumpargeq 0, TRAP_ANIM_TETHER_VINE, Status_TetherVine
 	jumpargeq 0, TRAP_ANIM_BIND, Status_Bind
 	jumpargeq 0, TRAP_ANIM_ICE_CHAINS, Status_IceChains
+	jumpargeq 0, TRAP_ANIM_JAW_LOCK, Status_JawLock
 	goto Status_Wrap
 Status_Wrap:
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_TENDRILS, 0, 12, 12, RGB(19,14,30)    @Pinkish Red
@@ -31656,6 +31669,19 @@ Status_IceChains:
 	waitforvisualfinish
 	call IceCrystalEffectShort
 	waitforvisualfinish
+	end
+
+Status_JawLock:
+	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_SHARP_TEETH, 0, 10, 10, RGB(29, 24, 2) @Light orange
+	monbg ANIM_TARGET
+	playsewithpan SE_M_BITE, SOUND_PAN_TARGET
+	createsprite gJawLockTeethTemplate, ANIM_ATTACKER, 2, -32, -32, 1, 819, 819, 10, 15
+	createsprite gJawLockTeethTemplate, ANIM_ATTACKER, 2, 32, 32, 5, -819, -819, 10, 15
+	delay 10
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 7, 10, 2
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	delay 1
 	end
 
 Status_FireSpin:

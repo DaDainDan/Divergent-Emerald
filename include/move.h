@@ -765,7 +765,9 @@ static inline enum ProtectMethod GetMoveProtectMethod(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
-    assertf(effect == EFFECT_PROTECT || effect == EFFECT_ENDURE || effect == EFFECT_MAT_BLOCK, "not a protect move: %S", GetMoveName(moveId));
+    assertf(effect == EFFECT_PROTECT
+         || effect == EFFECT_ENDURE
+         || effect == EFFECT_MAT_BLOCK, "not a protect move: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.protectMethod;
 }
 
@@ -800,7 +802,8 @@ static inline enum HoldEffect GetMoveEffectArg_HoldEffect(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
     enum BattleMoveEffects effect = gMovesInfo[moveId].effect;
-    assertf(effect == EFFECT_CHANGE_TYPE_ON_ITEM, "not a move with a hold effect: %S", gMovesInfo[moveId].name);
+    assertf(effect == EFFECT_CHANGE_TYPE_ON_ITEM
+         || effect == EFFECT_JUDGEMENT, "not a move with a hold effect: %S", gMovesInfo[moveId].name);
     return gMovesInfo[moveId].argument.holdEffect;
 }
 
@@ -835,7 +838,8 @@ static inline u32 GetMoveRecoil(enum Move moveId)
 static inline u32 GetMoveSecondaryEffectChance(enum Move moveId)
 {
     moveId = SanitizeMoveId(moveId);
-    assertf(gMovesInfo[moveId].effect == EFFECT_SECRET_POWER, "not a move with a secondary effect chance argument: %S", GetMoveName(moveId));
+    assertf(gMovesInfo[moveId].effect == EFFECT_SECRET_POWER
+         || gMovesInfo[moveId].effect == EFFECT_SING, "not a move with a secondary effect chance argument: %S", GetMoveName(moveId));
     return gMovesInfo[moveId].argument.secondaryEffectChance;
 }
 

@@ -5590,8 +5590,10 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
         break;
     case EFFECT_HIDDEN_POWER:
     case EFFECT_WEATHER_BALL:
+    case EFFECT_SEED_FLARE:
     case EFFECT_NATURAL_GIFT:
     case EFFECT_CHANGE_TYPE_ON_ITEM:
+    case EFFECT_JUDGEMENT:
     case EFFECT_REVELATION_DANCE:
     case EFFECT_TERRAIN_PULSE:
         return ateType;
@@ -5699,6 +5701,21 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
             return moveType;
         }
         break;
+    case EFFECT_SEED_FLARE:
+        {
+            u32 status = (state == MON_IN_BATTLE) ? gBattleMons[battler].status1 : GetMonData(mon, MON_DATA_STATUS);
+            if (status & STATUS1_PSN_ANY)
+                return TYPE_POISON;
+            else if (status & STATUS1_PARALYSIS)
+                return TYPE_ELECTRIC;
+            else if (status & STATUS1_BURN)
+                return TYPE_FIRE;
+            else if (status & STATUS1_FROSTBITE)
+                return TYPE_ICE;
+            else if (status & STATUS1_CURSE)
+                return TYPE_GHOST;
+            return moveType;
+        }
     case EFFECT_HIDDEN_POWER:
         {
             u32 typeBits = 0;
@@ -5736,6 +5753,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         if (holdEffect == GetMoveEffectArg_HoldEffect(move))
             return GetItemSecondaryId(heldItem);
         break;
+    case EFFECT_JUDGEMENT:
+        return GetSpeciesType(species, 0);
     case EFFECT_REVELATION_DANCE:
         if (gimmick != GIMMICK_Z_MOVE)
         {
@@ -5851,10 +5870,12 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         return ateType;
     }
     else if (moveEffect != EFFECT_CHANGE_TYPE_ON_ITEM
+          && moveEffect != EFFECT_JUDGEMENT
           && moveEffect != EFFECT_TERRAIN_PULSE
           && moveEffect != EFFECT_NATURAL_GIFT
           && moveEffect != EFFECT_HIDDEN_POWER
           && moveEffect != EFFECT_WEATHER_BALL
+          && moveEffect != EFFECT_SEED_FLARE
           && ability == ABILITY_NORMALIZE
           && gimmick != GIMMICK_Z_MOVE)
     {

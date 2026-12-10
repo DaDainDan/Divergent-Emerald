@@ -1017,7 +1017,7 @@ extern const u8 gBattleAnimMove_ReverseRoom[];
 extern const u8 gBattleAnimMove_BoobyTrap[];
 extern const u8 gBattleAnimMove_RockJaw[];
 extern const u8 gBattleAnimMove_IronJaw[];
-// extern const u8 PLACEHOLDER[];
+extern const u8 gBattleAnimMove_BugOut[];
 // extern const u8 PLACEHOLDER[];
 // extern const u8 PLACEHOLDER[];
 // extern const u8 PLACEHOLDER[];

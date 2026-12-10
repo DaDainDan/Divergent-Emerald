@@ -2442,6 +2442,9 @@ void AnimTask_GetTrappedMoveAnimId(u8 taskId)
     case MOVE_ICE_BEAM:
         gBattleAnimArgs[0] = TRAP_ANIM_ICE_CHAINS;
         break;
+    case MOVE_JAW_LOCK:
+        gBattleAnimArgs[0] = TRAP_ANIM_JAW_LOCK;
+        break;
     default:
         gBattleAnimArgs[0] = TRAP_ANIM_BIND;
         break;

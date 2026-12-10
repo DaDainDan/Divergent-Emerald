@@ -329,6 +329,7 @@ enum VolatileFlags
     F(VOLATILE_TRUCE_TIMER,                 truceTimer,                    (u32, B_TRUCE_TIMER)) \
     F(VOLATILE_LIQUIFY,                     liquify,                       (u32, 1)) \
     F(VOLATILE_COIL,                        coil,                          (u32, 1)) \
+    F(VOLATILE_USED_MAT_BLOCK,              usedMatBlock,                  (u32, 1)) \
     F(VOLATILE_PRISM_BREAK,                 prismBreak,                    (u32, 2)) \
     F(VOLATILE_SPEED_SWAP,                  speedSwapped,                  (u32, 1))
     // F(VOLATILE_GUARD_SWAP,               guardSwapped,                  (u32, 1))

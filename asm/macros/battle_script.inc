@@ -2172,6 +2172,11 @@
 	.4byte \failInstr
 	.endm
 
+	.macro jumpifbouncedmove jumpInstr:req
+	callnative BS_JumpIfBouncedMove
+	.4byte \jumpInstr
+	.endm
+
 	.macro expendstockpile failInstr:req
 	callnative BS_ExpendStockpile
 	.4byte \failInstr

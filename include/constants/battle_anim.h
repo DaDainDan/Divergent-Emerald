@@ -671,6 +671,7 @@ enum AnimBattler
 #define TRAP_ANIM_ATTACK_ORDER 9
 #define TRAP_ANIM_TETHER_VINE 10
 #define TRAP_ANIM_ICE_CHAINS 12
+#define TRAP_ANIM_JAW_LOCK 13
 
 // Weather defines for battle animation scripts.
 #define ANIM_WEATHER_NONE 0

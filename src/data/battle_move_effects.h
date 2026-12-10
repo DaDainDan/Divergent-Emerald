@@ -1124,7 +1124,7 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
 
     [EFFECT_MAGNET_RISE] =
     {
-        .battleScript = BattleScript_EffectMagnetRise,
+        .battleScript = BattleScript_EffectStatChange,
         .battleTvScore = 0, // TODO: Assign points
         .encourageEncore = TRUE,
     },
@@ -1615,6 +1615,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0, // TODO: Assign points
     },
 
+    [EFFECT_POLTERGEIST_NEW] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_OCTOLOCK] =
     {
         .battleScript = BattleScript_EffectOctolock,
@@ -2011,6 +2017,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleTvScore = 0,
     },
 
+    [EFFECT_BUG_OUT] =
+    {
+        .battleScript = BattleScript_EffectBugOut,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_BLOCK] =
     {
         .battleScript = BattleScript_EffectBlock,
@@ -2264,9 +2276,33 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleFactoryStyle = FACTORY_STYLE_HIGH_RISK,
     },
 
+    [EFFECT_SEED_FLARE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_JUDGEMENT] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
     [EFFECT_PRISM_BREAK] =
     {
         .battleScript = BattleScript_EffectPrismBreak,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_JET_STREAM] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_TIME_REWIND] =
+    {
+        .battleScript = BattleScript_EffectTimeRewind,
         .battleTvScore = 0, // TODO: Assign points
     },
 };

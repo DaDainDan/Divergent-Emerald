@@ -191,11 +191,12 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
         }
         break;
     case EFFECT_SING:
-        if (CanBeSlept(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef], NOT_BLOCKED_BY_SLEEP_CLAUSE)
-        && ((Random() % 2) || IsSecondaryEffectBonusActive(cv->battlerAtk, cv->abilities[cv->battlerAtk])))
+        if (CanBeSlept(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef], NOT_BLOCKED_BY_SLEEP_CLAUSE))
         {
             st->additionalEffectTriggers = TRUE;
-            if (!st->onlyChecking)
+            if (!st->onlyChecking
+            && (IsSecondaryEffectBonusActive(cv->battlerAtk, cv->abilities[cv->battlerAtk])
+            || RandomPercentage(RNG_SECONDARY_EFFECT, GetMoveSecondaryEffectChance(cv->move))))
                 st->moveScript = BattleScript_Sing;
         }
         break;
@@ -273,7 +274,8 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
             if (st->stage == 0)
                 continue;
 
-            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS)
+            if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_MINUS
+             || (cv->moveEffect == EFFECT_PRESENT && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef)))
                 st->stage = -1 * st->stage;
 
             AdjustStatStage(cv, st);
@@ -284,13 +286,6 @@ bool32 CanAnyStatChange(struct BattleCalcValues *cv, struct StatChange *st)
 
             if (statChangeBlockedOnBattler) // Still need to collect stats for proper failure
                 continue;
-
-            // Workaround for contrary
-            if (cv->moveEffect == EFFECT_BELLY_DRUM && !CompareStat(cv->battlerDef, st->stat, MAX_STAT_STAGE, CMP_EQUAL, ABILITY_NONE))
-            {
-                canAnyStatChange = TRUE;
-                continue;
-            }
 
             if (st->stage < 0)
             {
@@ -1451,6 +1446,13 @@ static void SetAdditionalEffectsOnStatChange(struct BattleCalcValues *cv, struct
             gBattleMons[cv->battlerDef].volatiles.noRetreat = TRUE;
             gBattleMons[cv->battlerDef].volatiles.escapePrevention = TRUE;
             st->moveScript = BattleScript_NoRetreatMessage;
+        }
+        break;
+    case EFFECT_MAGNET_RISE:
+        if (!gBattleMons[cv->battlerDef].volatiles.magnetRiseTimer)
+        {
+            gBattleMons[cv->battlerDef].volatiles.magnetRiseTimer = B_MAGNET_RISE_TIMER;
+            st->moveScript = BattleScript_MagnetRiseMessage;
         }
         break;
     case EFFECT_AUTOTOMIZE:

@@ -409,6 +409,7 @@ enum AssuranceDoubleDamage
 
 enum HpFraction
 {
+    FULL,
     ONE_HALF,
     THREE_EIGHTHS,
     ONE_QUARTER,
@@ -424,7 +425,7 @@ enum NeutralStatTargets
     SELF_ALL,
     // SELF_POSITIVE,
     SELF_NEGATIVE,
-    // TARGET_ALL,
+    TARGET_ALL,
     TARGET_POSITIVE,
     // TARGET_NEGATIVE,
 };

@@ -86,7 +86,7 @@ enum  BattleMoveEffects
     EFFECT_WEATHER,
     EFFECT_FELL_STINGER,
     EFFECT_STAT_CHANGE_HALF_HP, // HP is reduced after stat change.
-    EFFECT_BELLY_DRUM, // HP is reduced before change and can still fail with contrary
+    EFFECT_BELLY_DRUM, // HP is reduced before change.
     EFFECT_PSYCH_UP,
     EFFECT_EARTHQUAKE,
     EFFECT_FUTURE_SIGHT,
@@ -240,6 +240,7 @@ enum  BattleMoveEffects
     EFFECT_NO_RETREAT,
     EFFECT_TAR_SHOT,
     EFFECT_POLTERGEIST,
+    EFFECT_POLTERGEIST_NEW,
     EFFECT_OCTOLOCK,
     EFFECT_CLANGOROUS_SOUL,
     EFFECT_BOLT_BEAK,
@@ -345,7 +346,11 @@ enum  BattleMoveEffects
     EFFECT_VENOM_DRENCH,
     EFFECT_PLAY_NICE,
     EFFECT_ENDEAVOR_NEW,
+    EFFECT_SEED_FLARE,
+    EFFECT_JUDGEMENT,
     EFFECT_PRISM_BREAK,
+    EFFECT_JET_STREAM,
+    EFFECT_TIME_REWIND,
 
     NUM_BATTLE_MOVE_EFFECTS,
 };

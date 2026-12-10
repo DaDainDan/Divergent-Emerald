@@ -192,4 +192,12 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
         .hideIfLocked = TRUE,
     },
+
+    [FIELD_MOVE_TIME_REWIND] =
+    {
+        .fieldMoveFunc = SetUpFieldMove_SoftBoiled,
+        .unlockType = ALWAYS_UNLOCKED,
+        .moveID = MOVE_TIME_REWIND,
+        .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+    },
 };

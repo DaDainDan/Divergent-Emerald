@@ -7144,7 +7144,7 @@ bool32 CanBattlerAvoidContactEffects(enum BattlerId battlerAtk, enum BattlerId b
 
 bool32 IsMoveMakingContact(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum HoldEffect holdEffectAtk, enum Move move)
 {
-    if (!(MoveMakesContact(move) || (GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM
+    if (!(MoveMakesContact(move) || ((GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM || GetMoveEffect(move) == EFFECT_JUDGEMENT)
                                   && gBattleStruct->shellSideArmCategory[battlerAtk][battlerDef] == DAMAGE_CATEGORY_PHYSICAL)))
     {
         return FALSE;
@@ -7686,8 +7686,12 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
             basePower *= 2;
         break;
     case EFFECT_WEATHER_BALL:
-        if (GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather) & (B_WEATHER_ANY))
+        if (GetAttackerWeather(ctx->holdEffects[battlerAtk], ctx->abilities[battlerAtk], ctx->weather) & (B_WEATHER_ANY))
             basePower *= 2;
+        break;
+    case EFFECT_SEED_FLARE:
+        if (gBattleMons[battlerAtk].status1 & STATUS1_CAN_MOVE)
+            basePower = uq4_12_multiply(basePower, UQ_4_12(1.5));
         break;
     // case EFFECT_PURSUIT:
     //     if (gBattleStruct->battlerState[battlerDef].pursuitTarget)
@@ -7920,6 +7924,18 @@ static bool32 DmgCalc_IsAbilityOnField(enum Ability ability, enum Ability abilit
     return FALSE;
 }
 
+static bool32 IsBattlerJawLocked(enum BattlerId battler)
+{
+    for (enum BattlerId i = 0; i < gBattlersCount; i++)
+    {
+        if (gBattleMons[i].volatiles.wrapped
+         && gBattleMons[i].volatiles.wrappedBy == battler
+         && gBattleMons[i].volatiles.wrappedMove == MOVE_JAW_LOCK)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
 {
     u32 holdEffectParamAtk;
@@ -7977,7 +7993,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
             && CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerDef].item))
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
-    case EFFECT_POLTERGEIST:
+    case EFFECT_POLTERGEIST_NEW:
         if (gBattleMons[battlerDef].item != ITEM_NONE
             && CanBattlerGetOrLoseItem(battlerDef, battlerAtk, gBattleMons[battlerDef].item))
             modifier = uq4_12_multiply(modifier, UQ_4_12(2.0));
@@ -7992,6 +8008,9 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
 
     for (u32 i = 0; i < gProtectStructs[battlerDef].direOmen; i++)
         modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+
+    if (IsBattlerJawLocked(battlerDef))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.3333));
 
     if (gBattleMons[battlerDef].volatiles.block)
     {
@@ -9351,10 +9370,21 @@ static inline uq4_12_t GetScreensModifier(struct DamageContext *ctx)
     return UQ_4_12(1.0);
 }
 
-static inline uq4_12_t GetCollisionCourseElectroDriftModifier(enum Move move, uq4_12_t typeEffectivenessModifier)
+static inline uq4_12_t GetMoveEffectModifier(enum Move move, uq4_12_t typeEffectivenessModifier)
 {
-    if (GetMoveEffect(move) == EFFECT_COLLISION_COURSE && typeEffectivenessModifier >= UQ_4_12(1.6))
-        return UQ_4_12(1.3333);
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_COLLISION_COURSE:
+        if (typeEffectivenessModifier >= UQ_4_12(1.6))
+            return UQ_4_12(1.3333);
+        break;
+    case EFFECT_JET_STREAM:
+        if (typeEffectivenessModifier <= UQ_4_12(0.625))
+            return UQ_4_12(1.6);
+        break;
+    default:
+        break;
+    }
     return UQ_4_12(1.0);
 }
 
@@ -9561,7 +9591,7 @@ static inline uq4_12_t GetOtherModifiers(struct DamageContext *ctx)
     DAMAGE_MULTIPLY_MODIFIER(GetDiveModifier(ctx->move, ctx->battlerDef));
     DAMAGE_MULTIPLY_MODIFIER(GetAirborneModifier(ctx->move, ctx->battlerDef));
     DAMAGE_MULTIPLY_MODIFIER(GetScreensModifier(ctx));
-    DAMAGE_MULTIPLY_MODIFIER(GetCollisionCourseElectroDriftModifier(ctx->move, ctx->typeEffectivenessModifier));
+    DAMAGE_MULTIPLY_MODIFIER(GetMoveEffectModifier(ctx->move, ctx->typeEffectivenessModifier));
 
     if (unmodifiedAttackerSpeed >= unmodifiedDefenderSpeed)
     {
@@ -11264,6 +11294,7 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
             gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_SPECIAL;
         break;
     case EFFECT_SHELL_SIDE_ARM:
+    case EFFECT_JUDGEMENT:
         gBattleStruct->dynamicMoveCategory = gBattleStruct->shellSideArmCategory[battlerAtk][battlerDef];
         break;
     case EFFECT_TERA_BLAST:
@@ -11299,9 +11330,9 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
         {
             u32 rand = RandomUniform(RNG_PRESENT, 0, 0xFF);
             if (rand < 128) // 50%
-                gBattleStruct->presentBasePower = 120;
+                gBattleStruct->presentBasePower = 150;
             else if (rand < 192) // 25%
-                gBattleStruct->presentBasePower = 60;
+                gBattleStruct->presentBasePower = 50;
             else // 25%
                 gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_STATUS;
         }

@@ -5339,7 +5339,7 @@ void IncreaseCurseScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
 
 bool32 AI_MoveMakesContact(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability ability, enum HoldEffect holdEffect, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM)
+    if (GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM || GetMoveEffect(move) == EFFECT_JUDGEMENT)
     {
         if (gBattleStruct->shellSideArmCategory[battlerAtk][battlerDef] != DAMAGE_CATEGORY_PHYSICAL)
             return FALSE;
@@ -5364,7 +5364,7 @@ bool32 AI_CanContactBypassProtect(enum BattlerId battlerAtk, enum BattlerId batt
         return FALSE;
     if (gAiLogicData->abilities[battlerAtk] != ABILITY_UNSEEN_FIST && gAiLogicData->abilities[battlerAtk] != ABILITY_PIERCING_DRILL)
         return FALSE;
-    if (GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM)
+    if (GetMoveEffect(move) == EFFECT_SHELL_SIDE_ARM || GetMoveEffect(move) == EFFECT_JUDGEMENT)
     {
         if (gBattleStruct->shellSideArmCategory[battlerAtk][battlerDef] != DAMAGE_CATEGORY_PHYSICAL)
             return FALSE;

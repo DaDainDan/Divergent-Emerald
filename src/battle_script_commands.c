@@ -1866,6 +1866,12 @@ static bool32 CanApplyAdditionalEffect(const struct AdditionalEffect *additional
     if (additionalEffect->onChargeTurnOnly != gProtectStructs[gBattlerAttacker].chargingTurn)
         return FALSE;
 
+    // Present only burns on its weak damaging roll
+    if (additionalEffect->moveEffect == MOVE_EFFECT_BURN
+     && GetMoveEffect(gCurrentMove) == EFFECT_PRESENT
+     && gBattleStruct->presentBasePower != 50)
+        return FALSE;
+
     return TRUE;
 }
 
@@ -5292,6 +5298,12 @@ static void Cmd_setprotectlike(void)
         gProtectStructs[gBattlerAttacker].protected = PROTECT_DETECT;
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PREPAREDFORATTACK;
     }
+    else if (protectMethod == PROTECT_MAT_BLOCK)
+    {
+        gBattleMons[gBattlerAttacker].volatiles.usedMatBlock = TRUE;
+        gProtectStructs[gBattlerAttacker].protected = PROTECT_MAT_BLOCK;
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_PROTECTED_TEAM;
+    }
     else if (GetProtectType(protectMethod) == PROTECT_TYPE_SIDE)
     {
         gProtectStructs[gBattlerAttacker].protected = protectMethod;
@@ -5375,6 +5387,9 @@ static void Cmd_tryhealhealth(void)
 
     switch (cmd->hpFraction)
     {
+    case FULL:
+        healAmount = GetNonDynamaxMaxHP(battler);
+        break;
     case ONE_HALF:
         healAmount = GetNonDynamaxMaxHP(battler) / 2;
         break;
@@ -5647,6 +5662,10 @@ static void Cmd_removestatchanges(void)
     case SELF_NEGATIVE:
         TryResetBattlerNegativeStatChanges(gBattlerAttacker);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_USER_MINUS_STATS_GONE;
+        break;
+    case TARGET_ALL:
+        TryResetBattlerStatChanges(gBattlerTarget);
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_ALL_USER_STATS_GONE;
         break;
     case TARGET_POSITIVE:
         TryResetBattlerPositiveStatChanges(gBattlerTarget);
@@ -12922,6 +12941,9 @@ void BS_SacrificeUserHP(void)
 
     switch (cmd->hpFraction)
     {
+    case FULL:
+        passiveDamage = GetNonDynamaxMaxHP(gBattlerAttacker);
+        break;
     case ONE_HALF:
         passiveDamage = GetNonDynamaxMaxHP(gBattlerAttacker) / 2;
         break;
@@ -12957,6 +12979,16 @@ void BS_JumpIfTargetHasActed(void)
 
     if (HasBattlerActedThisTurn(gBattlerTarget))
         gBattlescriptCurrInstr = cmd->failInstr;
+    else
+        gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_JumpIfBouncedMove(void)
+{
+    NATIVE_ARGS(const u8 *jumpInstr);
+
+    if (gBattleStruct->bouncedMoveIsUsed)
+        gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
 }

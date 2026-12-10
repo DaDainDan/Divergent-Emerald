@@ -44,8 +44,6 @@ static enum Move GetConfusionMove(void);
 
 // Stat change moves
 static bool32 TryHPDrop(enum BattlerId battler, u8 hpFraction);
-static bool32 TryBellyDrumEffect(enum BattlerId battler, enum Stat stat, u8 hpFraction);
-static bool32 TryStatChangeHPDrop(enum BattlerId battler, u8 hpFraction);
 
 // ==============
 // Attackcanceler
@@ -1347,7 +1345,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_MAT_BLOCK:
-        if (!IsBattlersFirstTurn(cv->battlerAtk) || gSpecialStatuses[cv->battlerAtk].backUpTarget)
+        if (gBattleMons[cv->battlerAtk].volatiles.usedMatBlock)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_FOLLOW_ME:
@@ -1583,8 +1581,15 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
                 continue;
             }
             break;
+        case EFFECT_MAGNET_RISE:
+            if (gBattleMons[battlerDef].volatiles.root || gBattleMons[battlerDef].volatiles.smackDown || gBattleMons[battlerDef].volatiles.magnetRiseTimer)
+            {
+                battleScript = BattleScript_ButItFailed;
+                break;
+            }
+            // fallthrough
         case EFFECT_STAT_CHANGE_MAGNETIC:
-            if (cv->abilities[battlerDef] != ABILITY_CONDUCTOR && !IS_BATTLER_OF_TYPE(battlerDef, TYPE_ELECTRIC)) // cv->abilities[battlerDef] != ABILITY_PLUS && cv->abilities[battlerDef] != ABILITY_MINUS
+            if (cv->abilities[battlerDef] != ABILITY_CONDUCTOR && !IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ELECTRIC, TYPE_STEEL)) // cv->abilities[battlerDef] != ABILITY_PLUS && cv->abilities[battlerDef] != ABILITY_MINUS
             {
                 battleScript = BattleScript_ButItFailed;
             }
@@ -1614,22 +1619,9 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             else
             {
                 if (gBattleStruct->dynamicMoveCategory == DAMAGE_CATEGORY_STATUS)
-                {
                     gBattlescriptCurrInstr = BattleScript_PresentAllStatsUp;
-                    numAffectedTargets++;
-                    continue;
-                }
-                else if (gBattleStruct->presentBasePower < 70)
-                {
-                    // call burn script?
-                    numAffectedTargets++;
-                    continue;
-                }
-                else
-                {
-                    numAffectedTargets++;
-                    continue;
-                }
+                numAffectedTargets++;
+                continue;
             }
             break;
         default:
@@ -4094,6 +4086,9 @@ static enum MoveEndResult MoveEndMirrorMove(struct BattleCalcValues *cv)
 // Used for non damaging (status) stat change moves
 bool32 IsStatChangeMove(enum Move move)
 {
+    if (!IsBattleMoveStatus(move))
+        return FALSE;
+
     u32 additionalEffectCount = GetMoveAdditionalEffectCount(move);
     for (u32 i = 0; i < additionalEffectCount; i++)
     {
@@ -4514,6 +4509,7 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
             }
             break;
         case EFFECT_KNOCK_OFF:
+        case EFFECT_POLTERGEIST_NEW:
             if (gBattleMons[battlerDef].item != ITEM_NONE
              && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
              && !(B_KNOCK_OFF_REMOVAL >= GEN_5 && side == B_SIDE_PLAYER && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
@@ -4550,7 +4546,10 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
                     GetBattlerPartyState(battlerDef)->isKnockedOff = TRUE;
                 }
 
-                BattleScriptCall(BattleScript_KnockedOff);
+                if (cv->moveEffect == EFFECT_POLTERGEIST_NEW)
+                    BattleScriptCall(BattleScript_Poltergeist);
+                else
+                    BattleScriptCall(BattleScript_KnockedOff);
                 return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
@@ -5083,6 +5082,14 @@ static enum MoveEndResult MoveEndHitEscape(struct BattleCalcValues *cv)
             for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
                 gBattleMons[battler].volatiles.tryEjectPack = FALSE;
 
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+            BattleScriptCall(BattleScript_PartingShotEscape);
+        }
+        break;
+    case EFFECT_BUG_OUT:
+        if (!gBattleStruct->unableToUseMove
+         && !(gBattleStruct->moveResultFlags[cv->battlerDef] & MOVE_RESULT_INVALID_TARGET))
+        {
             result = MOVEEND_RESULT_RUN_SCRIPT;
             BattleScriptCall(BattleScript_PartingShotEscape);
         }
@@ -5940,20 +5947,8 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
         }
         break;
-    case EFFECT_CLANGOROUS_SOUL:
-        if (WillAnyStatChange() && TryStatChangeHPDrop(cv->battlerAtk, 8))
-        {
-            BattleScriptCall(BattleScript_PlayMoveAnimAndChangeHP);
-            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
-        }
-        else
-        {
-            gBattlescriptCurrInstr = BattleScript_StatChangeFailed;
-            return MOVE_RESULT_FAILURE;
-        }
-        break;
     case EFFECT_STAT_CHANGE_HALF_HP:
-        if (WillAnyStatChange() && TryStatChangeHPDrop(cv->battlerAtk, 2))
+        if (WillAnyStatChange() && TryHPDrop(cv->battlerAtk, 2))
         {
             BattleScriptCall(BattleScript_PlayMoveAnim);
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
@@ -5964,20 +5959,11 @@ static enum MoveResult StatChangeBeforeChange(struct BattleCalcValues *cv)
             return MOVE_RESULT_FAILURE;
         }
         break;
-    case EFFECT_AUTOTOMIZE:
-        if (WillAnyStatChange() && TryBellyDrumEffect(cv->battlerAtk, STAT_SPEED, 8))
-        {
-            BattleScriptCall(BattleScript_PlayMoveAnimAndChangeHP);
-            return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
-        }
-        else
-        {
-            gBattlescriptCurrInstr = BattleScript_StatChangeFailed;
-            return MOVE_RESULT_FAILURE;
-        }
-        break;
     case EFFECT_BELLY_DRUM:
-        if (WillAnyStatChange() && TryBellyDrumEffect(cv->battlerAtk, STAT_ATK, 8))
+    case EFFECT_CLANGOROUS_SOUL:
+    case EFFECT_AUTOTOMIZE:
+    case EFFECT_IGNITE:
+        if (WillAnyStatChange() && TryHPDrop(cv->battlerAtk, 8))
         {
             BattleScriptCall(BattleScript_PlayMoveAnimAndChangeHP);
             return MOVE_RESULT_RUN_SCRIPT_INCREMENT;
@@ -6579,18 +6565,4 @@ static bool32 TryHPDrop(enum BattlerId battler, u8 hpFraction)
         return TRUE;
     }
     return FALSE;
-}
-
-static bool32 TryBellyDrumEffect(enum BattlerId battler, enum Stat stat, u8 hpFraction)
-{
-    if (CompareStat(battler, stat, MAX_STAT_STAGE, CMP_EQUAL, ABILITY_NONE))
-        return FALSE;
-    return TryHPDrop(battler, hpFraction);
-}
-
-static bool32 TryStatChangeHPDrop(enum BattlerId battler, u8 hpFraction)
-{
-    if (gBattleStruct->moveResultFlags[battler] & MOVE_RESULT_STAT_CHANGE_PREVENTED)
-        return FALSE;
-    return TryHPDrop(battler, hpFraction);
 }

@@ -1801,7 +1801,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 continue; // ignore targets for score decrease
 
             if (gAiLogicData->abilities[battler] != ABILITY_CONDUCTOR
-               || !IS_BATTLER_OF_TYPE(battler, TYPE_ELECTRIC))
+               && !IS_BATTLER_ANY_TYPE(battler, TYPE_ELECTRIC, TYPE_STEEL))
                 continue;
 
             if (AI_CanAnyStatChange(battlerAtk, battler, move))
@@ -2412,6 +2412,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
           || DoesSubstituteBlockMove(battlerAtk, battlerDef, move))
             ADJUST_SCORE(-10);
     case EFFECT_KNOCK_OFF:
+    case EFFECT_POLTERGEIST_NEW:
     case EFFECT_CORROSIVE_GAS:
         if (aiData->abilities[battlerDef] == ABILITY_STICKY_HOLD)
             ADJUST_SCORE(-10);
@@ -2661,7 +2662,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 }
                 break;
             case PROTECT_MAT_BLOCK:
-                if (!IsBattlersFirstTurn(battlerAtk))
+                if (gBattleMons[battlerAtk].volatiles.usedMatBlock)
                 {
                     ADJUST_SCORE(-10);
                     decreased = TRUE;
@@ -3211,13 +3212,30 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-10);
         break;
     case EFFECT_MAGNET_RISE:
-        if (gFieldStatuses & STATUS_FIELD_GRAVITY
-          || gBattleMons[battlerAtk].volatiles.magnetRiseTimer > 0
-          || aiData->holdEffects[battlerAtk] == HOLD_EFFECT_IRON_BALL
-          || gBattleMons[battlerAtk].volatiles.smackDown
-          || gBattleMons[battlerAtk].volatiles.root
-          || !AI_IsBattlerGrounded(battlerAtk))
+    {
+        bool32 decreaseScore = TRUE;
+        for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+        {
+            if (!IsBattlerAlly(battlerAtk, battler) || !IsBattlerAlive(battler))
+                continue; // ignore foes for score decrease
+
+            if (aiData->abilities[battler] != ABILITY_CONDUCTOR
+             && !IS_BATTLER_ANY_TYPE(battler, TYPE_ELECTRIC, TYPE_STEEL))
+                continue;
+
+            if (gBattleMons[battler].volatiles.magnetRiseTimer > 0
+             || gBattleMons[battler].volatiles.smackDown
+             || gBattleMons[battler].volatiles.root)
+                continue; // fails on this battler
+
+            if ((AI_IsBattlerGrounded(battler) && aiData->holdEffects[battler] != HOLD_EFFECT_IRON_BALL)
+             || AI_CanAnyStatChange(battlerAtk, battler, move))
+                decreaseScore = FALSE;
+        }
+
+        if (decreaseScore || gFieldStatuses & STATUS_FIELD_GRAVITY)
             ADJUST_SCORE(-10);
+    }
         break;
     case EFFECT_CAMOUFLAGE:
         if (!CanCamouflage(battlerAtk))
@@ -5143,7 +5161,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             break;
 
         case PROTECT_MAT_BLOCK:
-            if (IsBattlersFirstTurn(battlerAtk) && incomingMove != MOVE_NONE
+            if (!gBattleMons[battlerAtk].volatiles.usedMatBlock && incomingMove != MOVE_NONE
               && !IsBattleMoveStatus(incomingMove) && AI_GetBattlerMoveTargetType(battlerDef, incomingMove) != TARGET_USER)
                 ADJUST_SCORE(ProtectChecks(battlerAtk, battlerDef, move, incomingMove));
             break;
@@ -5951,6 +5969,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_KNOCK_OFF:
+    case EFFECT_POLTERGEIST_NEW:
         if (CanKnockOffItem(battlerDef, battlerAtk, aiData->items[battlerDef]))
         {
             switch (aiData->holdEffects[battlerDef])
