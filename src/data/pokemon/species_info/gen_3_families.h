@@ -5947,6 +5947,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     #endif
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
+        .itemCommon = ITEM_FIRE_FLOWER,
         .itemRare = ITEM_SILVER_POWDER,
         .genderRatio = MON_MALE,
         .eggCycles = 15,
@@ -6029,6 +6030,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
     #endif
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
+        .itemCommon = ITEM_FRAGRANT_FLOWER,
         .itemRare = ITEM_SILVER_POWDER,
         .genderRatio = MON_FEMALE,
         .eggCycles = 15,
@@ -6091,6 +6093,68 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sIllumiseLevelUpLearnset,
         .teachableLearnset = sIllumiseTeachableLearnset,
         .eggMoveLearnset = sIllumiseEggMoveLearnset,
+        .formSpeciesIdTable = sIllumiseFormSpeciesIdTable,
+    },
+
+    // TODO: Placeholder name, stats, graphics and learnsets
+    [SPECIES_FIREFLY_DUO] =
+    {
+        .baseHP        = 73,
+        .baseAttack    = 83,
+        .baseDefense   = 78,
+        .baseSpeed     = 88,
+        .baseSpAttack  = 98,
+        .baseSpDefense = 98,
+        .types = MON_TYPES(TYPE_BUG, TYPE_FAIRY),
+        .airborne = TRUE,
+        .catchRate = 45,
+        .expYield = 151,
+        .evYield_SpDefense = 2,
+        .evYield_SpAttack = 1,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 15,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_INSEPARABLE, ABILITY_INSEPARABLE, ABILITY_INSEPARABLE },
+        .bodyColor = BODY_COLOR_YELLOW,
+        .speciesName = _("Firefly Duo"),
+        .cryId = CRY_ILLUMISE,
+        .natDexNum = NATIONAL_DEX_ILLUMISE,
+        .categoryName = _("Firefly"),
+        .height = 7,
+        .weight = 354,
+        .description = COMPOUND_STRING(
+            "A Volbeat and an Illumise that have\n"
+            "become inseparable. Together they draw\n"
+            "patterns in the night sky that neither\n"
+            "could draw alone."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_CircledQuestionMark,
+        .frontPicSize = MON_COORDS_SIZE(40, 40),
+        .frontPicYOffset = 12,
+        .frontAnimFrames = sAnims_TwoFramePlaceHolder,
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_CircledQuestionMark,
+        .backPicSize = MON_COORDS_SIZE(40, 40),
+        .backPicYOffset = 12,
+        .backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_CircledQuestionMark,
+        .shinyPalette = gMonShinyPalette_CircledQuestionMark,
+        .iconSprite = gMonIcon_QuestionMark,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NORMAL,
+        SHADOW(-1, 0, SHADOW_SIZE_M)
+        FOOTPRINT(QuestionMark)
+        .monTier = EXOTIC_TIER,
+        .cannotBeTraded = TRUE,
+        .levelUpLearnset = sIllumiseLevelUpLearnset,
+        .teachableLearnset = sIllumiseTeachableLearnset,
+        .formSpeciesIdTable = sIllumiseFormSpeciesIdTable,
+        .randomizerMode = MON_RANDOMIZER_INVALID,
     },
 #endif //P_FAMILY_VOLBEAT_ILLUMISE
 

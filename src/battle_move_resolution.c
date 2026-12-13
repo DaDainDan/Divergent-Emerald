@@ -1590,7 +1590,7 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             }
             // fallthrough
         case EFFECT_STAT_CHANGE_MAGNETIC:
-            if (cv->abilities[battlerDef] != ABILITY_CONDUCTOR && !IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ELECTRIC, TYPE_STEEL)) // cv->abilities[battlerDef] != ABILITY_PLUS && cv->abilities[battlerDef] != ABILITY_MINUS
+            if (!BattlerHasAbility(battlerDef, cv->abilities[battlerDef], ABILITY_CONDUCTOR) && !IS_BATTLER_ANY_TYPE(battlerDef, TYPE_ELECTRIC, TYPE_STEEL)) // cv->abilities[battlerDef] != ABILITY_PLUS && cv->abilities[battlerDef] != ABILITY_MINUS
             {
                 battleScript = BattleScript_ButItFailed;
             }

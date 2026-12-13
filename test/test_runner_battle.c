@@ -2563,6 +2563,27 @@ void Ability_(u32 sourceLine, enum Ability ability)
     }
 }
 
+void InseparableAbilities_(u32 sourceLine, enum Ability ability1, enum Ability ability2)
+{
+    enum Species fusedMons[NUM_FUSION_ABILITIES];
+    enum Ability abilities[NUM_FUSION_ABILITIES] = {ability1, ability2};
+    u32 slots[NUM_FUSION_ABILITIES];
+
+    INVALID_IF(!DATA.currentMon, "InseparableAbilities outside of PLAYER/OPPONENT");
+    INVALID_IF(!GetFusionAbilitySpecies(GetMonData(DATA.currentMon, MON_DATA_SPECIES), fusedMons), "Species has no Inseparable base species");
+    for (u32 i = 0; i < NUM_FUSION_ABILITIES; i++)
+    {
+        for (slots[i] = 0; slots[i] < NUM_ABILITY_SLOTS; slots[i]++)
+        {
+            if (GetSpeciesAbility(fusedMons[i], slots[i]) == abilities[i])
+                break;
+        }
+        INVALID_IF(slots[i] == NUM_ABILITY_SLOTS, "Illegal Inseparable ability %d for fusion partner %d", abilities[i], i + 1);
+    }
+    SetMonData(DATA.currentMon, MON_DATA_ABILITY_NUM, &slots[0]);
+    SetMonData(DATA.currentMon, MON_DATA_FUSION_ABILITY_NUM, &slots[1]);
+}
+
 void Level_(u32 sourceLine, u32 level)
 {
     // TODO: Preserve any explicitly-set stats.

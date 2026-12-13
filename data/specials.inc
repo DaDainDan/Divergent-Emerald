@@ -645,3 +645,4 @@ gSpecials::
 	def_special GetEliteFourRematch
 	def_special IsShelmetOrKarrablastInParty
 	def_special DoesPlayerHaveFossil
+	def_special HasVolbeatAndIllumiseWithNoFlowers

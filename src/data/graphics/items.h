@@ -600,6 +600,8 @@ const u16 gItemIconPalette_CloverSweet[] = INCGFX_U16("graphics/items/icon_palet
 
 const u32 gItemIcon_FlowerSweet[] = INCGFX_U32("graphics/items/icons/flower_sweet.png", ".4bpp.smol");
 const u16 gItemIconPalette_FlowerSweet[] = INCGFX_U16("graphics/items/icon_palettes/flower_sweet.pal", ".gbapal");
+const u16 gItemIconPalette_FireFlower[] = INCGFX_U16("graphics/items/icon_palettes/fire_flower.pal", ".gbapal");
+const u16 gItemIconPalette_FragrantFlower[] = INCGFX_U16("graphics/items/icon_palettes/fragrant_flower.pal", ".gbapal");
 
 const u32 gItemIcon_StarSweet[] = INCGFX_U32("graphics/items/icons/star_sweet.png", ".4bpp.smol");
 const u16 gItemIconPalette_StarSweet[] = INCGFX_U16("graphics/items/icon_palettes/star_sweet.pal", ".gbapal");

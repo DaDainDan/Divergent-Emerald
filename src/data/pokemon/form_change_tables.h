@@ -554,6 +554,15 @@ static const struct FormChange sManectricFormChangeTable[] =
 };
 #endif //P_FAMILY_ELECTRIKE
 
+#if P_FAMILY_VOLBEAT_ILLUMISE
+// The partner used first stays in the party. Unfusing takes the other partner's flower.
+static const struct Fusion sIllumiseDuoFusionTable[] = {
+    {FUSION_STORAGE_PARTNER, ITEM_FIRE_FLOWER,     SPECIES_VOLBEAT,  SPECIES_ILLUMISE, SPECIES_FIREFLY_DUO, MOVE_NONE, FORGET_EXTRA_MOVES, ITEM_FRAGRANT_FLOWER},
+    {FUSION_STORAGE_PARTNER, ITEM_FRAGRANT_FLOWER, SPECIES_ILLUMISE, SPECIES_VOLBEAT,  SPECIES_FIREFLY_DUO, MOVE_NONE, FORGET_EXTRA_MOVES, ITEM_FIRE_FLOWER},
+    {FUSION_TERMINATOR},
+};
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
+
 #if P_FAMILY_CARVANHA
 static const struct FormChange sSharpedoFormChangeTable[] =
 {

@@ -167,6 +167,7 @@ static EWRAM_DATA struct PokemonSummaryScreenData
         u32 OTID; // 0x48
         enum Type teraType;
         u8 mintNature;
+        u8 fusionAbilityNum;
     } summary;
     u16 bgTilemapBuffers[PSS_PAGE_COUNT][2][0x400];
     u8 mode;
@@ -1629,6 +1630,7 @@ static bool8 ExtractMonDataToSummaryStruct(struct Pokemon *mon)
         sum->exp = GetMonData(mon, MON_DATA_EXP);
         sum->level = GetMonData(mon, MON_DATA_LEVEL);
         sum->abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+        sum->fusionAbilityNum = GetMonData(mon, MON_DATA_FUSION_ABILITY_NUM);
         sum->item = GetMonData(mon, MON_DATA_HELD_ITEM);
         sum->pid = GetMonData(mon, MON_DATA_PERSONALITY);
         sum->sanity = GetMonData(mon, MON_DATA_SANITY_IS_BAD_EGG);
@@ -3630,8 +3632,24 @@ static void PrintMonAbilityName(void)
 
 static void PrintMonAbilityDescription(void)
 {
-    enum Ability ability = GetAbilityBySpecies(sMonSummaryScreen->summary.species, sMonSummaryScreen->summary.abilityNum);
-    PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].description, 0, 17, 0, 0);
+    struct PokeSummary *sum = &sMonSummaryScreen->summary;
+    enum Ability ability = GetAbilityBySpecies(sum->species, sum->abilityNum);
+    const u8 *description = gAbilitiesInfo[ability].description;
+    u8 fusionDescription[ABILITY_NAME_LENGTH * NUM_FUSION_ABILITIES + 5];
+
+    if (ability == ABILITY_INSEPARABLE)
+    {
+        enum Ability abilities[NUM_FUSION_ABILITIES];
+
+        GetFusionAbilityPair(sum->species, sum->abilityNum, sum->fusionAbilityNum, abilities);
+        StringCopy(fusionDescription, gAbilitiesInfo[abilities[0]].name);
+        StringAppend(fusionDescription, COMPOUND_STRING(" + "));
+        StringAppend(fusionDescription, gAbilitiesInfo[abilities[1]].name);
+        StringAppend(fusionDescription, COMPOUND_STRING("."));
+        description = fusionDescription;
+    }
+
+    PrintTextOnWindowToFit(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), description, 0, 17, 0, 0);
 }
 
 static void BufferMonTrainerMemo(void)

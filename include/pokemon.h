@@ -126,6 +126,8 @@ enum MonData {
     MON_DATA_GIGANTAMAX_FACTOR,
     MON_DATA_TERA_TYPE,
     MON_DATA_EVOLUTION_TRACKER,
+    MON_DATA_FUSION_ABILITY_NUM,
+    MON_DATA_FUSION_PARTNER_SLOT,
 };
 
 #define BLOCK_AI_DYNAMAX 15 // Used as dynamax level value by the AI to indicate this mon shouldn't dynamax
@@ -145,12 +147,12 @@ struct PokemonSubstruct0
     u16 unused_02:6;
     u32 experience:21;
     u32 nickname11:8; // 11th character of nickname.
-    u32 unused_04:3;
+    u32 fusionPartnerSlot:3; // Slot in gPokemonStoragePtr->fusionPartners + 1, 0 if none.
     u8 ppBonuses;
     u8 friendship;
     u16 pokeball:6; // 63 balls.
     u16 nickname12:8; // 12th character of nickname.
-    u16 unused_0A:2;
+    u16 fusionAbilityNum:2; // Ability slot of a fused partner (for ABILITY_INSEPARABLE).
 };
 
 struct PokemonSubstruct1
@@ -363,6 +365,7 @@ struct BattlePokemon
     u32 abilityNum:2;
     s8 statStages[NUM_BATTLE_STATS];
     enum Ability ability;
+    u8 fusionAbilityNum:2; // Must stay before pp so Transform copies it
     enum Type types[3];
     u8 pp[MAX_MON_MOVES];
     u16 hp;
@@ -422,7 +425,7 @@ struct SpeciesInfo /*0xC4*/
     u16 padding2:3;
     enum Item itemCommon;
     enum Item itemRare;
-    enum Item itemUltraRare;
+    // enum Item itemUltraRare;
     u8 genderRatio;
     u8 eggCycles;
     u8 friendship;
@@ -718,6 +721,7 @@ struct Fusion
     enum Species fusingIntoMon;
     enum Move fusionMove;
     enum FusionExtraMoveHandling extraMoveHandling;
+    enum Item unfuseItemId; // ITEM_NONE if itemId also unfuses
 };
 
 extern const struct Fusion *const gFusionTablePointers[NUM_SPECIES];
@@ -871,6 +875,11 @@ u8 GetMonsStateToDoubles(void);
 u8 GetMonsStateToDoubles_2(void);
 enum Ability GetAbilityBySpecies(enum Species species, u8 abilityNum);
 enum Ability GetMonAbility(struct Pokemon *mon);
+bool32 GetFusionAbilitySpecies(enum Species species, enum Species fusedMons[NUM_FUSION_ABILITIES]);
+void GetFusionAbilityPair(enum Species species, u32 abilityNum, u32 fusionAbilityNum, enum Ability abilities[NUM_FUSION_ABILITIES]);
+bool32 HasFreeFusionPartnerSlot(void);
+bool32 StoreFusionPartner(struct Pokemon *mon, struct Pokemon *partner, enum Species fusionSpecies);
+bool32 TakeFusionPartner(struct Pokemon *mon, enum Species unfusedSpecies, struct Pokemon *partner);
 void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord);
 enum TrainerPicID GetSecretBaseTrainerPicIndex(void);
 enum TrainerClassID GetSecretBaseTrainerClass(void);

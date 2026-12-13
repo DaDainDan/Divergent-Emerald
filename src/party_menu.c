@@ -6450,7 +6450,8 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
 static void Task_TryItemUseFusionChange(u8 taskId);
 static void SpriteCB_FormChangeIconMosaic(struct Sprite *sprite);
 
-static bool32 IsFusionMon(enum Species species)
+// Volbeat and Illumise can be selected in either order
+static bool32 IsFusionMon(enum Species species, bool32 choosingSecond)
 {
     u16 i;
     const struct Fusion *itemFusion = gFusionTablePointers[species];
@@ -6460,12 +6461,39 @@ static bool32 IsFusionMon(enum Species species)
     {
         if (itemFusion[i].fusingIntoMon == species)
             return UNFUSE_MON;
-        else if (itemFusion[i].targetSpecies1 == species)
+        else if (itemFusion[i].targetSpecies1 == species && !choosingSecond)
             return FUSE_MON;
-        else if (itemFusion[i].targetSpecies2 == species)
+        else if (itemFusion[i].targetSpecies2 == species && choosingSecond)
             return SECOND_FUSE_MON;
     }
     return FALSE;
+}
+
+static enum Item GetUnfuseItem(const struct Fusion *fusion)
+{
+    return fusion->unfuseItemId != ITEM_NONE ? fusion->unfuseItemId : fusion->itemId;
+}
+
+static bool32 IsFusionStorageFree(const struct Fusion *fusion)
+{
+    if (fusion->fusionStorageIndex == FUSION_STORAGE_PARTNER)
+        return HasFreeFusionPartnerSlot();
+    return gPokemonStoragePtr->fusions[fusion->fusionStorageIndex].level == 0;
+}
+
+static enum Species GetStoredFusionPartnerSpecies(const struct Fusion *fusion, struct Pokemon *mon)
+{
+    if (fusion->fusionStorageIndex == FUSION_STORAGE_PARTNER)
+    {
+        u32 slot = GetMonData(mon, MON_DATA_FUSION_PARTNER_SLOT);
+
+        if (slot == 0 || slot > MAX_FUSION_PARTNERS)
+            return SPECIES_NONE;
+        return GetBoxMonData(&gPokemonStoragePtr->fusionPartners[slot - 1], MON_DATA_SPECIES);
+    }
+    if (gPokemonStoragePtr->fusions[fusion->fusionStorageIndex].level == 0)
+        return SPECIES_NONE;
+    return GetMonData(&gPokemonStoragePtr->fusions[fusion->fusionStorageIndex], MON_DATA_SPECIES);
 }
 
 void FormChangeTeachMove(u8 taskId, enum Move move, u32 slot)
@@ -6610,7 +6638,7 @@ static void DeleteInvalidFusionMoves(struct Pokemon *mon, enum Species species)
         const u16 *learnset3 = GetSpeciesEggMoves(species);
         for (u32 j = 0; learnset3[j] != MOVE_UNAVAILABLE;j++)
         {
-            if (RandomizeMove(species, learnset3[j], 0) == move)
+            if (learnset3[j] == move)
             {
                 toDelete = FALSE;
                 break;
@@ -6663,11 +6691,22 @@ static void Task_TryItemUseFusionChange(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
+        targetSpecies = gTasks[taskId].tTargetSpecies;
         if (gTasks[taskId].fusionType == FUSE_MON)
         {
             mon2 = &gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot];
-            CopyMon(&gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex], mon2, sizeof(*mon2));
+            if (gTasks[taskId].storageIndex == FUSION_STORAGE_PARTNER)
+                StoreFusionPartner(mon, mon2, targetSpecies);
+            else
+                CopyMon(&gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex], mon2, sizeof(*mon2));
             ZeroMonData(&gParties[B_TRAINER_PLAYER][gTasks[taskId].secondFusionSlot]);
+        }
+        else if (gTasks[taskId].storageIndex == FUSION_STORAGE_PARTNER)
+        {
+            struct Pokemon partner;
+
+            TakeFusionPartner(mon, targetSpecies, &partner);
+            RestoreFusionMon(&partner);
         }
         else
         {
@@ -6675,7 +6714,9 @@ static void Task_TryItemUseFusionChange(u8 taskId)
             RestoreFusionMon(mon2);
             ZeroMonData(&gPokemonStoragePtr->fusions[gTasks[taskId].storageIndex]);
         }
-        targetSpecies = gTasks[taskId].tTargetSpecies;
+        // Key items like the DNA Splicers are reusable
+        if (GetItemImportance(gSpecialVar_ItemId) == 0)
+            RemoveBagItem(gSpecialVar_ItemId, 1);
         SetMonData(mon, MON_DATA_SPECIES, &targetSpecies);
         CalculateMonStats(mon);
         CompactPartySlots();
@@ -6804,7 +6845,7 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
         return;
     }
 
-    switch (IsFusionMon(species))
+    switch (IsFusionMon(species, task->fusionType == FUSE_MON))
     {
     case FALSE: // Cancel if Not a Fuse Mon
         break;
@@ -6821,9 +6862,8 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
         }
         for (i = 0; itemFusion[i].fusionStorageIndex != FUSION_TERMINATOR; i++) // Loops through fusion table and checks if the mon can be unfused
         {
-            if (gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex].level == 0)
-                continue;
-            if (itemFusion[i].itemId == gSpecialVar_ItemId && GetMonData(&gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex], MON_DATA_SPECIES) == itemFusion[i].targetSpecies2)
+            if (GetUnfuseItem(&itemFusion[i]) == gSpecialVar_ItemId
+             && GetStoredFusionPartnerSpecies(&itemFusion[i], &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]) == itemFusion[i].targetSpecies2)
             {
                 task->fusionType = UNFUSE_MON;
                 task->firstFusion = species;
@@ -6843,8 +6883,16 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
             break;
         for (i = 0; itemFusion[i].fusionStorageIndex != FUSION_TERMINATOR; i++) // Run through the Fusion table for each species and check if the item matches one of the entries
         {
-            if (itemFusion[i].itemId == gSpecialVar_ItemId)
+            if (itemFusion[i].itemId == gSpecialVar_ItemId && itemFusion[i].targetSpecies1 == species)
             {
+                if (itemFusion[i].fusionStorageIndex == FUSION_STORAGE_PARTNER && !IsFusionStorageFree(&itemFusion[i]))
+                {
+                    gPartyMenuUseExitCallback = FALSE;
+                    DisplayPartyMenuMessage(COMPOUND_STRING("You cannot fuse any\nmore Pokémon.{PAUSE_UNTIL_PRESS}"), TRUE);
+                    ScheduleBgCopyTilemapToVram(2);
+                    task->func = taskFunc;
+                    return;
+                }
                 task->fusionType = FUSE_MON;
                 task->firstFusion = species;
                 task->firstFusionSlot = gPartyMenu.slotId;
@@ -6863,7 +6911,7 @@ void ItemUseCB_Fusion(u8 taskId, TaskFunc taskFunc)
                 break;
             for (i = 0; itemFusion[i].fusionStorageIndex != FUSION_TERMINATOR; i++) // run through fusion table and check if the fusion works
             {
-                if (gPokemonStoragePtr->fusions[itemFusion[i].fusionStorageIndex].level != 0)
+                if (!IsFusionStorageFree(&itemFusion[i]))
                     continue;
                 if (itemFusion[i].itemId == gSpecialVar_ItemId && itemFusion[i].targetSpecies1 == task->firstFusion && itemFusion[i].targetSpecies2 == species)
                 {

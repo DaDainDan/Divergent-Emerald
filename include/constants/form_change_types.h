@@ -21,6 +21,7 @@ enum FormChangeItemUseArguments
 };
 
 #define FUSION_TERMINATOR                       0xFF
+#define FUSION_STORAGE_PARTNER                  0xFE // fusionStorageIndex for fusionPartners
 
 enum FormChanges
 {

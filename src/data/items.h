@@ -16451,6 +16451,40 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_JadeOrb,
         .iconPalette = gItemIconPalette_JadeOrb,
     },
+
+    [ITEM_FIRE_FLOWER] =
+    {
+        .name = ITEM_NAME("Fire Flower"),
+        .price = 500 * TREASURE_FACTOR,
+        .description = COMPOUND_STRING(
+            "A flower held by\n"
+            "Volbeat that forms\n"
+            "a special bond."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Fusion,
+        .flingPower = 10,
+        .iconPic = gItemIcon_FlowerSweet,
+        .iconPalette = gItemIconPalette_FireFlower,
+    },
+
+    [ITEM_FRAGRANT_FLOWER] =
+    {
+        .name = ITEM_NAME("Fragrant Flower"),
+        .price = 500 * TREASURE_FACTOR,
+        .description = COMPOUND_STRING(
+            "A flower held by\n"
+            "Illumise that forms\n"
+            "a special bond."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Fusion,
+        .flingPower = 10,
+        .iconPic = gItemIcon_FlowerSweet,
+        .iconPalette = gItemIconPalette_FragrantFlower,
+    },
 };
 
 #undef ITEM_NAME

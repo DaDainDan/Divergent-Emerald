@@ -2659,6 +2659,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        case MON_DATA_FUSION_ABILITY_NUM:
+            retVal = GetSubstruct0(boxMon)->fusionAbilityNum;
+            break;
+        case MON_DATA_FUSION_PARTNER_SLOT:
+            retVal = GetSubstruct0(boxMon)->fusionPartnerSlot;
+            break;
         default:
             break;
         }
@@ -3094,6 +3100,12 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             substruct1->evolutionTracker2 = evoTracker.tracker2;
             break;
         }
+        case MON_DATA_FUSION_ABILITY_NUM:
+            SET8(GetSubstruct0(boxMon)->fusionAbilityNum);
+            break;
+        case MON_DATA_FUSION_PARTNER_SLOT:
+            SET8(GetSubstruct0(boxMon)->fusionPartnerSlot);
+            break;
         default:
             break;
         }
@@ -3346,6 +3358,111 @@ enum Ability GetMonAbility(struct Pokemon *mon)
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u8 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
     return GetAbilityBySpecies(species, abilityNum);
+}
+
+// First partner uses abilityNum; Second partner uses fusionAbilityNum
+bool32 GetFusionAbilitySpecies(enum Species species, enum Species fusedMons[NUM_FUSION_ABILITIES])
+{
+    switch (species)
+    {
+#if P_FAMILY_VOLBEAT_ILLUMISE
+    case SPECIES_FIREFLY_DUO:
+        fusedMons[0] = SPECIES_ILLUMISE;
+        fusedMons[1] = SPECIES_VOLBEAT;
+        return TRUE;
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
+    default:
+        return FALSE;
+    }
+}
+
+void GetFusionAbilityPair(enum Species species, u32 abilityNum, u32 fusionAbilityNum, enum Ability abilities[NUM_FUSION_ABILITIES])
+{
+    enum Species fusedMons[NUM_FUSION_ABILITIES];
+    enum Ability lastUsedAbility = gLastUsedAbility; // GetAbilityBySpecies overwrites it
+
+    if (!GetFusionAbilitySpecies(species, fusedMons))
+    {
+        abilities[0] = abilities[1] = ABILITY_NONE;
+        return;
+    }
+    abilities[0] = GetAbilityBySpecies(fusedMons[0], abilityNum);
+    abilities[1] = GetAbilityBySpecies(fusedMons[1], fusionAbilityNum);
+    gLastUsedAbility = lastUsedAbility;
+}
+
+STATIC_ASSERT(MAX_FUSION_PARTNERS < 8, FusionPartnerSlotFitsIn3Bits);
+
+static s32 GetFreeFusionPartnerSlot(void)
+{
+    for (u32 i = 0; i < MAX_FUSION_PARTNERS; i++)
+    {
+        if (GetBoxMonData(&gPokemonStoragePtr->fusionPartners[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            return i;
+    }
+    return -1;
+}
+
+bool32 HasFreeFusionPartnerSlot(void)
+{
+    return GetFreeFusionPartnerSlot() >= 0;
+}
+
+// Called before mon becomes fusionSpecies
+bool32 StoreFusionPartner(struct Pokemon *mon, struct Pokemon *partner, enum Species fusionSpecies)
+{
+    enum Species fusedMons[NUM_FUSION_ABILITIES];
+    s32 slot = GetFreeFusionPartnerSlot();
+
+    if (slot < 0)
+        return FALSE;
+
+    CopyMon(&gPokemonStoragePtr->fusionPartners[slot], &partner->box, sizeof(struct BoxPokemon));
+    slot++;
+    SetMonData(mon, MON_DATA_FUSION_PARTNER_SLOT, &slot);
+
+    if (GetFusionAbilitySpecies(fusionSpecies, fusedMons))
+    {
+        u32 abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+        u32 fusionAbilityNum = GetMonData(partner, MON_DATA_ABILITY_NUM);
+        u32 temp;
+
+        // abilityNum always matches the first fusion partner
+        if (GetMonData(mon, MON_DATA_SPECIES) != fusedMons[0])
+            SWAP(abilityNum, fusionAbilityNum, temp);
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+        SetMonData(mon, MON_DATA_FUSION_ABILITY_NUM, &fusionAbilityNum);
+    }
+    return TRUE;
+}
+
+// Called before mon turns back into unfusedSpecies
+bool32 TakeFusionPartner(struct Pokemon *mon, enum Species unfusedSpecies, struct Pokemon *partner)
+{
+    enum Species fusedMons[NUM_FUSION_ABILITIES];
+    u32 slot = GetMonData(mon, MON_DATA_FUSION_PARTNER_SLOT);
+    u32 none = 0;
+
+    if (slot == 0 || slot > MAX_FUSION_PARTNERS)
+        return FALSE;
+    slot--;
+    if (GetBoxMonData(&gPokemonStoragePtr->fusionPartners[slot], MON_DATA_SPECIES) == SPECIES_NONE)
+        return FALSE;
+
+    BoxMonToMon(&gPokemonStoragePtr->fusionPartners[slot], partner);
+    ZeroBoxMonData(&gPokemonStoragePtr->fusionPartners[slot]);
+    SetMonData(mon, MON_DATA_FUSION_PARTNER_SLOT, &none);
+
+    if (GetFusionAbilitySpecies(GetMonData(mon, MON_DATA_SPECIES), fusedMons))
+    {
+        if (unfusedSpecies == fusedMons[1])
+        {
+            u32 abilityNum = GetMonData(mon, MON_DATA_FUSION_ABILITY_NUM);
+            SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+        }
+        SetMonData(mon, MON_DATA_FUSION_ABILITY_NUM, &none);
+    }
+    return TRUE;
 }
 
 void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
@@ -3678,6 +3795,7 @@ void PokemonToBattleMon(struct Pokemon *src, struct BattlePokemon *dst)
     dst->spAttack = GetMonData(src, MON_DATA_SPATK);
     dst->spDefense = GetMonData(src, MON_DATA_SPDEF);
     dst->abilityNum = GetMonData(src, MON_DATA_ABILITY_NUM);
+    dst->fusionAbilityNum = GetMonData(src, MON_DATA_FUSION_ABILITY_NUM);
     dst->otId = GetMonData(src, MON_DATA_OT_ID);
     dst->types[0] = GetSpeciesType(dst->species, 0);
     dst->types[1] = GetSpeciesType(dst->species, 1);

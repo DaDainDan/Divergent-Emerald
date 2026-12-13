@@ -755,6 +755,8 @@ extern const u32 gItemIcon_CloverSweet[];
 extern const u16 gItemIconPalette_CloverSweet[];
 extern const u32 gItemIcon_FlowerSweet[];
 extern const u16 gItemIconPalette_FlowerSweet[];
+extern const u16 gItemIconPalette_FireFlower[];
+extern const u16 gItemIconPalette_FragrantFlower[];
 extern const u32 gItemIcon_StarSweet[];
 extern const u16 gItemIconPalette_StarSweet[];
 extern const u32 gItemIcon_RibbonSweet[];

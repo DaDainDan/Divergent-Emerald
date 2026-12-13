@@ -1868,13 +1868,68 @@ s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp)
     return hp;
 }
 
+static bool32 IsFusionAbilityBroken(enum BattlerId battler, enum Ability ability)
+{
+    return gBattleStruct->moldBreakerActive
+        && battler != gBattlerAttacker
+        && gAbilitiesInfo[ability].breakable
+        && GetBattlerHoldEffectIgnoreAbility(battler) != HOLD_EFFECT_ABILITY_SHIELD;
+}
+
+// Uses gBattleMons for Transform
+void GetBattlerFusionAbilities(enum BattlerId battler, enum Ability abilities[NUM_FUSION_ABILITIES], bool32 ignoreMoldBreaker)
+{
+    u32 i;
+
+    GetFusionAbilityPair(gBattleMons[battler].species, gBattleMons[battler].abilityNum, gBattleMons[battler].fusionAbilityNum, abilities);
+    if (ignoreMoldBreaker)
+        return;
+
+    for (i = 0; i < NUM_FUSION_ABILITIES; i++)
+    {
+        if (IsFusionAbilityBroken(battler, abilities[i]))
+            abilities[i] = ABILITY_NONE;
+    }
+}
+
+static bool32 BattlerHasAbilityInternal(enum BattlerId battler, enum Ability battlerAbility, enum Ability ability, bool32 ignoreMoldBreaker)
+{
+    enum Ability fusedAbilities[NUM_FUSION_ABILITIES];
+
+    if (battlerAbility == ability)
+        return TRUE;
+    if (battlerAbility != ABILITY_INSEPARABLE || ability == ABILITY_NONE)
+        return FALSE;
+
+    GetBattlerFusionAbilities(battler, fusedAbilities, ignoreMoldBreaker);
+    return fusedAbilities[0] == ability || fusedAbilities[1] == ability;
+}
+
+bool32 BattlerHasAbility(enum BattlerId battler, enum Ability battlerAbility, enum Ability ability)
+{
+    return BattlerHasAbilityInternal(battler, battlerAbility, ability, FALSE);
+}
+
+bool32 BattlerHasAbilityIgnoreMoldBreaker(enum BattlerId battler, enum Ability battlerAbility, enum Ability ability)
+{
+    return BattlerHasAbilityInternal(battler, battlerAbility, ability, TRUE);
+}
+
+// So Inseparable displays which partner ability actually activated
+enum Ability GetDisplayedAbility(enum BattlerId battler, enum Ability ability)
+{
+    if (ability == ABILITY_INSEPARABLE && BattlerHasAbilityIgnoreMoldBreaker(battler, ability, gLastUsedAbility))
+        return gLastUsedAbility;
+    return ability;
+}
+
 // Should always be the last check. Otherwise the ability might be wrongly recorded.
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck)
 {
-    if (battlerAbility != abilityToCheck)
+    if (!BattlerHasAbility(battler, battlerAbility, abilityToCheck))
         return FALSE;
 
-    RecordAbilityBattle(battler, abilityToCheck);
+    RecordAbilityBattle(battler, battlerAbility);
     return TRUE;
 }
 
@@ -3368,6 +3423,23 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
 
     if (gBattlerAttacker >= gBattlersCount)
         gBattlerAttacker = battler;
+
+    if (ability == ABILITY_INSEPARABLE || (ability == ABILITY_NONE && GetBattlerAbility(battler) == ABILITY_INSEPARABLE))
+    {
+        enum Ability fusedAbilities[NUM_FUSION_ABILITIES];
+
+        // Immunity cures ignore Mold Breaker
+        GetBattlerFusionAbilities(battler, fusedAbilities, caseID == ABILITYEFFECT_IMMUNITY);
+        for (i = 0; i < NUM_FUSION_ABILITIES; i++)
+        {
+            if (fusedAbilities[i] == ABILITY_NONE)
+                continue;
+            effect = AbilityBattleEffects(caseID, battler, fusedAbilities[i], move, shouldAbilityTrigger);
+            if (effect)
+                return effect;
+        }
+        return 0;
+    }
 
     if (ability)
         gLastUsedAbility = ability;
@@ -6132,10 +6204,12 @@ enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMold
 
 u32 IsAbilityOnSide(enum BattlerId battler, enum Ability ability)
 {
-    if (IsBattlerAlive(battler) && GetBattlerAbility(battler) == ability)
+    enum BattlerId partner = GetPartnerBattler(battler);
+
+    if (IsBattlerAlive(battler) && BattlerHasAbility(battler, GetBattlerAbility(battler), ability))
         return battler + 1;
-    else if (IsBattlerAlive(GetPartnerBattler(battler)) && GetBattlerAbility(GetPartnerBattler(battler)) == ability)
-        return GetPartnerBattler(battler) + 1;
+    else if (IsBattlerAlive(partner) && BattlerHasAbility(partner, GetBattlerAbility(partner), ability))
+        return partner + 1;
     else
         return 0;
 }
@@ -6144,7 +6218,7 @@ u32 IsAbilityOnField(enum Ability ability)
 {
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
-        if (IsBattlerAlive(i) && GetBattlerAbility(i) == ability)
+        if (IsBattlerAlive(i) && BattlerHasAbility(i, GetBattlerAbility(i), ability))
             return i + 1;
     }
 
@@ -6155,7 +6229,7 @@ u32 IsAbilityOnFieldExcept(enum BattlerId battler, enum Ability ability)
 {
     for (enum BattlerId i = 0; i < gBattlersCount; i++)
     {
-        if (i != battler && IsBattlerAlive(i) && GetBattlerAbility(i) == ability)
+        if (i != battler && IsBattlerAlive(i) && BattlerHasAbility(i, GetBattlerAbility(i), ability))
             return i + 1;
     }
 
@@ -8517,6 +8591,9 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         return uq4_12_multiply_by_int_half_down(ApplyOffensiveBadgeBoost(modifier, battlerAtk, move), atkStat);
 
     // attacker's abilities
+    if (moveType == TYPE_ELECTRIC && BattlerHasAbility(battlerAtk, ctx->abilities[battlerAtk], ABILITY_CONDUCTOR))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+
     switch (ctx->abilities[battlerAtk])
     {
     case ABILITY_HUGE_POWER:
@@ -8619,10 +8696,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (gBattleMons[battlerAtk].status1 & STATUS1_ANY) //  && IsBattleMovePhysical(move)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.3));
         break;
-    case ABILITY_CONDUCTOR:
-        if (moveType == TYPE_ELECTRIC)
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-        break;    
     case ABILITY_TRANSISTOR:
         if (moveType == TYPE_ELECTRIC)
         {
@@ -9404,6 +9477,14 @@ static inline uq4_12_t GetAttackerAbilitiesModifier(enum BattlerId battlerAtk, u
         if (typeEffectivenessModifier <= UQ_4_12(0.625))
             return UQ_4_12(1.6);
         break;
+    case ABILITY_INSEPARABLE:
+    {
+        enum Ability fusedAbilities[NUM_FUSION_ABILITIES];
+
+        GetBattlerFusionAbilities(battlerAtk, fusedAbilities, FALSE);
+        return uq4_12_multiply(GetAttackerAbilitiesModifier(battlerAtk, typeEffectivenessModifier, isCrit, fusedAbilities[0]),
+                               GetAttackerAbilitiesModifier(battlerAtk, typeEffectivenessModifier, isCrit, fusedAbilities[1]));
+    }
     default:
         break;
     }
@@ -11105,7 +11186,13 @@ void SetIllusionMon(struct Pokemon *mon, enum BattlerId battler)
 enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battler)
 {
     enum ImmunityHealStatusOutcome outcome = IMMUNITY_NO_EFFECT;
-    switch (GetBattlerAbilityIgnoreMoldBreaker(battler))
+    enum Ability ability = GetBattlerAbilityIgnoreMoldBreaker(battler);
+
+    // Inseparable passes each fusion partner's ability in gLastUsedAbility
+    if (ability == ABILITY_INSEPARABLE && BattlerHasAbilityIgnoreMoldBreaker(battler, ability, gLastUsedAbility))
+        ability = gLastUsedAbility;
+
+    switch (ability)
     {
     case ABILITY_IMMUNITY:
     case ABILITY_PASTEL_VEIL:
@@ -11881,7 +11968,7 @@ bool32 AreBattlersOfSameGender(enum BattlerId battler1, enum BattlerId battler2)
 bool32 IsSecondaryEffectBonusActive(enum BattlerId battler, enum Ability battlerAbility)
 {
     enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
-    if (battlerAbility == ABILITY_TECHNICIAN || battlerAbility == ABILITY_CRAFTY || battlerAbility == ABILITY_SUPER_LUCK)
+    if (battlerAbility == ABILITY_TECHNICIAN || BattlerHasAbility(battler, battlerAbility, ABILITY_CRAFTY) || battlerAbility == ABILITY_SUPER_LUCK)
         return TRUE;
     else if (IsLuckyTerrainAffected(battler, gFieldTimers.terrain))
         return TRUE;
@@ -11896,7 +11983,7 @@ bool32 IsSecondaryEffectBonusActive(enum BattlerId battler, enum Ability battler
 u32 CalcSecondaryEffectChance(enum BattlerId battler, enum Ability battlerAbility, const struct AdditionalEffect *additionalEffect)
 {
     bool8 hasSuperLuck = (battlerAbility == ABILITY_SUPER_LUCK);
-    bool8 isCrafty = (battlerAbility == ABILITY_CRAFTY);
+    bool8 isCrafty = BattlerHasAbility(battler, battlerAbility, ABILITY_CRAFTY);
     bool8 hasRainbow = (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_RAINBOW) != 0;
     u16 secondaryEffectChance = additionalEffect->chance;
     enum HoldEffect holdEffectAtk = GetBattlerHoldEffect(battler);
@@ -12772,6 +12859,9 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     calc /= gAccuracyStageRatios[buff].divisor;
 
     // Attacker's ability
+    if (BattlerHasAbility(battlerAtk, cv->abilities[battlerAtk], ABILITY_CRAFTY))
+        calc = (calc * 120) / 100; // 1.2 crafty boost
+
     switch (cv->abilities[battlerAtk])
     {
     case ABILITY_COMPOUND_EYES:
@@ -12782,9 +12872,6 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     //     break;
     case ABILITY_KEEN_EYE:
         calc = (calc * 140) / 100; // 1.4 keen eye boost
-        break;
-    case ABILITY_CRAFTY:
-        calc = (calc * 120) / 100; // 1.2 crafty boost
         break;
     case ABILITY_HUSTLE:
         calc = (calc * 85) / 100; // 1.15 hustle loss

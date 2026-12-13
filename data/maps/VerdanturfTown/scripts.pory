@@ -23,6 +23,23 @@ script VerdanturfTown_EventScript_Man {
     end
 }
 
+script VerdanturfTown_EventScript_Girl {
+    lock_faceplayer
+    if (specialvar(VAR_RESULT, HasVolbeatAndIllumiseWithNoFlowers) == TRUE) {
+        playse(SE_PIN)
+        applymovement(VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+        waitmovement(0)
+        applymovement(VAR_LAST_TALKED, Common_Movement_Delay48)
+        waitmovement(0)
+        msgbox("\.", MSGBOX_DEFAULT)
+        giveitem(ITEM_FIRE_FLOWER)
+        giveitem(ITEM_FRAGRANT_FLOWER)
+        release_end
+    }
+    msgbox(VerdanturfTown_Text_LoveVerdanturf, MSGBOX_DEFAULT)
+    release_end
+}
+
 script VerdanturfTown_EventScript_Camper {
     msgbox(VerdanturfTown_Text_MakeBattleTentDebut, MSGBOX_NPC)
     end
@@ -88,6 +105,15 @@ text VerdanturfTown_Text_AirCleanHere {
 	The air is clean and delicious here.
 	Living here should do wonders for even
 	frail and sickly people."
+}
+
+text VerdanturfTown_Text_LoveVerdanturf {
+	"I love living in Verdanturf!
+
+	The grass is so green here, and the
+	flowers are so beautiful!
+
+	It's an almost magical place."
 }
 
 text VerdanturfTown_Text_MakeBattleTentDebut {

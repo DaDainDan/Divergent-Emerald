@@ -939,6 +939,14 @@ static const u16 sManectricFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_ELECTRIKE
 
+#if P_FAMILY_VOLBEAT_ILLUMISE
+static const u16 sIllumiseFormSpeciesIdTable[] = {
+    SPECIES_ILLUMISE,
+    SPECIES_FIREFLY_DUO,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
+
 #if P_FAMILY_CARVANHA
 static const u16 sSharpedoFormSpeciesIdTable[] = {
     SPECIES_SHARPEDO,

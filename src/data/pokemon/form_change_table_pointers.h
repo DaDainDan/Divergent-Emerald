@@ -33,6 +33,11 @@ const struct Fusion *const gFusionTablePointers[NUM_SPECIES] =
 #endif //P_FAMILY_GLASTRIER
 #endif //P_FAMILY_CALYREX
 #endif //P_FUSION_FORMS
+#if P_FAMILY_VOLBEAT_ILLUMISE
+    [SPECIES_VOLBEAT] = sIllumiseDuoFusionTable,
+    [SPECIES_ILLUMISE] = sIllumiseDuoFusionTable,
+    [SPECIES_FIREFLY_DUO] = sIllumiseDuoFusionTable,
+#endif //P_FAMILY_VOLBEAT_ILLUMISE
 };
 
 #if P_FUSION_FORMS

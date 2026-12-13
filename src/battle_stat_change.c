@@ -519,7 +519,7 @@ static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct St
                     continue;
 
                 if ((cv->abilities[battler] == ABILITY_OPPORTUNIST
-                  || cv->abilities[battler] == ABILITY_COMPETITIVE
+                  || BattlerHasAbility(battler, cv->abilities[battler], ABILITY_COMPETITIVE)
                   || cv->abilities[battler] == ABILITY_TURBOBLAZE)
                  && !st->opportunistActivation && !st->mirrorHerbActivation)
                     gProtectStructs[battler].activateOpportunist = TRUE;

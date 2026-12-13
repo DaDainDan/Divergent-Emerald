@@ -2538,6 +2538,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Burns the foe when damaged."),
     },
 
+    [ABILITY_AURA_GUARD] =
+    {
+        .name = _("Aura Guard"),
+        .description = COMPOUND_STRING("Unimplemented."),
+    },
+
     [ABILITY_AVENGER] =
     {
         .name = _("Avenger"),
@@ -3142,9 +3148,56 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
-    [ABILITY_AURA_GUARD] =
+    [ABILITY_LUNAR_VEIL] =
     {
-        .name = _("Aura Guard"),
-        .description = COMPOUND_STRING("Unimplemented."),
+        .name = _("Lunar Veil"),
+        .description = COMPOUND_STRING("Protects from nightmares."),
+        .aiRating = 5,
+    },
+
+    [ABILITY_SHOOTING_STAR] =
+    {
+        .name = _("Shooting Star"),
+        .description = COMPOUND_STRING("Guarantees three effects."),
+        .aiRating = 10,
+    },
+
+    [ABILITY_SPECTRAL_THIEF] =
+    {
+        .name = _("Spectral Thief"),
+        .description = COMPOUND_STRING("Steal stat changes on-hit."),
+        .aiRating = 10,
+    },
+
+    [ABILITY_GENEROSITY] =
+    {
+        .name = _("Generosity"),
+        .description = COMPOUND_STRING("Unused."),
+        .aiRating = 0,
+    },
+
+    [ABILITY_RECIPROCAL] =
+    {
+        .name = _("Reciprocal"),
+        .description = COMPOUND_STRING("Unused."),
+        .aiRating = 0,
+    },
+
+    [ABILITY_MY_LIEGE] =
+    {
+        .name = _("My Liege"),
+        .description = COMPOUND_STRING("Unused."),
+        .aiRating = 0,
+    },
+
+    [ABILITY_INSEPARABLE] =
+    {
+        .name = _("Inseparable"),
+        .description = COMPOUND_STRING("Has both partners' abilities."), // unused in-game
+        .aiRating = 7,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeOverwritten = TRUE,
     },
 };

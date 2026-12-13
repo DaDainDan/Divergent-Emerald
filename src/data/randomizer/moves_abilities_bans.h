@@ -403,6 +403,7 @@ const enum Ability RandomizerFormeChangeAbilities[] = {
 	ABILITY_SCHOOLING,        // Wishiwashi
 	ABILITY_DISGUISE,         // Mimikyu
 	ABILITY_ZERO_TO_HERO,     // Palafin
+	ABILITY_INSEPARABLE,      // Illumise Duo
 	// Unused
 	ABILITY_MULTITYPE,        // Arceus
 	ABILITY_ZEN_MODE,         // Darmanitan

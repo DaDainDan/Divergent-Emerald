@@ -1433,6 +1433,30 @@ void IsShelmetOrKarrablastInParty(void)
     gSpecialVar_Result = FALSE;
 }
 
+void HasVolbeatAndIllumiseWithNoFlowers(void)
+{
+    u8 i;
+    enum Species species;
+    struct Pokemon *pokemon;
+    if (!CheckBagHasItem(ITEM_FIRE_FLOWER, 1) && !CheckBagHasItem(ITEM_FRAGRANT_FLOWER, 1))
+    {
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            pokemon = &gParties[B_TRAINER_PLAYER][i];
+            if (GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(pokemon, MON_DATA_IS_EGG))
+            {
+                species = GetMonData(pokemon, MON_DATA_SPECIES);
+                if (species == SPECIES_FIREFLY_DUO)
+                {
+                    gSpecialVar_Result = TRUE;
+                    return;
+                }
+            }
+        }
+    }
+    gSpecialVar_Result = FALSE;
+}
+
 void DoesPlayerHaveFossil(void)
 {
     u8 i;

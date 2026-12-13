@@ -7,6 +7,7 @@
 #define IN_BOX_COUNT            (IN_BOX_ROWS * IN_BOX_COLUMNS)
 #define BOX_NAME_LENGTH         8
 #define MAX_FUSION_STORAGE      4
+#define MAX_FUSION_PARTNERS     6 // Must fit in fusionPartnerSlot (3 bits, 0 = none)
 
 /*
             COLUMNS
@@ -24,6 +25,7 @@ struct PokemonStorage
     /*0x8344*/ u8 boxNames[TOTAL_BOXES_COUNT][BOX_NAME_LENGTH + 1];
     /*0x83C2*/ u8 boxWallpapers[TOTAL_BOXES_COUNT];
     /*0x8432*/ struct Pokemon fusions[MAX_FUSION_STORAGE];
+    struct BoxPokemon fusionPartners[MAX_FUSION_PARTNERS]; // Partners of FUSION_STORAGE_PARTNER fusions
 };
 
 extern struct PokemonStorage *gPokemonStoragePtr;

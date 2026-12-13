@@ -4572,7 +4572,7 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
         priority--;
     }
 
-    if (ability == ABILITY_OWN_TEMPO || IsPsychicTerrainAffected(battler, gFieldTimers.terrain)
+    if (BattlerHasAbility(battler, ability, ABILITY_OWN_TEMPO) || IsPsychicTerrainAffected(battler, gFieldTimers.terrain)
         || gProtectStructs[battler].eatPowerHerb) // Might need to prevent this from affecting Roar
         priority = 0;
 
