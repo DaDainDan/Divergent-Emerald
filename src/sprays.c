@@ -70,14 +70,14 @@ u32 GetLastUsedSprayType(void)
     if (IS_LAST_USED_LURE(stepVar))
         return ITEM_LURE;
     else if (IS_LAST_USED_INCENSE(stepVar))
-        return VarGet(VAR_LAST_REPEL_LURE_USED);
+        return VarGet(I_VAR_LAST_REPEL_LURE_USED);
     else
         return ITEM_REPEL;
 }
 
 u32 SetSprayMenuCursorPosition(int currentSpray, int count)
 {
-    if (VarGet(VAR_LAST_REPEL_LURE_USED) == currentSpray)
+    if (VarGet(I_VAR_LAST_REPEL_LURE_USED) == currentSpray)
         return count;
 
     return 0;
@@ -100,7 +100,7 @@ void DrawSprayMenu(void)
         menuItems[count].text = GetItemName(currentSpray);
         VarSet(LOCAL_VAR_SPRAY_CONST + count, currentSpray);
 
-        if (VAR_LAST_REPEL_LURE_USED != 0)
+        if (I_VAR_LAST_REPEL_LURE_USED != 0)
             menuPos = SetSprayMenuCursorPosition(currentSpray, count);
 
         yCoord = SPRAY_MENU_Y_COORD - (2 * count);
@@ -123,6 +123,6 @@ void HandleSprayMenuChoice(void)
 
     VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(LOCAL_VAR_SPRAY) | typeMask);
 
-    if (VAR_LAST_REPEL_LURE_USED != 0)
-        VarSet(VAR_LAST_REPEL_LURE_USED, LOCAL_VAR_SPRAY);
+    if (I_VAR_LAST_REPEL_LURE_USED != 0)
+        VarSet(I_VAR_LAST_REPEL_LURE_USED, LOCAL_VAR_SPRAY);
 }

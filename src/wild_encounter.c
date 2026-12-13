@@ -1327,7 +1327,7 @@ static bool8 TryGetIncenseInfluencedWildMonIndex(const struct WildPokemon *wildM
     else if (Random() % 3 != 0)
         return FALSE;
 
-    incenseType = GetItemSecondaryId(VarGet(VAR_LAST_REPEL_LURE_USED));
+    incenseType = GetItemSecondaryId(VarGet(I_VAR_LAST_REPEL_LURE_USED));
     if (incenseType == TYPE_NONE)
         return FALSE;
 

@@ -96,7 +96,7 @@ enum {
     MSG_HOLDING_POKE,
     MSG_WHICH_ONE_WILL_TAKE,
     MSG_CANT_RELEASE_EGG,
-    MSG_CANT_RELEASE_FUSION,
+    MSG_CANT_RELEASE_FUSED_MON,
     MSG_CONTINUE_BOX,
     MSG_CAME_BACK,
     MSG_WORRIED,
@@ -488,7 +488,6 @@ struct PokemonStorageSystemData
     u8 displayMonMarkings;
     u8 displayMonLevel;
     bool8 displayMonIsEgg;
-    bool8 displayMonHasFusionPartner;
     u8 displayMonName[POKEMON_NAME_LENGTH + 1];
     u8 displayMonNameText[36];
     u8 displayMonSpeciesName[36];
@@ -1050,38 +1049,38 @@ static const u8 gText_PkmnIsSelected[] = _("{DYNAMIC 0} is selected.");
 
 static const struct StorageMessage sMessages[] =
 {
-    [MSG_EXIT_BOX]             = {COMPOUND_STRING("Exit from the BOX?"),         MSG_VAR_NONE},
-    [MSG_WHAT_YOU_DO]          = {COMPOUND_STRING("What do you want to do?"),    MSG_VAR_NONE},
-    [MSG_PICK_A_THEME]         = {COMPOUND_STRING("Please pick a theme."),       MSG_VAR_NONE},
-    [MSG_PICK_A_WALLPAPER]     = {COMPOUND_STRING("Pick the wallpaper."),        MSG_VAR_NONE},
-    [MSG_IS_SELECTED]          = {gText_PkmnIsSelected,                          MSG_VAR_MON_NAME_1},
-    [MSG_JUMP_TO_WHICH_BOX]    = {COMPOUND_STRING("Jump to which BOX?"),         MSG_VAR_NONE},
-    [MSG_DEPOSIT_IN_WHICH_BOX] = {COMPOUND_STRING("Deposit in which BOX?"),      MSG_VAR_NONE},
-    [MSG_WAS_DEPOSITED]        = {COMPOUND_STRING("{DYNAMIC 0} was deposited."), MSG_VAR_MON_NAME_1},
-    [MSG_BOX_IS_FULL]          = {COMPOUND_STRING("The BOX is full."),           MSG_VAR_NONE},
-    [MSG_RELEASE_POKE]         = {COMPOUND_STRING("Release this POKéMON?"),      MSG_VAR_NONE},
-    [MSG_WAS_RELEASED]         = {COMPOUND_STRING("{DYNAMIC 0} was released."),  MSG_VAR_RELEASE_MON_1},
-    [MSG_BYE_BYE]              = {COMPOUND_STRING("Bye-bye, {DYNAMIC 0}!"),      MSG_VAR_RELEASE_MON_3},
-    [MSG_MARK_POKE]            = {COMPOUND_STRING("Mark your POKéMON."),         MSG_VAR_NONE},
-    [MSG_LAST_POKE]            = {COMPOUND_STRING("That's your last POKéMON!"),  MSG_VAR_NONE},
-    [MSG_PARTY_FULL]           = {gText_YourPartysFull,                          MSG_VAR_NONE},
-    [MSG_HOLDING_POKE]         = {COMPOUND_STRING("You're holding a POKéMON!"),  MSG_VAR_NONE},
-    [MSG_WHICH_ONE_WILL_TAKE]  = {COMPOUND_STRING("Which one will you take?"),   MSG_VAR_NONE},
-    [MSG_CANT_RELEASE_EGG]     = {COMPOUND_STRING("You can't release an EGG."),  MSG_VAR_NONE},
-    [MSG_CANT_RELEASE_FUSION]  = {COMPOUND_STRING("You can't release a FUSION."),   MSG_VAR_NONE},
-    [MSG_CONTINUE_BOX]         = {COMPOUND_STRING("Continue BOX operations?"),   MSG_VAR_NONE},
-    [MSG_CAME_BACK]            = {COMPOUND_STRING("{DYNAMIC 0} came back!"),     MSG_VAR_MON_NAME_1},
-    [MSG_WORRIED]              = {COMPOUND_STRING("Was it worried about you?"),  MSG_VAR_NONE},
-    [MSG_SURPRISE]             = {COMPOUND_STRING("… … … … !"),                  MSG_VAR_NONE},
-    [MSG_PLEASE_REMOVE_MAIL]   = {COMPOUND_STRING("Please remove the MAIL."),    MSG_VAR_NONE},
-    [MSG_IS_SELECTED2]         = {gText_PkmnIsSelected,                          MSG_VAR_ITEM_NAME},
-    [MSG_GIVE_TO_MON]          = {COMPOUND_STRING("GIVE to a POKéMON?"),         MSG_VAR_NONE},
-    [MSG_PLACED_IN_BAG]        = {COMPOUND_STRING("Placed item in the BAG."),    MSG_VAR_ITEM_NAME},
-    [MSG_BAG_FULL]             = {COMPOUND_STRING("The BAG is full."),           MSG_VAR_NONE},
-    [MSG_PUT_IN_BAG]           = {COMPOUND_STRING("Put this item in the BAG?"),  MSG_VAR_NONE},
-    [MSG_ITEM_IS_HELD]         = {COMPOUND_STRING("{DYNAMIC 0} is now held."),   MSG_VAR_ITEM_NAME},
-    [MSG_CHANGED_TO_ITEM]      = {COMPOUND_STRING("Changed to {DYNAMIC 0}."),    MSG_VAR_ITEM_NAME},
-    [MSG_CANT_STORE_MAIL]      = {COMPOUND_STRING("MAIL can't be stored!"),      MSG_VAR_NONE},
+    [MSG_EXIT_BOX]             = {COMPOUND_STRING("Exit from the BOX?"),             MSG_VAR_NONE},
+    [MSG_WHAT_YOU_DO]            = {COMPOUND_STRING("What do you want to do?"),        MSG_VAR_NONE},
+    [MSG_PICK_A_THEME]           = {COMPOUND_STRING("Please pick a theme."),           MSG_VAR_NONE},
+    [MSG_PICK_A_WALLPAPER]       = {COMPOUND_STRING("Pick the wallpaper."),            MSG_VAR_NONE},
+    [MSG_IS_SELECTED]            = {gText_PkmnIsSelected,                              MSG_VAR_MON_NAME_1},
+    [MSG_JUMP_TO_WHICH_BOX]      = {COMPOUND_STRING("Jump to which BOX?"),             MSG_VAR_NONE},
+    [MSG_DEPOSIT_IN_WHICH_BOX]   = {COMPOUND_STRING("Deposit in which BOX?"),          MSG_VAR_NONE},
+    [MSG_WAS_DEPOSITED]          = {COMPOUND_STRING("{DYNAMIC 0} was deposited."),     MSG_VAR_MON_NAME_1},
+    [MSG_BOX_IS_FULL]            = {COMPOUND_STRING("The BOX is full."),               MSG_VAR_NONE},
+    [MSG_RELEASE_POKE]           = {COMPOUND_STRING("Release this POKéMON?"),          MSG_VAR_NONE},
+    [MSG_WAS_RELEASED]           = {COMPOUND_STRING("{DYNAMIC 0} was released."),      MSG_VAR_RELEASE_MON_1},
+    [MSG_BYE_BYE]                = {COMPOUND_STRING("Bye-bye, {DYNAMIC 0}!"),          MSG_VAR_RELEASE_MON_3},
+    [MSG_MARK_POKE]              = {COMPOUND_STRING("Mark your POKéMON."),             MSG_VAR_NONE},
+    [MSG_LAST_POKE]              = {COMPOUND_STRING("That's your last POKéMON!"),      MSG_VAR_NONE},
+    [MSG_PARTY_FULL]             = {gText_YourPartysFull,                              MSG_VAR_NONE},
+    [MSG_HOLDING_POKE]           = {COMPOUND_STRING("You're holding a POKéMON!"),      MSG_VAR_NONE},
+    [MSG_WHICH_ONE_WILL_TAKE]    = {COMPOUND_STRING("Which one will you take?"),       MSG_VAR_NONE},
+    [MSG_CANT_RELEASE_EGG]       = {COMPOUND_STRING("You can't release an EGG."),      MSG_VAR_NONE},
+    [MSG_CANT_RELEASE_FUSED_MON] = {COMPOUND_STRING("Can't release a fused POKéMON."), MSG_VAR_NONE},
+    [MSG_CONTINUE_BOX]           = {COMPOUND_STRING("Continue BOX operations?"),       MSG_VAR_NONE},
+    [MSG_CAME_BACK]              = {COMPOUND_STRING("{DYNAMIC 0} came back!"),         MSG_VAR_MON_NAME_1},
+    [MSG_WORRIED]                = {COMPOUND_STRING("Was it worried about you?"),      MSG_VAR_NONE},
+    [MSG_SURPRISE]               = {COMPOUND_STRING("… … … … !"),                      MSG_VAR_NONE},
+    [MSG_PLEASE_REMOVE_MAIL]     = {COMPOUND_STRING("Please remove the MAIL."),        MSG_VAR_NONE},
+    [MSG_IS_SELECTED2]           = {gText_PkmnIsSelected,                              MSG_VAR_ITEM_NAME},
+    [MSG_GIVE_TO_MON]            = {COMPOUND_STRING("GIVE to a POKéMON?"),             MSG_VAR_NONE},
+    [MSG_PLACED_IN_BAG]          = {COMPOUND_STRING("Placed item in the BAG."),        MSG_VAR_ITEM_NAME},
+    [MSG_BAG_FULL]               = {COMPOUND_STRING("The BAG is full."),               MSG_VAR_NONE},
+    [MSG_PUT_IN_BAG]             = {COMPOUND_STRING("Put this item in the BAG?"),      MSG_VAR_NONE},
+    [MSG_ITEM_IS_HELD]           = {COMPOUND_STRING("{DYNAMIC 0} is now held."),       MSG_VAR_ITEM_NAME},
+    [MSG_CHANGED_TO_ITEM]        = {COMPOUND_STRING("Changed to {DYNAMIC 0}."),        MSG_VAR_ITEM_NAME},
+    [MSG_CANT_STORE_MAIL]        = {COMPOUND_STRING("MAIL can't be stored!"),          MSG_VAR_NONE},
 };
 
 static const struct WindowTemplate sYesNoWindowTemplate =
@@ -2651,9 +2650,9 @@ static void Task_OnSelectedMon(u8 taskId)
             {
                 sStorage->state = 4;
             }
-            else if (sStorage->displayMonHasFusionPartner)
+            else if (IsAFusedMon(sStorage->displayMonSpecies))
             {
-                sStorage->state = 7; // Its partner would be lost
+                sStorage->state = 7;
             }
             else
             {
@@ -2728,17 +2727,17 @@ static void Task_OnSelectedMon(u8 taskId)
         PrintMessage(MSG_PLEASE_REMOVE_MAIL);
         sStorage->state = 6;
         break;
-    case 7:
-        PlaySE(SE_FAILURE);
-        PrintMessage(MSG_CANT_RELEASE_FUSION);
-        sStorage->state = 6;
-        break;
     case 6:
         if (JOY_NEW(A_BUTTON | B_BUTTON | DPAD_ANY))
         {
             ClearBottomWindow();
             SetPokeStorageTask(Task_PokeStorageMain);
         }
+        break;
+    case 7:
+        PlaySE(SE_FAILURE);
+        PrintMessage(MSG_CANT_RELEASE_FUSED_MON);
+        sStorage->state = 6;
         break;
     }
 }
@@ -7025,7 +7024,6 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
             sStorage->displayMonPalette = GetMonFrontSpritePal(mon);
             gender = GetMonGender(mon);
             sStorage->displayMonItemId = GetMonData(mon, MON_DATA_HELD_ITEM);
-            sStorage->displayMonHasFusionPartner = GetMonData(mon, MON_DATA_FUSION_PARTNER_SLOT) != 0;
         }
     }
     else if (mode == MODE_BOX)
@@ -7051,7 +7049,6 @@ static void SetDisplayMonData(void *pokemon, u8 mode)
             sStorage->displayMonPalette = GetMonSpritePalFromSpeciesAndPersonalityIsEgg(sStorage->displayMonSpecies, isShiny, sStorage->displayMonPersonality, sStorage->displayMonIsEgg);
             gender = GetGenderFromSpeciesAndPersonality(sStorage->displayMonSpecies, sStorage->displayMonPersonality);
             sStorage->displayMonItemId = GetBoxMonData(boxMon, MON_DATA_HELD_ITEM);
-            sStorage->displayMonHasFusionPartner = GetBoxMonData(boxMon, MON_DATA_FUSION_PARTNER_SLOT) != 0;
         }
     }
     else

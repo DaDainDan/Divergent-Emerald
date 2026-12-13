@@ -954,8 +954,7 @@ static bool32 IsOpponentOfAttackerType(enum BattlerId battler, enum BattlerId op
         return TRUE;
 
     enum Move incomingMove = GetIncomingMove(battler, opposingBattler, gAiLogicData);
-    return incomingMove != MOVE_NONE
-        && incomingMove != MOVE_UNAVAILABLE
+    return IsMoveValid(incomingMove)
         && GetBattleMoveCategory(incomingMove) == category;
 }
 
