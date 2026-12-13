@@ -1360,6 +1360,7 @@ const u16 gItemIconPalette_Snowball[] = INCGFX_U16("graphics/items/icon_palettes
 
 const u32 gItemIcon_BrightPowder[] = INCGFX_U32("graphics/items/icons/bright_powder.png", ".4bpp.smol");
 const u16 gItemIconPalette_BrightPowder[] = INCGFX_U16("graphics/items/icon_palettes/bright_powder.pal", ".gbapal");
+const u16 gItemIconPalette_FairyDust[] = INCGFX_U16("graphics/items/icon_palettes/fairy_dust.pal", ".gbapal");
 
 const u32 gItemIcon_InBattleHerb[] = INCGFX_U32("graphics/items/icons/in_battle_herb.png", ".4bpp.smol");
 const u16 gItemIconPalette_WhiteHerb[] = INCGFX_U16("graphics/items/icon_palettes/white_herb.pal", ".gbapal");

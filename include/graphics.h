@@ -1271,6 +1271,7 @@ extern const u16 gItemIconPalette_Snowball[];
 // Misc. Held Items
 extern const u32 gItemIcon_BrightPowder[];
 extern const u16 gItemIconPalette_BrightPowder[];
+extern const u16 gItemIconPalette_FairyDust[];
 extern const u32 gItemIcon_InBattleHerb[];
 extern const u16 gItemIconPalette_WhiteHerb[];
 extern const u32 gItemIcon_ExpShare[];
