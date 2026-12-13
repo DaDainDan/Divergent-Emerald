@@ -1775,8 +1775,12 @@ static bool32 CanPledgeComboAttackHappen(struct BattleCalcValues *cv)
 
         gBattlerByTurnOrder[currPledgeUser++] = partner;
 
-        for (u32 i = 0; newTurnOrder[i] != 0xFF && i < 2; i++)
+        for (u32 i = 0; i < ARRAY_COUNT(newTurnOrder); i++)
+        {
+            if (newTurnOrder[i] == 0xFF)
+                continue;
             gBattlerByTurnOrder[currPledgeUser++] = newTurnOrder[i];
+        }
 
         gBattleStruct->pledgeState = PLEDGE_COMBO_WAITING;
         return TRUE;
@@ -2864,16 +2868,21 @@ static enum CancelerResult CancelerPreAnimActivations(struct BattleCalcValues *c
     //             if (ShouldSkipBattlerForDamage(cv->battlerAtk, battlerDef))
     //                 continue;
 
-    //             if (gBattleStruct->moveResultFlags[battlerDef] & MOVE_RESULT_HIGH_EFFECTIVENESS
-    //              && IS_BATTLER_OF_TYPE(battlerDef, TYPE_FLYING))
-    //             {
-    //                 BattleScriptCall(BattleScript_AttackWeakenedByStrongWinds);
-    //                 gBattleStruct->eventState.moveEndBlock++;
-    //                 return CANCELER_RESULT_RUN_SCRIPT;
-    //             }
-    //         }
-    //     }
-    //     gBattleStruct->eventState.moveEndBlock++;
+        //         enum Type types[3];
+        //         GetBattlerTypes(battlerDef, FALSE, types);
+
+        //         if (types[0] != TYPE_FLYING && types[1] != TYPE_FLYING && types[2] != TYPE_FLYING)
+        //             continue;
+
+        //         if (GetTypeModifier(GetBattleMoveType(cv->move), TYPE_FLYING) > UQ_4_12(1.0))
+        //         {
+        //             BattleScriptCall(BattleScript_AttackWeakenedByStrongWinds);
+        //             gBattleStruct->eventState.moveEndBlock++;
+        //             return CANCELER_RESULT_RUN_SCRIPT;
+        //         }
+        //     }
+        // }
+        // gBattleStruct->eventState.moveEndBlock++;
     case PRE_ANIM_TERA_SHELL:
         for (enum BattlerId battler = B_BATTLER_0; battler < MAX_BATTLERS_COUNT; battler++)
         {
@@ -4602,18 +4611,28 @@ static enum MoveEndResult MoveEndMoveBlock(struct BattleCalcValues *cv)
             }
             else
             {
-                bool32 addStolenWildItemToBag = GetConfig(B_STEAL_WILD_ITEMS) >= GEN_9 && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_PALACE));
+                bool32 addStolenWildItemToBag = GetConfig(B_STEAL_WILD_ITEMS) >= GEN_9
+                                             && !(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_PALACE));
+
                 StealTargetItem(cv->battlerAtk, battlerDef, ITEM_NONE, addStolenWildItemToBag);  // Attacker steals target item
 
                 struct LostItem *lostItem = GetLostItemState(GetBattlerTrainer(battlerDef), gBattlerPartyIndexes[battlerDef]);
 
                 if (addStolenWildItemToBag && !IsOnPlayerSide(battlerDef))
+                {
                     lostItem->wildItemPending = TRUE;
+                }
                 else
+                {
                     gBattleMons[cv->battlerAtk].item = gLastUsedItem;
 
                 if (B_RETURN_STOLEN_NPC_ITEMS >= GEN_5 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                     lostItem->stolen = TRUE;
+
+                if (B_RETURN_STOLEN_NPC_ITEMS >= GEN_5 && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                {
+                    lostItem->stolen = TRUE;
+                }
 
                 gEffectBattler = cv->battlerDef;
                 if (IsBattlerAlive(cv->battlerAtk))

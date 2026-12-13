@@ -735,18 +735,26 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
         {
         case 2:
             if (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)) == BATTLE_COORDS_SINGLES)
+            {
                 spriteSheet = &sSpriteSheet_SinglesPlayerHealthbox;
+            }
             else
+            {
                 spriteSheet = &sSpriteSheets_DoublesPlayerHealthbox[0];
+            }
             break;
         case 3:
             spriteSheet = &sSpriteSheets_DoublesPlayerHealthbox[1];
             break;
         case 4:
             if (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)) == BATTLE_COORDS_SINGLES)
+            {
                 spriteSheet = B_HP_PERCENTAGE_DISPLAY ? &sSpriteSheet_SinglesOpponentLargeHealthbox : &sSpriteSheet_SinglesOpponentHealthbox;
+            }
             else
+            {
                 spriteSheet = &sSpriteSheets_DoublesOpponentHealthbox[0];
+            }
             break;
         case 5:
             spriteSheet = &sSpriteSheets_DoublesOpponentHealthbox[1];
