@@ -584,6 +584,7 @@ gSongTable::
 	song mus_undella_town_autumn_spring_winter, MUSIC_PLAYER_BGM, 0
 	song mus_geosenge_town, MUSIC_PLAYER_BGM, 0
 	song mus_unova_route_12_autumn_square_harp, MUSIC_PLAYER_BGM, 0
+	song mus_village_bridge_epiano, MUSIC_PLAYER_BGM, 0
 	song ph_trap_blend, MUSIC_PLAYER_SE2, 2
 	song ph_trap_held, MUSIC_PLAYER_SE2, 2
 	song ph_trap_solo, MUSIC_PLAYER_SE2, 2

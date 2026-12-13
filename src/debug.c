@@ -4206,7 +4206,8 @@ static void DebugAction_DestroyFollowerNPC(u8 taskId)
     X(MUS_NS_CASTLE_BRIDGE) \
     X(MUS_UNDELLA_TOWN_AUTUMN_SPRING_WINTER) \
     X(MUS_GEOSENGE_TOWN) \
-    X(MUS_UNOVA_ROUTE_12_AUTUMN_SQUARE_HARP)
+    X(MUS_UNOVA_ROUTE_12_AUTUMN_SQUARE_HARP) \
+    X(MUS_VILLAGE_BRIDGE_EPIANO)
 
 #define SOUND_LIST_SE               \
     X(SE_USE_ITEM)                  \
