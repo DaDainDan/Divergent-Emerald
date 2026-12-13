@@ -1753,8 +1753,8 @@ static void PrintCurrentSpeciesTypeInfo(u8 newEntry, enum Species species)
     #else
         type1 = GetSpeciesType(species, 0);
         type2 = GetSpeciesType(species, 1);
-        airborne = IsSpeciesAirborne(species);
     #endif
+    airborne = IsSpeciesAirborne(species);
     if (species == SPECIES_NONE)
         type1 = type2 = TYPE_MYSTERY;
 
@@ -1772,6 +1772,8 @@ static void PrintCurrentSpeciesTypeInfo(u8 newEntry, enum Species species)
 
     if (airborne)
         SetAirboneIcon(147 + 60, 48);
+    else
+        gSprites[sPokedexView->airborneIconSpriteId].invisible = TRUE;
 }
 
 static void CreateAirborneSprite(void)
@@ -4871,6 +4873,7 @@ void HandleCaughtMonPageTypeIcons_HGSS(void)
 
     SetSpriteInvisibility(0, TRUE);
     SetSpriteInvisibility(1, TRUE);
+    gSprites[sPokedexView->airborneIconSpriteId].invisible = TRUE;
 }
 
 bool32 TryHandleCaughtMonPageFlicker_HGSS(u8 taskId)
