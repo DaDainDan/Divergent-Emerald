@@ -3173,7 +3173,7 @@ static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, 
         MarkBattlerForControllerExec(battler);
         gBattlescriptCurrInstr = nextInstr;
     }
-    else if (IsSemiInvulnerable(battler, CHECK_ALL))
+    else if (IsBattlerSemiInvulnerable(battler, CHECK_ALL))
     {
         gBattlescriptCurrInstr = nextInstr;
     }
@@ -4313,7 +4313,7 @@ static void Cmd_statusanimation(void)
     {
         enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
         u32 statusFlag = (cmd->isVolatile || cmd->status) ? cmd->status : gBattleMons[battler].status1;
-        if (!IsSemiInvulnerable(battler, CHECK_ALL)
+        if (!IsBattlerSemiInvulnerable(battler, CHECK_ALL)
             && gBattleMons[battler].volatiles.substituteHP == 0
             && !(gHitMarker & (HITMARKER_NO_ANIMATIONS | HITMARKER_DISABLE_ANIMATION)))
         {
@@ -6210,7 +6210,7 @@ static void Cmd_transformdataexecution(void)
     CMD_ARGS();
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-    if ((GetConfig(B_TRANSFORM_SEMI_INV_FAIL) >= GEN_2 && IsSemiInvulnerable(gBattlerTarget, EXCLUDE_COMMANDER))
+    if ((GetConfig(B_TRANSFORM_SEMI_INV_FAIL) >= GEN_2 && IsBattlerSemiInvulnerable(gBattlerTarget, EXCLUDE_COMMANDER))
         || (GetConfig(B_TRANSFORM_TARGET_FAIL) >= GEN_2 && gBattleMons[gBattlerTarget].volatiles.transformed)
         || (GetConfig(B_TRANSFORM_USER_FAIL) >= GEN_5 && gBattleMons[gBattlerAttacker].volatiles.transformed)
         || gBattleStruct->illusion[gBattlerTarget].state == ILLUSION_ON)
@@ -10215,7 +10215,7 @@ static bool32 IsTeatimeAffected(enum BattlerId battler)
 {
     if (GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES)
         return FALSE;   // Only berries
-    if (IsSemiInvulnerable(battler, CHECK_ALL))
+    if (IsBattlerSemiInvulnerable(battler, CHECK_ALL))
         return FALSE;   // Teatime doesn't affected semi-invulnerable battlers
     return TRUE;
 }
@@ -10250,7 +10250,7 @@ void BS_TryWindRiderPower(void)
         case ABILITY_WIND_RIDER:
             // Starting Status Tailwind causes the Wind Rider boost to go off twice
             if (gBattleStruct->eventState.beforeFirstTurn != FIRST_TURN_EVENTS_STARTING_STATUS)
-            {            
+            {    
                 AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, ABILITY_WIND_RIDER, MOVE_NONE, TRUE);
             }
             break;
@@ -13162,7 +13162,7 @@ void BS_SetHazard(void)
     {
         gBattlescriptCurrInstr = cmd->failInstr;
     }
-    else if (gFieldTimers.terrain != B_TERRAIN_FAULTY)
+    else if (gFieldTimers.terrain == B_TERRAIN_FAULTY)
     {
         if (cmd->primary)
             gBattlescriptCurrInstr = BattleScript_FaultyTerrainPrevents;

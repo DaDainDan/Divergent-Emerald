@@ -177,7 +177,9 @@ static void HandleSetEffectRandomFromList(struct BattleCalcValues *cv, struct Se
 
 static void HandleSetEffectUproar(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (!gBattleMons[se->effectBattler].volatiles.uproarTurns)
+    // Uproar doesn't lock the user into it when used via Chatter
+    if (!gBattleMons[se->effectBattler].volatiles.uproarTurns
+     && !gSpecialStatuses[se->effectBattler].dancerUsedMove)
     {
         gBattleMons[se->effectBattler].volatiles.multipleTurns = TRUE;
         gLockedMoves[se->effectBattler] = cv->move;
@@ -420,7 +422,7 @@ static void HandleSetEffectFlameBurst(struct BattleCalcValues *cv, struct SetEff
     enum BattlerId partner = GetPartnerBattler(se->effectBattler);
 
     if (IsBattlerAlive(partner)
-     && !IsSemiInvulnerable(partner, CHECK_ALL)
+     && !IsBattlerSemiInvulnerable(partner, CHECK_ALL)
      && GetBattlerAbility(partner) != ABILITY_MAGIC_GUARD)
     {
         gEffectBattler = partner;

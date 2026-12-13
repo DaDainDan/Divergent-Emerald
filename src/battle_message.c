@@ -1022,6 +1022,8 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_SWITCHEDDEFANDSPDEF]                  = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} switched its Defense and Sp. Def with the target!"),
     [STRINGID_NECROZMAARMORCRACKING]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Prism Armor is starting to crack!"),
     [STRINGID_NECROZMAARMORSHATTERED]               = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX}'s Prism Armor shattered!"),
+    [STRINGID_ORIGINOFSKYACTIVATES]                 = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is one with the heavens, summoning devastating winds!"),
+    [STRINGID_ORIGINOFSKYACTIVATESINWIND]           = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is one with the heavens!"),
     [STRINGID_PKMNTRAPPEDINJAWS]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} is clenched in {B_SCR_NAME_WITH_PREFIX2}'s jaws!"),
     [STRINGID_POLTERGEISTDESTROYED]                 = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s {B_LAST_ITEM} was destroyed!"),
 };

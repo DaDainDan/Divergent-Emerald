@@ -707,8 +707,8 @@ static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContex
     // First turn of Fly/Dive/Bounce/Sky Drop: move is selected this turn but user is not yet semi-invulnerable.
     // Opponent is already semi-invulnerable.
     if (!(IsTwoTurnNotSemiInvulnerableMove(switchContext->opposingBattler, switchContext->incomingMove)
-        || ((effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_SKY_DROP) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
-        || IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL)))
+        || (IsSemiInvulnerableEffect(effect, TRUE) && !IsBattlerSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
+        || IsBattlerSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL)))
     {
         return FALSE;
     }

@@ -4557,6 +4557,10 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     {
         priority++;
     }
+    else if (effect == EFFECT_SHADOW_FORCE && IsSpookyTerrainAffected(battler, gFieldTimers.terrain))
+    {    
+        priority++;
+    }
     else if (effect == EFFECT_FLORAL_HEALING && IsGrassyTerrainAffected(battler, gFieldTimers.terrain))
     {    
         priority += 3;

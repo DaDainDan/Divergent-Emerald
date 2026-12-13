@@ -2932,7 +2932,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ORIGIN_OF_LAND] =
     {
         .name = _("Origin of Land"),
-        .description = COMPOUND_STRING("Adapatability + Drought."),
+        .description = COMPOUND_STRING("Adaptability + Drought."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -2954,7 +2954,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ORIGIN_OF_SKY] =
     {
         .name = _("Origin of Sky"),
-        .description = COMPOUND_STRING("Air Lock + Kusanagi."),
+        .description = COMPOUND_STRING("Airstream + Kusanagi."),
         .aiRating = 10,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
@@ -3126,6 +3126,13 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeSwapped = TRUE,
         .cantBeTraced = TRUE,
         .cantBeSuppressed = B_UPDATED_ABILITY_DATA >= GEN_7,
+    },
+
+    [ABILITY_CHATTER] =
+    {
+        .name = _("Chatter"),
+        .description = COMPOUND_STRING("Copies others' sound moves."),
+        .aiRating = 5,
     },
 
     [ABILITY_ICE_CHAINS] =

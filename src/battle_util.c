@@ -2093,6 +2093,9 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyI
 
 static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeather, enum Ability ability)
 {
+    if (ability == ABILITY_ORIGIN_OF_SKY)
+        gBattleMons[battler].types[2] = TYPE_WIND;
+
     switch (TryChangeBattleWeather(battler, battleWeather, ability))
     {
     case WEATHER_FAILURE_SAME_WEATHER:
@@ -2101,16 +2104,29 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
             BattleScriptCall(BattleScript_OrichalcumPulseActivatesInSun);
             return TRUE;
         }
+        else if (ability == ABILITY_ORIGIN_OF_SKY)
+        {
+            BattleScriptCall(BattleScript_OriginOfSkyActivatesInWind);
+            return TRUE;
+        }
         return FALSE;
     case WEATHER_FAILURE_OVERWORLD:
-        BattleScriptCall(BattleScript_BlockedByOverworldWeather);
+        if (ability == ABILITY_ORIGIN_OF_SKY)
+            BattleScriptCall(BattleScript_OriginOfSkyBlockedByOverworldWeather);
+        else
+            BattleScriptCall(BattleScript_BlockedByOverworldWeather);
         return TRUE;
     case WEATHER_FAILURE_PRIMAL:
-        BattleScriptCall(BattleScript_BlockedByPrimalWeather);
+        if (ability == ABILITY_ORIGIN_OF_SKY)
+            BattleScriptCall(BattleScript_OriginOfSkyBlockedByPrimalWeather);
+        else
+            BattleScriptCall(BattleScript_BlockedByPrimalWeather);
         return TRUE;
     case WEATHER_FAILURE_SUCCESS:
         if (ability == ABILITY_ORICHALCUM_PULSE)
             BattleScriptCall(BattleScript_OrichalcumPulseActivates);
+        else if (ability == ABILITY_ORIGIN_OF_SKY)
+            BattleScriptCall(BattleScript_OriginOfSkyActivates);
         else
             BattleScriptCall(BattleScript_WeatherAbilityActivates);
         return TRUE;
@@ -2118,12 +2134,17 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
     return FALSE;
 }
 
+bool32 HasColoredOrbEffect(enum Species species, enum HoldEffect holdEffect)
+{
+    return (species == SPECIES_KYOGRE && holdEffect == HOLD_EFFECT_BLUE_ORB)
+        || (species == SPECIES_GROUDON && holdEffect == HOLD_EFFECT_RED_ORB)
+        || (species == SPECIES_RAYQUAZA && holdEffect == HOLD_EFFECT_JADE_ORB);
+}
+
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability)
 {
-    bool32 kyogreOrb = gBattleMons[battler].species == SPECIES_KYOGRE && GetBattlerHoldEffect(battler) == HOLD_EFFECT_BLUE_ORB;
-    bool32 groudonOrb = gBattleMons[battler].species == SPECIES_GROUDON && GetBattlerHoldEffect(battler) == HOLD_EFFECT_RED_ORB;
-    bool32 rayquazaOrb = gBattleMons[battler].species == SPECIES_RAYQUAZA && GetBattlerHoldEffect(battler) == HOLD_EFFECT_JADE_ORB;
-    
+    bool32 coloredOrb = HasColoredOrbEffect(gBattleMons[battler].species, GetBattlerHoldEffect(battler));
+
     if (gBattleWeather & gBattleWeatherInfo[battleWeatherId].flag)
         return WEATHER_FAILURE_SAME_WEATHER;
 
@@ -2133,7 +2154,7 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
     if (gBattleWeather & B_WEATHER_PRIMAL_ANY
           && ability != ABILITY_DESOLATE_LAND
           && ability != ABILITY_PRIMORDIAL_SEA
-          && !kyogreOrb && !groudonOrb && !rayquazaOrb)
+          && !coloredOrb)
     {
         return WEATHER_FAILURE_PRIMAL;
     }
@@ -2151,12 +2172,12 @@ enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWea
         //     gBattleStruct->weatherDuration = 0;
         if (gBattleWeather & B_WEATHER_STRONG_WINDS)
         {
-            if (rayquazaOrb)
+            if (coloredOrb)
                 gBattleStruct->weatherDuration = 6;
             else
                 gBattleStruct->weatherDuration = 3;
         }
-        else if (groudonOrb || kyogreOrb)
+        else if (coloredOrb)
         {
             gBattleStruct->weatherDuration = 6;
         }
@@ -3283,7 +3304,7 @@ static bool32 TryDancer(void)
     u32 order = 0;
     enum BattlerId dancerBattler = MAX_BATTLERS_COUNT;
 
-    if (!IsDanceMove(gCurrentMove))
+    if (!IsDanceMove(gCurrentMove) && !IsSoundMove(gCurrentMove))
         return FALSE;
 
     for (order = 0; order < gBattlersCount; order++)
@@ -3316,8 +3337,8 @@ static bool32 TryDancer(void)
         gBattleMons[dancerBattler].volatiles.activateDancer = FALSE;
         gBattlerAttacker = gBattlerAbility = dancerBattler;
         gCalledMove = gCurrentMove;
-        gLastUsedAbility = ABILITY_DANCER;
-        RecordAbilityBattle(gBattlerAttacker, ABILITY_DANCER);
+        gLastUsedAbility = gBattleMons[dancerBattler].ability; // Dancer or Chatter
+        RecordAbilityBattle(gBattlerAttacker, gLastUsedAbility);
 
         // Set the target to the original target of the mon that first used a Dance move
         gBattlerTarget = gBattleStruct->dancerSavedTarget;
@@ -3435,7 +3456,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     && !gBattleMons[targetFoe].volatiles.transformed
                     && !gBattleMons[battler].volatiles.transformed
                     && gBattleStruct->illusion[targetFoe].state != ILLUSION_ON
-                    && !IsSemiInvulnerable(targetFoe, EXCLUDE_COMMANDER))
+                    && !IsBattlerSemiInvulnerable(targetFoe, EXCLUDE_COMMANDER))
                 {
                     SaveBattlerAttacker(gBattlerAttacker);
                     SaveBattlerTarget(gBattlerTarget);
@@ -3789,32 +3810,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             break;
         case ABILITY_ORIGIN_OF_LAND:
         case ABILITY_DROUGHT:
-            if (!shouldAbilityTrigger)
-                break;
-            if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_RED_ORB && gBattleMons[battler].species == SPECIES_GROUDON
-             && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SUN_PRIMAL, gLastUsedAbility))
-            {
+        {
+            bool32 groudonOrb = GetBattlerHoldEffect(battler) == HOLD_EFFECT_RED_ORB && gBattleMons[battler].species == SPECIES_GROUDON;
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, groudonOrb ? BATTLE_WEATHER_SUN_PRIMAL : BATTLE_WEATHER_SUN, gLastUsedAbility))
                 effect++;
-            }
-            else if (TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SUN_PRIMAL, gLastUsedAbility))
-            {
-                effect++;
-            }
             break;
+        }
         case ABILITY_DRIZZLE:
         case ABILITY_ORIGIN_OF_SEA:
-            if (!shouldAbilityTrigger)
-                break;
-            if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_BLUE_ORB && gBattleMons[battler].species == SPECIES_KYOGRE
-            && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_RAIN_PRIMAL, gLastUsedAbility))
-            {
+        {
+            bool32 kyogreOrb = GetBattlerHoldEffect(battler) == HOLD_EFFECT_BLUE_ORB && gBattleMons[battler].species == SPECIES_KYOGRE;
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, kyogreOrb ? BATTLE_WEATHER_RAIN_PRIMAL : BATTLE_WEATHER_RAIN, gLastUsedAbility))
                 effect++;
-            }
-            else if (TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_RAIN, gLastUsedAbility))
-            {
-                effect++;
-            }
             break;
+        }
         case ABILITY_ELECTRIC_SURGE:
             if (!shouldAbilityTrigger)
                 break;
@@ -4032,8 +4041,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_RAIN_PRIMAL, gLastUsedAbility))
                 effect++;
             break;
-        case ABILITY_DELTA_STREAM:
         case ABILITY_ORIGIN_OF_SKY:
+        case ABILITY_DELTA_STREAM:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_STRONG_WINDS, gLastUsedAbility))
                 effect++;
             break;
@@ -5773,7 +5782,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         {
             gBattleScripting.battler = battler;
             gBattleScripting.abilityPopupOverwrite = gLastUsedAbility = ability;
-            BattleScriptCall(BattleScript_BattlerFormChangeWithString);
+            if (gBattleMons[battler].ability != ability)
+                BattleScriptCall(BattleScript_BattlerFormChangeNewAbility);
+            else
+                BattleScriptCall(BattleScript_BattlerFormChangeWithString);
             effect++;
         }
         break;
@@ -6238,7 +6250,7 @@ bool32 IsAnyTerrainAffected(enum BattlerId battler, enum BattleTerrain currTerra
     else if (IsAbilityOnField(ABILITY_AURA_BREAK))
         return FALSE;
     
-    if (IsSemiInvulnerable(battler, CHECK_ALL))
+    if (IsBattlerSemiInvulnerable(battler, CHECK_ALL))
         return FALSE;
 
     return TRUE; // IsBattlerGrounded(battler, ability, holdEffect)
@@ -6250,7 +6262,7 @@ bool32 IsBattlerTerrainAffected(enum BattlerId battler, enum BattleTerrain terra
         return FALSE;
     else if (IsAbilityOnField(ABILITY_AURA_BREAK))
         return FALSE;
-    if (IsSemiInvulnerable(battler, CHECK_ALL))
+    if (IsBattlerSemiInvulnerable(battler, CHECK_ALL))
         return FALSE;
 
     return TRUE; // IsBattlerGrounded(battler, ability, holdEffect)
@@ -7984,7 +7996,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case EFFECT_MAGNITUDE:
     case EFFECT_EARTHQUAKE:
     case EFFECT_AFTERSHOCK:
-        if (ctx->terrain == B_TERRAIN_GRASSY && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
+        if (ctx->terrain == B_TERRAIN_GRASSY && !IsBattlerSemiInvulnerable(battlerDef, CHECK_ALL))
             modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
         break;
     case EFFECT_KNOCK_OFF:
@@ -8635,10 +8647,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (moveType == TYPE_ROCK)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
-    case ABILITY_ORIGIN_OF_SKY:
-        if (moveType == TYPE_WIND)
-            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
-        break;
     case ABILITY_PROTOSYNTHESIS:
         if (ctx->weather & B_WEATHER_SUN || gBattleMons[battlerAtk].volatiles.boosterEnergyActivated)
             modifier = uq4_12_multiply(modifier, GetParadoxAbilityModifier(battlerAtk, move, STAT_ATK, STAT_SPATK));
@@ -8689,14 +8697,6 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.625));
             if (ctx->updateFlags)
                 RecordAbilityBattle(battlerDef, ABILITY_STEELWORKER);
-        }
-        break;
-    case ABILITY_ORIGIN_OF_SKY:
-        if (moveType == TYPE_WIND)
-        {
-            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.625));
-            if (ctx->updateFlags)
-                RecordAbilityBattle(battlerDef, ABILITY_ORIGIN_OF_SKY);
         }
         break;
     case ABILITY_IMMUNITY:
@@ -9981,7 +9981,7 @@ s32 CalcCritChanceStage(struct DamageContext *ctx)
     {
         critChance  = (gBattleMons[ctx->battlerAtk].volatiles.focusEnergy != 0 ? 4 : 0)
                     + (gBattleMons[ctx->battlerAtk].volatiles.dragonCheer != 0 ? 2 : 0)
-                    + ((gSideStatuses[GetBattlerSide(ctx->battlerDef)] & SIDE_STATUS_LUCKY_CHANT) != 0 ? 2 : 0)
+                    + ((gSideStatuses[GetBattlerSide(ctx->battlerAtk)] & SIDE_STATUS_LUCKY_CHANT) != 0 ? 2 : 0)
                     + (luckyTerrainAttack != 0 ? 2 : 0)
                     + GetMoveCriticalHitStage(ctx->move)
                     + ((GetMoveEffect(ctx->move) == EFFECT_CUT_DOWN && gBattleMons[ctx->battlerDef].hp <= (gBattleMons[ctx->battlerDef].maxHP / 2)) ? 2 : 0)
@@ -10633,11 +10633,8 @@ bool32 DoesSpeciesUseHoldItemToChangeForm(enum Species species, enum Item heldIt
         case FORM_CHANGE_BATTLE_ULTRA_BURST:
         case FORM_CHANGE_ITEM_HOLD:
         case FORM_CHANGE_BEGIN_BATTLE:
-            if (formChanges[i].param1 == heldItemId)
-                return TRUE;
-            break;
         case FORM_CHANGE_BATTLE_SWITCH_OUT:
-            if (formChanges[i].param2 == heldItemId)
+            if (formChanges[i].param1 == heldItemId)
                 return TRUE;
             break;
         default:
@@ -10934,11 +10931,12 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
     struct PartyState *battlePartyState = GetBattlerPartyState(battler);
     // If the battle ends, and there's not a specified species to change back to,
     // use the species at the start of the battle.
+    // AFTER_MOVE does the same (for Ultra Necrozma)
     if (targetSpecies == SPECIES_NONE
         && battlePartyState != NULL && battlePartyState->changedSpecies != SPECIES_NONE
         // This is added to prevent FORM_CHANGE_END_BATTLE_ENVIRONMENT from omitting move changes
         // at the end of the battle, as it was being counting as a successful form change.
-        && (method == FORM_CHANGE_END_BATTLE || method == FORM_CHANGE_FAINT))
+        && (method == FORM_CHANGE_END_BATTLE || method == FORM_CHANGE_FAINT || method == FORM_CHANGE_BATTLE_AFTER_MOVE))
     {
         targetSpecies = battlePartyState->changedSpecies;
     }
@@ -11664,7 +11662,7 @@ bool32 BlocksPrankster(enum Move move, enum BattlerId battlerPrankster, enum Bat
         return FALSE;
     if (!IS_BATTLER_OF_TYPE(battlerDef, TYPE_DARK))
         return FALSE;
-    if (IsSemiInvulnerable(battlerDef, CHECK_ALL))
+    if (IsBattlerSemiInvulnerable(battlerDef, CHECK_ALL))
         return FALSE;
 
     return TRUE;
@@ -12678,7 +12676,7 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     }
     // If the target is under the effects of Telekinesis, and the move isn't a OH-KO move, move hits.
     else if (gBattleMons[battlerDef].volatiles.telekinesis
-          && !IsSemiInvulnerable(battlerDef, CHECK_ALL)
+          && !IsBattlerSemiInvulnerable(battlerDef, CHECK_ALL)
           && moveEffect != EFFECT_OHKO)
     {
         effect = TRUE;
@@ -12687,7 +12685,7 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     {
         effect = TRUE;
     }
-    else if (GetActiveGimmick(battlerAtk) == GIMMICK_Z_MOVE && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
+    else if (GetActiveGimmick(battlerAtk) == GIMMICK_Z_MOVE && !IsBattlerSemiInvulnerable(battlerDef, CHECK_ALL))
     {
         effect = TRUE;
     }
@@ -12957,7 +12955,7 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
     return !RandomPercentage(RNG_ACCURACY, accuracy);
 }
 
-bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
+bool32 IsBattlerSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
 {
     if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_COMMANDER)
         return excludeCommander != EXCLUDE_COMMANDER;
@@ -13232,6 +13230,13 @@ bool32 IsUsableWhileAsleepEffect(enum BattleMoveEffects effect)
     default:
         return FALSE;
     }
+}
+
+bool32 IsSemiInvulnerableEffect(enum BattleMoveEffects effect, bool32 includeSkyDrop)
+{
+    return effect == EFFECT_SEMI_INVULNERABLE
+        || effect == EFFECT_SHADOW_FORCE
+        || (includeSkyDrop && effect == EFFECT_SKY_DROP);
 }
 
 void SetWrapTurns(enum BattlerId battler, enum HoldEffect holdEffect)

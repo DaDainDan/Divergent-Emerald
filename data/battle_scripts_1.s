@@ -3716,6 +3716,38 @@ BattleScript_OrichalcumPulseActivatesInSun::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_OriginOfSkyActivates::
+	pause B_WAIT_TIME_SHORT
+	copybyte sSAVED_BATTLER, sBATTLER
+	call BattleScript_AbilityPopUp
+	printfromtable gAbilityWeatherChangeStringId
+	waitstate
+	playanimation_var BS_BATTLER_0, sB_ANIM_ARG1
+	call BattleScript_ActivateWeatherAbilities
+	copybyte sBATTLER, sSAVED_BATTLER
+	printstring STRINGID_ORIGINOFSKYACTIVATES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OriginOfSkyActivatesInWind::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ORIGINOFSKYACTIVATESINWIND
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OriginOfSkyBlockedByPrimalWeather::
+	call BattleScript_BlockedByPrimalWeather
+	printstring STRINGID_ORIGINOFSKYACTIVATESINWIND
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_OriginOfSkyBlockedByOverworldWeather::
+	call BattleScript_BlockedByOverworldWeather
+	printstring STRINGID_ORIGINOFSKYACTIVATESINWIND
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_WeatherContinues::
 	printfromtable gWeatherTurnStringIds
 	waitmessage B_WAIT_TIME_LONG
@@ -4567,7 +4599,6 @@ BattleScript_UltraBurst::
 	end3
 
 BattleScript_BattlerFormChange::
-	jumpifability BS_SCRIPTING, ABILITY_INNER_FOCUS, BattleScript_BattleBondAbilityPopUp
 	pause 5
 	call BattleScript_AbilityPopUpScripting
 	flushtextbox
@@ -4582,16 +4613,17 @@ BattleScript_BattlerFormChangeFromAfterAnimation::
 	jumpifability BS_SCRIPTING, ABILITY_DISGUISE, BattleScript_ApplyDisguiseFormChangeHPLoss
 	return
 
-BattleScript_BattleBondAbilityPopUp::
+BattleScript_BattlerFormChangeNewAbility::
 	pause 5
-	handleformchange BS_ATTACKER, 0
-	playanimation BS_ATTACKER, B_ANIM_FORM_CHANGE
+	handleformchange BS_SCRIPTING, 0
+	playanimation BS_SCRIPTING, B_ANIM_FORM_CHANGE
 	waitanimation
-	handleformchange BS_ATTACKER, 1
-	copybyte gBattlerAbility, gBattlerAttacker
+	handleformchange BS_SCRIPTING, 1
+	copybyte gBattlerAbility, sBATTLER
 	call BattleScript_AbilityPopUpOverwriteThenNormal
-	recordability BS_ATTACKER
-	flushtextbox
+	printstring STRINGID_PKMNTRANSFORMED
+	waitmessage B_WAIT_TIME_LONG
+	switchinabilities BS_SCRIPTING
 	return
 
 BattleScript_ZenMode::

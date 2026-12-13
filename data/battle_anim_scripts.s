@@ -10670,7 +10670,7 @@ SolarBladeSunRays:
 	delay 6
 	return
 
-gBattleAnimMove_Leafage::
+gBattleAnimMove_LeafageOld::
 	monbg ANIM_DEF_PARTNER
 	playsewithpan SE_M_RAZOR_WIND2, SOUND_PAN_ATTACKER
 	create_razor_leaf_cutters target_both=FALSE
@@ -10680,6 +10680,23 @@ gBattleAnimMove_Leafage::
 	createsprite gLeafageImpactTemplate, ANIM_ATTACKER, 2, 0, 0, 1, 2
 	waitforvisualfinish
 	clearmonbg ANIM_DEF_PARTNER
+	end
+
+gBattleAnimMove_Leafage::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 2, x=0, y=0, relative_to=ANIM_TARGET, animation=2
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 3, 0, 6, 1
+	playsewithpan SE_M_DOUBLE_SLAP, SOUND_PAN_TARGET
+	delay 10
+	playsewithpan SE_M_RAZOR_WIND, SOUND_PAN_TARGET
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, 192, 176, 40
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, -192, 240, 40
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, -224, -32, 40
+	createsprite gTropKickLeavesTemplate, ANIM_TARGET, 1, 0, 0, 112, -128, 40
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
 	end
 
 gBattleAnimMove_Spotlight::

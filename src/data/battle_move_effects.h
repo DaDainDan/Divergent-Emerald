@@ -2098,6 +2098,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_TRI_ATTACK] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 7,
+    },
+
     [EFFECT_SUBVERT] =
     {
         .battleScript = BattleScript_EffectSubvert,
@@ -2292,6 +2298,14 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
     {
         .battleScript = BattleScript_EffectPrismBreak,
         .battleTvScore = 0, // TODO: Assign points
+    },
+
+    [EFFECT_SHADOW_FORCE] =
+    {
+        .battleScript = BattleScript_EffectHit,
+        .battleTvScore = 3,
+        .twoTurnEffect = TRUE,
+        .semiInvulnerableEffect = TRUE,
     },
 
     [EFFECT_JET_STREAM] =

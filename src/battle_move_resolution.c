@@ -1512,6 +1512,7 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             if (!IsBattlerGrounded(battlerDef, GetBattlerAbility(battlerDef), GetBattlerHoldEffect(battlerDef)))
             {
                 battleScript = BattleScript_ButItFailed;
+                break;
             }
             // fallthrough
         case EFFECT_SUCKER_PUNCH:
@@ -2346,7 +2347,7 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             if (ShouldSkipFailureCheckOnBattler(cv->battlerAtk, cv->battlerDef))
                 continue;
 
-            if (!IsSemiInvulnerable(cv->battlerDef, CHECK_ALL) && CanBattlerBounceBackMove(cv))
+            if (!IsBattlerSemiInvulnerable(cv->battlerDef, CHECK_ALL) && CanBattlerBounceBackMove(cv))
             {
                 gBattleStruct->moveResultFlags[cv->battlerDef] |= MOVE_RESULT_FAILED;
                 gLastLandedMoves[cv->battlerDef] = 0;
@@ -3721,7 +3722,7 @@ static enum MoveEndResult MoveEndAbilitiesAttacker(struct BattleCalcValues *cv)
 
 static enum MoveEndResult MoveEndQueueDancer(struct BattleCalcValues *cv)
 {
-    if (!IsDanceMove(cv->move)
+    if ((!IsDanceMove(cv->move) && !IsSoundMove(cv->move))
      || IsBattlerUnaffectedByMove(cv->battlerDef)
      || gBattleStruct->unableToUseMove
      || gSpecialStatuses[cv->battlerAtk].dancerUsedMove
@@ -3737,7 +3738,8 @@ static enum MoveEndResult MoveEndQueueDancer(struct BattleCalcValues *cv)
         if (battler == cv->battlerAtk)
             continue;
 
-        if (cv->abilities[battler] == ABILITY_DANCER)
+        if ((cv->abilities[battler] == ABILITY_DANCER && IsDanceMove(cv->move))
+         || (cv->abilities[battler] == ABILITY_CHATTER && IsSoundMove(cv->move)))
             gBattleMons[battler].volatiles.activateDancer = TRUE;
     }
 
@@ -3764,7 +3766,7 @@ static enum MoveEndResult MoveEndAttackerInvisible(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
 
-    if (IsSemiInvulnerable(cv->battlerAtk, CHECK_ALL)
+    if (IsBattlerSemiInvulnerable(cv->battlerAtk, CHECK_ALL)
      && gHitMarker & (HITMARKER_NO_ANIMATIONS | HITMARKER_DISABLE_ANIMATION))
     {
         BtlController_EmitSpriteInvisibility(cv->battlerAtk, B_COMM_TO_CONTROLLER, TRUE);
@@ -3781,7 +3783,7 @@ static enum MoveEndResult MoveEndAttackerVisible(struct BattleCalcValues *cv)
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
 
     if (IsBattlerUnaffectedByMove(cv->battlerDef)
-        || !IsSemiInvulnerable(cv->battlerAtk, CHECK_ALL)
+        || !IsBattlerSemiInvulnerable(cv->battlerAtk, CHECK_ALL)
         || (gBattleStruct->unableToUseMove && gBattleMons[cv->battlerAtk].volatiles.semiInvulnerable != STATE_SKY_DROP_TARGET))
     {
         BtlController_EmitSpriteInvisibility(cv->battlerAtk, B_COMM_TO_CONTROLLER, FALSE);
@@ -3801,7 +3803,7 @@ static enum MoveEndResult MoveEndTargetVisible(struct BattleCalcValues *cv)
 
     if (!gSpecialStatuses[cv->battlerDef].restoredBattlerSprite
      && cv->battlerDef < gBattlersCount
-     && !IsSemiInvulnerable(cv->battlerDef, CHECK_ALL))
+     && !IsBattlerSemiInvulnerable(cv->battlerDef, CHECK_ALL))
     {
         BtlController_EmitSpriteInvisibility(cv->battlerDef, B_COMM_TO_CONTROLLER, FALSE);
         MarkBattlerForControllerExec(cv->battlerDef);

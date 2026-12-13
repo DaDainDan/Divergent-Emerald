@@ -56,7 +56,7 @@ static bool32 AI_IsDoubleSpreadMove(enum BattlerId battlerAtk, enum Move move)
         if (moveTargetType == TARGET_BOTH && battlerAtk == GetPartnerBattler(battlerDef))
             continue;
 
-        if (!IsSemiInvulnerable(battlerDef, CHECK_ALL)
+        if (!IsBattlerSemiInvulnerable(battlerDef, CHECK_ALL)
          || CanBreakThroughSemiInvulnerablity(battlerAtk, battlerDef, gAiLogicData->abilities[battlerAtk], gAiLogicData->abilities[battlerDef], move))
             numOfTargets++;
     }
@@ -507,7 +507,7 @@ bool32 IsTruantMonVulnerable(enum BattlerId battlerAI, enum BattlerId opposingBa
         enum BattleMoveEffects effect = GetMoveEffect(move);
         if (effect == EFFECT_PROTECT && move != MOVE_ENDURE)
             return TRUE;
-        if (effect == EFFECT_SEMI_INVULNERABLE && AI_IsSlower(battlerAI, opposingBattler, GetAIChosenMove(battlerAI), predictedMove, CONSIDER_PRIORITY))
+        if (IsSemiInvulnerableEffect(effect, FALSE) && AI_IsSlower(battlerAI, opposingBattler, GetAIChosenMove(battlerAI), predictedMove, CONSIDER_PRIORITY))
             return TRUE;
     }
     return FALSE;
@@ -1267,6 +1267,7 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
             return TRUE;
         break;
     case EFFECT_SEMI_INVULNERABLE:
+    case EFFECT_SHADOW_FORCE:
         if (abilityAtk == ABILITY_NO_GUARD || abilityAtk == ABILITY_MIRACLE_EYE || abilityDef == ABILITY_NO_GUARD)
         {
             if (gAiLogicData->holdEffects[battlerAtk] != HOLD_EFFECT_POWER_HERB)
@@ -2003,13 +2004,16 @@ u32 AI_GetWeather(void)
 u32 AI_GetSwitchinWeather(enum BattlerId battler)
 {
     enum Ability ability = gAiLogicData->abilities[battler];
+    enum HoldEffect holdEffect = gAiLogicData->holdEffects[battler];
+    bool32 coloredOrb = HasColoredOrbEffect(gBattleMons[battler].species, holdEffect);
 
     // Forced weather behaviour
     if (!AI_WeatherHasEffect())
         return B_WEATHER_NONE;
     if (ability == ABILITY_CLOUD_NINE || ability == ABILITY_AIR_LOCK)
         return B_WEATHER_NONE;
-    if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
+    // Colored Orbs aren't blocked by primal weather
+    if (gBattleWeather & B_WEATHER_PRIMAL_ANY && !coloredOrb)
         return gBattleWeather;
 
     // Switchin will introduce new weather
@@ -2017,9 +2021,10 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
     {
     case ABILITY_DRIZZLE:
     case ABILITY_ORIGIN_OF_SEA:
-        return B_WEATHER_RAIN_NORMAL;
+        return (coloredOrb && holdEffect == HOLD_EFFECT_BLUE_ORB) ? B_WEATHER_RAIN_PRIMAL : B_WEATHER_RAIN_NORMAL;
     case ABILITY_DROUGHT:
     case ABILITY_ORIGIN_OF_LAND:
+        return (coloredOrb && holdEffect == HOLD_EFFECT_RED_ORB) ? B_WEATHER_SUN_PRIMAL : B_WEATHER_SUN_NORMAL;
     case ABILITY_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
     case ABILITY_SAND_STREAM:

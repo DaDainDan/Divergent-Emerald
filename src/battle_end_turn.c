@@ -463,7 +463,7 @@ static bool32 HandleEndTurnFirstEventBlock(enum BattlerId battler)
          && !IsBattlerAtMaxHp(battler)
          && !gBattleMons[battler].volatiles.healBlockTimer
          // && IsBattlerGrounded(battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler))
-         && !IsSemiInvulnerable(battler, CHECK_ALL))
+         && !IsBattlerSemiInvulnerable(battler, CHECK_ALL))
         {
             if (IsAbilityOnSide(battler, ABILITY_TREE_OF_LIFE))
                 SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 8, gFieldStatuses);
