@@ -1132,7 +1132,7 @@ static u32 GetEggCyclesToSubtract(void)
     if (DoesPartyHaveIncubatorMon())
         result += 1;
     if (CheckBagHasItem(ITEM_OVAL_CHARM, 1))
-        result += 1;
+        result *= 2;
     return result;
 }
 
