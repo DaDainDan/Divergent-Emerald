@@ -6354,6 +6354,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Runerigus,
             gShinyOverworldPalette_Runerigus
         )
+        .isGalarianForm = TRUE,
         .randomizerMode = MON_RANDOMIZER_INVALID,
         .monTier = REGAL_TIER,
         .levelUpLearnset = sRunerigusLevelUpLearnset,

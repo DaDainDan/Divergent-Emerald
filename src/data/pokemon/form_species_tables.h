@@ -470,7 +470,7 @@ static const u16 sWeezingFormSpeciesIdTable[] = {
 #if P_FAMILY_KANGASKHAN
 static const u16 sKangaskhanFormSpeciesIdTable[] = {
     SPECIES_KANGASKHAN,
-#if P_MEGA_TO_EVOLUTION
+#if P_MEGA_EVOLUTIONS
     SPECIES_KANGASKHAN_MEGA,
 #endif
     FORM_SPECIES_END,

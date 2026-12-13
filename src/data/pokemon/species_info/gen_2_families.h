@@ -3797,6 +3797,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Clodsire,
             gShinyOverworldPalette_Clodsire
         )
+        .isPaldeanForm = TRUE,
         .randomizerMode = MON_RANDOMIZER_INVALID,
         .monTier = MUNDANE_TIER,
         .levelUpLearnset = sClodsireLevelUpLearnset,
@@ -6024,6 +6025,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             gOverworldPalette_Sneasler,
             gShinyOverworldPalette_Sneasler
         )
+        .isHisuianForm = TRUE,
         .randomizerMode = MON_RANDOMIZER_INVALID,
         .monTier = MUNDANE_TIER,
         .levelUpLearnset = sSneaslerLevelUpLearnset,
