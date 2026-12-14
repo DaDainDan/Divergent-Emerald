@@ -74,3 +74,33 @@ SINGLE_BATTLE_TEST("Psycho Shift fails to transfer Curse to a Fairy type")
         EXPECT(player->status1 & STATUS1_CURSE);
     }
 }
+
+SINGLE_BATTLE_TEST("Nomel Berry cures Curse")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_NOMEL_BERRY].holdEffect == HOLD_EFFECT_CURE_CRS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_CURSE); Item(ITEM_NOMEL_BERRY); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        MESSAGE("Wobbuffet's Nomel Berry cured its curse!");
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Lum Berry cures Curse")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_LUM_BERRY].holdEffect == HOLD_EFFECT_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_CURSE); Item(ITEM_LUM_BERRY); Moves(MOVE_CELEBRATE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_CELEBRATE); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        MESSAGE("Wobbuffet's Lum Berry cured its curse!");
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+    }
+}

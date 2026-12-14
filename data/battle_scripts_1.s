@@ -3195,12 +3195,6 @@ BattleScript_BurnEnded::
 	updatestatusicon BS_SCRIPTING
 	return
 
-BattleScript_CurseEnded::
-	printstring STRINGID_PKMNCURSEDENDED
-	waitmessage B_WAIT_TIME_LONG
-	updatestatusicon BS_ATTACKER
-	return
-
 BattleScript_MonWokeUpInUproar::
 	printstring STRINGID_PKMNWOKEUPINUPROAR
 	waitmessage B_WAIT_TIME_LONG

@@ -131,7 +131,6 @@ extern const u8 BattleScript_BurnTurnDmg[];
 extern const u8 BattleScript_FrostbiteTurnDmg[];
 extern const u8 BattleScript_BurnEnded[];
 extern const u8 BattleScript_ParalysisEnded[];
-extern const u8 BattleScript_CurseEnded[];
 extern const u8 BattleScript_FrostbiteEnded[];
 extern const u8 BattleScript_MoveUsedIsFrozen[];
 extern const u8 BattleScript_BattlerDefrosted[];

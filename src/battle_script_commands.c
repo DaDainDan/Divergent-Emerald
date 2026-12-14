@@ -8620,6 +8620,8 @@ void BS_CureStatus(void)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FREEZE;
     else if (status & STATUS1_FROSTBITE)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
+    else if (status & STATUS1_CURSE)
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_CURSE;
 
     gBattleScripting.battler = battler;
 
