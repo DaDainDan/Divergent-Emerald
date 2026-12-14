@@ -8247,14 +8247,14 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Follow Me"),
         .description = COMPOUND_STRING(
-            "Draws attention to make\n"
-            "foes attack only the user."),
+            "Makes the target foe\n"
+            "attack only the user."),
         .effect = EFFECT_FOLLOW_ME,
         .power = 0,
         .type = TYPE_NORMAL,
         .accuracy = 0,
         .pp = 35,
-        .target = TARGET_USER,
+        .target = TARGET_OPPONENT,
         .priority = B_UPDATED_MOVE_DATA >= GEN_6 ? 2 : 3,
         .category = DAMAGE_CATEGORY_STATUS,
         .learnTime = LEARN_UNIVERSAL,
@@ -18967,9 +18967,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Spotlight"),
         .description = COMPOUND_STRING(
-            "Makes the foe attack the\n"
-            "spotlighted Pokémon."),
-        .effect = EFFECT_FOLLOW_ME,
+            "Makes the target the only\n"
+            "Pokémon its foes attack."),
+        .effect = EFFECT_BODY_GUARD,
         .power = 0,
         .type = TYPE_FAIRY,
         .accuracy = 0,
