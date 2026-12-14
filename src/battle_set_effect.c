@@ -647,7 +647,7 @@ static void HandleSetEffectFlameBurst(struct BattleCalcValues *cv, struct SetEff
 
     if (IsBattlerAlive(partner)
      && !IsBattlerSemiInvulnerable(partner, CHECK_ALL)
-     && cv->abilities[partner] != ABILITY_MAGIC_GUARD)
+     && !IsMagicGuardProtected(partner, cv->abilities[partner]))
     {
         gEffectBattler = partner;
         SetPassiveDamageAmount(partner, gBattleMons[partner].maxHP / 16);

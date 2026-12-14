@@ -1098,6 +1098,7 @@ BattleScript_CantMakeAsleep::
 BattleScript_EffectAbsorbLiquidOoze::
 	call BattleScript_AbilityPopUp
 	jumpifability BS_EFFECT_BATTLER, ABILITY_MAGIC_GUARD, BattleScript_EffectAbsorbRet
+	jumpifability BS_EFFECT_BATTLER, ABILITY_SUPERIOR, BattleScript_EffectAbsorbRet
 	goto BattleScript_EffectAbsorb
 
 BattleScript_EffectAbsorb::
@@ -1281,6 +1282,7 @@ BattleScript_RecoilIfMiss::
 	printstring STRINGID_PKMNCRASHED
 	waitmessage B_WAIT_TIME_LONG
 	jumpifability BS_ATTACKER, ABILITY_MAGIC_GUARD, BattleScript_RecoilEnd
+	jumpifability BS_ATTACKER, ABILITY_SUPERIOR, BattleScript_RecoilEnd
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	tryfaintmon BS_ATTACKER
@@ -2314,6 +2316,7 @@ BattleScript_LeechSeedTurnDrainLiquidOoze::
 	call BattleScript_AbilityPopUp
 	copybyte gEffectBattler, gBattlerAttacker @gEffectBattler is overwritten so general usage not possible
 	jumpifability BS_EFFECT_BATTLER, ABILITY_MAGIC_GUARD, BattleScript_LeechSeedTurnDrainHealBlockRet
+	jumpifability BS_EFFECT_BATTLER, ABILITY_SUPERIOR, BattleScript_LeechSeedTurnDrainHealBlockRet
 	goto BattleScript_LeechSeedTurnDrainGainHp
 
 BattleScript_LeechSeedTurnDrainHealBlock::

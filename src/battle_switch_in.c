@@ -351,7 +351,7 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         break;
     case HAZARDS_SPIKES:
         if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE)
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD)
+         && !IsMagicGuardProtected(battler, ability)
          && !IsAbilityAndRecord(battler, ability, ABILITY_BATTLE_ARMOR)
          && !IsAbilityAndRecord(battler, ability, ABILITY_SHELL_ARMOR)
          && !IsAbilityAndRecord(battler, ability, ABILITY_SOLID_ROCK))
@@ -410,7 +410,7 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         }
         break;
     case HAZARDS_STEALTH_ROCK:
-        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD 
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && !IsMagicGuardProtected(battler, ability)
          && ability != ABILITY_BATTLE_ARMOR && ability != ABILITY_SHELL_ARMOR && ability != ABILITY_SOLID_ROCK)
         {
             gBattleStruct->passiveHpUpdate[battler] = GetStealthHazardDamage(TYPE_SIDE_HAZARD_POINTED_STONES, battler);
@@ -422,7 +422,7 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         }
         break;
     case HAZARDS_STEELSURGE:
-        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD 
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && !IsMagicGuardProtected(battler, ability)
          && ability != ABILITY_BATTLE_ARMOR && ability != ABILITY_SHELL_ARMOR && ability != ABILITY_SOLID_ROCK)
         {
             gBattleStruct->passiveHpUpdate[battler] = GetStealthHazardDamage(TYPE_SIDE_HAZARD_ICE_SHARDS, battler);
@@ -434,7 +434,7 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         }
         break;
     case HAZARDS_BOOBY_TRAP:
-        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && ability != ABILITY_MAGIC_GUARD 
+        if (IsBattlerAffectedByHazards(battler, holdEffect, FALSE) && !IsMagicGuardProtected(battler, ability)
          && ability != ABILITY_BATTLE_ARMOR && ability != ABILITY_SHELL_ARMOR && ability != ABILITY_SOLID_ROCK)
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);

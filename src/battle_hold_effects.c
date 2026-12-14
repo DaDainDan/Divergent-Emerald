@@ -240,8 +240,7 @@ static enum ItemEffect TryRockyHelmet(enum BattlerId battlerDef, enum BattlerId 
     if (IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
      && IsBattlerAlive(battlerAtk)
      && !CanBattlerAvoidContactEffects(battlerAtk, battlerDef, ability, GetBattlerHoldEffect(battlerAtk), gCurrentMove)
-     && !IsAbilityAndRecord(battlerAtk, ability, ABILITY_MAGIC_GUARD)
-     && !IsAbilityAndRecord(battlerAtk, ability, ABILITY_SUPERIOR))
+     && !IsMagicGuardProtected(battlerAtk, ability))
     {
         SetPassiveDamageAmount(battlerAtk, GetNonDynamaxMaxHP(battlerAtk) / 8);
         PREPARE_ITEM_BUFFER(gBattleTextBuff1, item);
@@ -354,7 +353,7 @@ static enum ItemEffect TryJabocaBerry(enum BattlerId battlerDef, enum BattlerId 
      && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
      && GetMoveEffect(gCurrentMove) != EFFECT_FUTURE_SIGHT
      && IsBattleMovePhysical(gCurrentMove)
-     && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battlerAtk, GetBattlerAbility(battlerAtk)))
     {
         s32 jabocaDamage = GetNonDynamaxMaxHP(battlerAtk) / 8;
         if (GetBattlerAbility(battlerDef) == ABILITY_CHEEK_POUCH)
@@ -377,7 +376,7 @@ static enum ItemEffect TryRowapBerry(enum BattlerId battlerDef, enum BattlerId b
      && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
      && GetMoveEffect(gCurrentMove) != EFFECT_FUTURE_SIGHT
      && IsBattleMoveSpecial(gCurrentMove)
-     && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battlerAtk, GetBattlerAbility(battlerAtk)))
     {
         s32 rowapDamage = GetNonDynamaxMaxHP(battlerAtk) / 8;
         if (GetBattlerAbility(battlerDef) == ABILITY_CHEEK_POUCH)
@@ -575,7 +574,7 @@ static enum ItemEffect TryShellBell(enum BattlerId battlerAtk)
     // if (!gBattleStruct->unableToUseMove
     //  && gBattleStruct->battlerState[battlerAtk].originalBattlerPartyId == PARTY_SIZE
     //  && IsAnyTargetTurnDamaged(battlerAtk, INCLUDING_SUBSTITUTES)
-    //  && !IsAbilityAndRecord(battlerAtk, GetBattlerAbility(battlerAtk), ABILITY_MAGIC_GUARD))
+    //  && !IsMagicGuardProtected(battlerAtk, GetBattlerAbility(battlerAtk)))
     // {
     //     SetPassiveDamageAmount(battlerAtk, GetNonDynamaxMaxHP(battlerAtk) / 10);
     //     BattleScriptCall(BattleScript_LifeOrbActivates);
@@ -609,7 +608,7 @@ static enum ItemEffect TryStickyBarbOnEndTurn(enum BattlerId battler, enum Item 
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
 
-    if (!IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+    if (!IsMagicGuardProtected(battler, GetBattlerAbility(battler)))
     {
         SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
         PREPARE_ITEM_BUFFER(gBattleTextBuff1, item);
@@ -774,7 +773,7 @@ static enum ItemEffect TryBlackSludgeDamage(enum BattlerId battler, enum HoldEff
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
 
-    if (!IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+    if (!IsMagicGuardProtected(battler, GetBattlerAbility(battler)))
     {
         SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
         RecordItemEffectBattle(battler, holdEffect);

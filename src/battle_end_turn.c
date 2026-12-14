@@ -162,7 +162,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
          && GetBattlerHoldEffect(battler) != HOLD_EFFECT_UTILITY_UMBRELLA
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+         && !IsMagicGuardProtected(battler, ability))
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SUN;
@@ -182,7 +182,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
          && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
          && cv->holdEffects[battler] != HOLD_EFFECT_UTILITY_UMBRELLA
-         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+         && !IsMagicGuardProtected(battler, ability))
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
@@ -231,7 +231,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERGROUND
              && gBattleMons[battler].volatiles.semiInvulnerable != STATE_UNDERWATER
              && holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA
-             && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+             && !IsMagicGuardProtected(battler, ability))
             {
                 SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
@@ -420,7 +420,7 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         if (gSideStatuses[side] & SIDE_STATUS_DAMAGE_NON_TYPES)
         {
             if (!IS_BATTLER_OF_TYPE(battler, gSideTimers[side].damageNonTypesType)
-             && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+             && !IsMagicGuardProtected(battler, cv->abilities[battler]))
             {
                 SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 6);
                 ChooseDamageNonTypesString(gSideTimers[side].damageNonTypesType);
@@ -434,7 +434,7 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         side = GetBattlerSide(battler);
         if ((gSideStatuses[side] & SIDE_STATUS_SEA_OF_FIRE)
          && !IS_BATTLER_OF_TYPE(battler, TYPE_FIRE, TYPE_FLAME)
-         && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+         && !IsMagicGuardProtected(battler, cv->abilities[battler]))
         {
             gBattlerAttacker = battler;
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
@@ -570,7 +570,7 @@ static bool32 HandleEndTurnLeechSeed(struct BattleCalcValues *cv, enum BattlerId
 
     if (IsBattlerPresent(drainedBattler)
      && IsBattlerPresent(receiverBattler)
-     && !IsAbilityAndRecord(drainedBattler, cv->abilities[drainedBattler], ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(drainedBattler, cv->abilities[drainedBattler]))
     {
         gBattlerAttacker = receiverBattler;
         gBattlerAbility = gBattleScripting.battler = drainedBattler;
@@ -614,9 +614,9 @@ static bool32 HandleEndTurnPoison(struct BattleCalcValues *cv, enum BattlerId ba
     gBattleStruct->eventState.endTurnBattler++;
 
     if (IsBattlerPresent(battler) && (gBattleMons[battler].status1 & STATUS1_POISON || isToxicPoison)
-     && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, ability))
     {
-        // if (IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        // if (IsMagicGuardProtected(battler, ability))
         // {
         //     if (isToxicPoison && (gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) != STATUS1_TOXIC_TURN(7)) // not 8 turns
         //         gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
@@ -671,7 +671,7 @@ static bool32 HandleEndTurnBurn(struct BattleCalcValues *cv, enum BattlerId batt
 
         if (gBattleMons[battler].status1 & STATUS1_BURN)
         {
-            if (IsBattlerPresent(battler) && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+            if (IsBattlerPresent(battler) && !IsMagicGuardProtected(battler, ability))
             {
                 s32 burnDamage = GetNonDynamaxMaxHP(battler) / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8);
                 if (ability == ABILITY_HEATPROOF)
@@ -707,7 +707,7 @@ static bool32 HandleEndTurnFrostbite(struct BattleCalcValues *cv, enum BattlerId
 
     if (gBattleMons[battler].status1 & STATUS1_CURSE
      && IsBattlerPresent(battler)
-     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, cv->abilities[battler]))
     {
         SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / ((GetConfig(B_BURN_DAMAGE) >= GEN_7 || GetConfig(B_BURN_DAMAGE) == GEN_1) ? 16 : 8));
         BattleScriptCall(BattleScript_CurseTurnDmg);
@@ -726,7 +726,7 @@ static bool32 HandleEndTurnNightmare(struct BattleCalcValues *cv, enum BattlerId
     if ((gBattleMons[battler].volatiles.nightmare || IsAbilityOnFieldExcept(battler, ABILITY_BAD_DREAMS))
      && IsBattlerPresent(battler)
      && !IsAbilityOnSide(battler, ABILITY_LUNAR_VEIL)
-     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, cv->abilities[battler]))
     {
         if (IsAsleepOrComatose(battler, cv->abilities[battler]))
         {
@@ -751,7 +751,7 @@ static bool32 HandleEndTurnCurse(struct BattleCalcValues *cv, enum BattlerId bat
 
     if (gBattleMons[battler].volatiles.cursed
      && IsBattlerPresent(battler)
-     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, cv->abilities[battler]))
     {
         SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
         BattleScriptCall(BattleScript_CurseTurnDmgOld);
@@ -773,7 +773,7 @@ static bool32 HandleEndTurnWrap(struct BattleCalcValues *cv, enum BattlerId batt
         if (gBattleMons[battler].volatiles.wrapTurns != 0)
         {
             gBattleMons[battler].volatiles.wrapTurns--;
-            if (IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+            if (IsMagicGuardProtected(battler, cv->abilities[battler]))
                 return effect;
 
             gBattleScripting.animArg1 = gBattleMons[battler].volatiles.wrappedMove;
@@ -807,7 +807,7 @@ static bool32 HandleEndTurnSaltCure(struct BattleCalcValues *cv, enum BattlerId 
 
     if (gBattleMons[battler].volatiles.saltCure
      && IsBattlerPresent(battler)
-     && !IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, cv->abilities[battler]))
     {
         s32 saltCureDamage = 0;
         if (IS_BATTLER_ANY_TYPE(battler, TYPE_STEEL, TYPE_OCEAN))
@@ -830,7 +830,7 @@ static bool32 HandleEndTurnOctolock(struct BattleCalcValues *cv, enum BattlerId 
     gBattleStruct->eventState.endTurnBattler++;
 
     if (gBattleMons[battler].volatiles.octolock && IsBattlerAlive(battler)
-     && !IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+     && !IsMagicGuardProtected(battler, GetBattlerAbility(battler)))
     {
         gBattlerTarget = battler;
         gBattlerAttacker = gBattleMons[battler].volatiles.battlerPreventingEscape;

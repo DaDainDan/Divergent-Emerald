@@ -514,8 +514,7 @@ static enum CancelerResult CancelerParalyzed(struct BattleCalcValues *cv)
         {
             if ((gBattleMons[cv->battlerAtk].status1 == STATUS1_PRLZ_TURN(4) || gBattleMons[cv->battlerAtk].status1 == STATUS1_PRLZ_TURN(6))
             && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_INNER_FOCUS)
-            && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
-            && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_SUPERIOR)))
+            && !(B_MAGIC_GUARD == GEN_4 && IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk])))
             {
                 CancelMultiTurnMoves(gBattlerAttacker);
                 gBattlescriptCurrInstr = BattleScript_MoveUsedIsParalyzed;
@@ -547,8 +546,7 @@ static enum CancelerResult CancelerFrostbitten(struct BattleCalcValues *cv)
         {
             if ((gBattleMons[cv->battlerAtk].status1 == STATUS1_FROST_TURN(4) || gBattleMons[cv->battlerAtk].status1 == STATUS1_FROST_TURN(6))
             && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_INNER_FOCUS)
-            && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
-            && !(B_MAGIC_GUARD == GEN_4 && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_SUPERIOR)))
+            && !(B_MAGIC_GUARD == GEN_4 && IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk])))
             {
                 CancelMultiTurnMoves(gBattlerAttacker);
                 gBattlescriptCurrInstr = BattleScript_MoveUsedIsFrostbitten;
@@ -1734,8 +1732,7 @@ static enum CancelerResult CancelerPowderStatus(struct BattleCalcValues *cv)
 {
     if (TryActivatePowderStatus(cv->move))
     {
-        if (!IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD)
-         && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_SUPERIOR))
+        if (!IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
             SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 4);
 
         // This might be incorrect
@@ -3746,7 +3743,7 @@ static enum MoveEndResult MoveEndMoveHeavyRecoil(struct BattleCalcValues *cv)
          && !(gFieldStatuses & STATUS_FIELD_STATIC_ROOM)
          && CompareStat(cv->battlerAtk, stat, (DEFAULT_STAT_STAGE - 1), CMP_LESS_THAN, cv->abilities[cv->battlerAtk])
          && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_STAMINA)
-         && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
+         && !IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
         {
             s32 recoil = (GetNonDynamaxMaxHP(cv->battlerAtk) + 1) / 4; // Half of Max HP Rounded UP
             SetPassiveDamageAmount(cv->battlerAtk, recoil);
@@ -3760,8 +3757,7 @@ static enum MoveEndResult MoveEndMoveHeavyRecoil(struct BattleCalcValues *cv)
     case EFFECT_MAX_HP_50_RECOIL:
         if (IsBattlerAlive(cv->battlerAtk)
          && !gSpecialStatuses[cv->battlerAtk].mindBlownRecoil
-         && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD)
-         && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_SUPERIOR))
+         && !IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
         {
             s32 recoil = (GetNonDynamaxMaxHP(cv->battlerAtk) + 1) / 2; // Half of Max HP Rounded UP
             SetPassiveDamageAmount(cv->battlerAtk, recoil);
@@ -4085,7 +4081,7 @@ static bool32 ShouldApplyProtectLikeEffects(enum BattlerId battlerDef, struct Ba
     switch (method)
     {
     case PROTECT_SPIKY_SHIELD:
-        if (!IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
+        if (!IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk]))
         {
             SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 6);
             PREPARE_MOVE_BUFFER(gBattleTextBuff1, MOVE_SPIKY_SHIELD);
@@ -5195,8 +5191,7 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
     case EFFECT_CHLOROBLAST:
         if (IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES) && IsBattlerAlive(cv->battlerAtk))
         {
-            if (IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD)
-             || IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_SUPERIOR)
+            if (IsMagicGuardProtected(cv->battlerAtk, cv->abilities[cv->battlerAtk])
              || (IsHeadMove(cv->move) && IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_ROCK_HEAD))
              || CanBattlerAvoidContactEffects(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->holdEffects[cv->battlerAtk], cv->move))
                 break;
