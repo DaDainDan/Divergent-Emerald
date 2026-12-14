@@ -139,7 +139,7 @@ SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting_1:
 # 65 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
 	fadescreen FADE_TO_BLACK
 # 66 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 # 67 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting_5
@@ -161,7 +161,7 @@ SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting_10:
 # 79 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
 	special SavePlayerParty
 # 80 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
-	special ReducePlayerPartyToSelectedMons
+	reduceplayerpartytoselectedmons
 # 81 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"
 	msgbox SootopolisCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch, MSGBOX_DEFAULT
 # 82 "data/maps/SootopolisCity_MysteryEventsHouse_1F/scripts.pory"

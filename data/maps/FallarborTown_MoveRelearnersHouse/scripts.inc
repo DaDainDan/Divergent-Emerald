@@ -78,7 +78,7 @@ FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
 # 40 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	waitstate
 # 41 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon_2
 FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon_1:
 # 44 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"

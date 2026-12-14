@@ -7,7 +7,7 @@ script SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother {
     setvar(VAR_0x8009, SPECIES_SEEDOT)
     chooseboxmon(SELECT_PC_MON_TRADE)
     waitstate
-    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+    if (var(VAR_0x8004) == PARTY_SLOT_CANCEL) {
         msgbox(SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigSeedot, MSGBOX_DEFAULT)
     	release_end
     }
@@ -37,7 +37,7 @@ script SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother {
     setvar(VAR_0x8009, SPECIES_LOTAD)
     chooseboxmon(SELECT_PC_MON_TRADE)
     waitstate
-    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+    if (var(VAR_0x8004) == PARTY_SLOT_CANCEL) {
         msgbox(SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigLotad, MSGBOX_DEFAULT)
     	release_end
     }

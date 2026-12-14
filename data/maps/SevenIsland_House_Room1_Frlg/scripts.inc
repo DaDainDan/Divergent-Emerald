@@ -141,7 +141,7 @@ SevenIsland_House_Room1_EventScript_TrainerVisiting_1:
 # 68 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
 	fadescreen FADE_TO_BLACK
 # 69 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 # 70 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq SevenIsland_House_Room1_EventScript_TrainerVisiting_5
@@ -163,7 +163,7 @@ SevenIsland_House_Room1_EventScript_TrainerVisiting_10:
 # 82 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
 	special SavePlayerParty
 # 83 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
-	special ReducePlayerPartyToSelectedMons
+	reduceplayerpartytoselectedmons
 # 84 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"
 	msgbox SevenIsland_House_Room1_Text_DontHoldAnythingBack
 # 85 "data/maps/SevenIsland_House_Room1_Frlg/scripts.pory"

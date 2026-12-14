@@ -89,7 +89,7 @@ TEST("(Randomizer) Similar BST 1-to-1 swaps stay within 10% of the original's BS
         enum Species result = RandomizeRoute102Land(species, 0);
         // Picked forms are compared by the species they were picked for
         if (!IsSpeciesPermitted(result))
-            result = GET_BASE_SPECIES_ID(result);
+            result = GetBaseSpecies(result);
         u32 originalBst = GetOriginalBaseStatTotal(species);
         u32 resultBst = GetOriginalBaseStatTotal(result);
         EXPECT_LT(max(originalBst, resultBst) * 10, min(originalBst, resultBst) * 11);

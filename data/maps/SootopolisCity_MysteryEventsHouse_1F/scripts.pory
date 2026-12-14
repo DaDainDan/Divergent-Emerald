@@ -63,7 +63,7 @@ script SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting {
     }
     msgbox(SootopolisCity_MysteryEventsHouse_1F_Text_KeepItTo3On3, MSGBOX_DEFAULT)
     fadescreen(FADE_TO_BLACK)
-    special(ChooseHalfPartyForBattle)
+    choosepartyforbattle(3)
     if (var(VAR_RESULT) == 0) {
         goto(SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle)
     }
@@ -77,7 +77,7 @@ script SootopolisCity_MysteryEventsHouse_1F_EventScript_TrainerVisiting {
         goto(SootopolisCity_MysteryEventsHouse_1F_EventScript_DeclineBattle)
     }
     special(SavePlayerParty)
-    special(ReducePlayerPartyToSelectedMons)
+    reduceplayerpartytoselectedmons
     msgbox(SootopolisCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch, MSGBOX_DEFAULT)
     closemessage
 	switch (var(VAR_FACING)) {

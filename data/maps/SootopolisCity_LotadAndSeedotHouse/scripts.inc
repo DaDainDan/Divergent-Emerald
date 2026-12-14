@@ -16,7 +16,7 @@ SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother::
 # 9 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
 	waitstate
 # 10 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq SootopolisCity_LotadAndSeedotHouse_EventScript_SeedotBrother_2
 # 14 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
 	special CompareSeedotSize
@@ -83,7 +83,7 @@ SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother::
 # 39 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
 	waitstate
 # 40 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq SootopolisCity_LotadAndSeedotHouse_EventScript_LotadBrother_2
 # 44 "data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.pory"
 	special CompareLotadSize

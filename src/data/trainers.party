@@ -5135,6 +5135,7 @@ Level: 32
 Name: MYLES
 Class: Pkmn Breeder
 Pic: Pokemon Breeder M
+Multi Party: Half
 
 Makuhita
 Level: 25
@@ -5158,6 +5159,7 @@ Level: 25
 Name: PAT
 Class: Pkmn Breeder
 Pic: Pokemon Breeder F
+Multi Party: Half
 
 Poochyena
 Level: 25

@@ -351,11 +351,11 @@ static enum Species GetRandomizableSpecies(enum Species species)
 {
     enum Species baseSpecies;
 
-    // Skip disabled species, GET_BASE_SPECIES_ID asserts on them
+    // Skip disabled species, GetBaseSpecies asserts on them
     if (IsSpeciesPermitted(species) || gSpeciesInfo[species].baseHP == 0)
         return species;
 
-    baseSpecies = GET_BASE_SPECIES_ID(species);
+    baseSpecies = GetBaseSpecies(species);
     return IsSpeciesPermitted(baseSpecies) ? baseSpecies : species;
 }
 
@@ -1077,7 +1077,7 @@ static enum Type GetSwappedType(struct TypeSwap *swap, enum Type originalType)
 
 bool32 IsTypeRandomizerBanned(enum Species species)
 {
-    enum Species baseSpecies = GET_BASE_SPECIES_ID(species);
+    enum Species baseSpecies = GetBaseSpecies(species);
 
     for (u32 i = 0; i < ARRAY_COUNT(sTypeRandomizerExcludedSpecies); i++)
     {
@@ -1129,7 +1129,7 @@ static void SetFormTypes(struct TypeSwap *swap, enum Species form, bool32 follow
 static void SetFamilyTypes(struct TypeSwap *swap, enum Species species, bool32 followEvolutions)
 {
     const u16 *forms;
-    enum Species baseSpecies = GET_BASE_SPECIES_ID(species);
+    enum Species baseSpecies = GetBaseSpecies(species);
 
     if (IsSpeciesEnabled(baseSpecies))
     {
@@ -1184,7 +1184,7 @@ static void BuildRandomizedTypeTable(void)
 
             if (sRandomizedTypes.types[species][0] != TYPE_NOT_SET)
                 continue;
-            baseSpecies = GET_BASE_SPECIES_ID(species);
+            baseSpecies = GetBaseSpecies(species);
             if (pass == 0 && (baseSpecies != species || HasPreEvolution(hasPreEvolution, species)))
                 continue;
 
@@ -1235,7 +1235,7 @@ static enum Species GetSharedStatsSpecies(enum Species species)
 
     if (!IsSpeciesEnabled(species))
         return species;
-    baseSpecies = GET_BASE_SPECIES_ID(species);
+    baseSpecies = GetBaseSpecies(species);
     if (baseSpecies != species && IsSpeciesEnabled(baseSpecies) && HasSameOriginalBaseStats(species, baseSpecies))
         return baseSpecies;
     return species;

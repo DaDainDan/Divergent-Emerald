@@ -21,7 +21,7 @@ static bool32 HasEvolutions(enum Species species)
 static u32 GetEvolutionStage(enum Species form)
 {
     u32 stage = 0;
-    enum Species preEvolution, species = GET_BASE_SPECIES_ID(form);
+    enum Species preEvolution, species = GetBaseSpecies(form);
 
     if (IsSpeciesLegendaryAny(species))
         return STAGE_LEGENDARY;
@@ -30,7 +30,7 @@ static u32 GetEvolutionStage(enum Species form)
     {
         if (preEvolution != SPECIES_CLEFFA && preEvolution != SPECIES_IGGLYBUFF && preEvolution != SPECIES_BUDEW)
             stage++;
-        species = GET_BASE_SPECIES_ID(preEvolution);
+        species = GetBaseSpecies(preEvolution);
     }
     // Uses the form's own evolutions (e.g., Partner Eevee doesn't evolve)
     if (stage == 0 && !HasEvolutions(form))
@@ -59,7 +59,7 @@ TEST("(Randomizer) Evolution species mode keeps a species' evolution stage")
     {
         enum Species result = RandomizeMon(RANDOMIZER_REASON_WILD_ENCOUNTER, MON_EVOLUTION, seed, species);
         // Forms with no evolutions or pre-evolutions count as not evolving (e.g., totems, test config only)
-        if (GET_BASE_SPECIES_ID(result) != result && GetSpeciesPreEvolution(result) == SPECIES_NONE && !HasEvolutions(result))
+        if (GetBaseSpecies(result) != result &&GetSpeciesPreEvolution(result) == SPECIES_NONE && !HasEvolutions(result))
             continue;
         EXPECT_EQ(GetEvolutionStage(result), stage);
     }

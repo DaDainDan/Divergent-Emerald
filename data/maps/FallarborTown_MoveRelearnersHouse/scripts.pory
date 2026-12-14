@@ -38,7 +38,7 @@ script FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon {
     setmoverelearnerstate(MOVE_RELEARNER_LEVEL_UP_MOVES) // Specifically supposed to teach level up moves
     chooseboxmon(SELECT_PC_MON_MOVE_RELEARNER)
     waitstate
-    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+    if (var(VAR_0x8004) == PARTY_SLOT_CANCEL) {
         goto(FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale)
     }
     special(IsSelectedMonEgg)

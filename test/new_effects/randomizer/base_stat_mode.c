@@ -16,7 +16,7 @@ static void SetBaseStatRandomizer(enum RandomizerBaseStatMode mode)
 
 static bool32 IsStatDifferentForm(enum Species species)
 {
-    enum Species baseSpecies = GET_BASE_SPECIES_ID(species);
+    enum Species baseSpecies = GetBaseSpecies(species);
     return baseSpecies != species && IsSpeciesEnabled(baseSpecies) && !HasSameOriginalBaseStats(species, baseSpecies);
 }
 
@@ -109,7 +109,7 @@ TEST("(Randomizer) Forms with the same stats as their base copy the base's sprea
     {
         if (!IsSpeciesEnabled(species))
             continue;
-        enum Species baseSpecies = GET_BASE_SPECIES_ID(species);
+        enum Species baseSpecies = GetBaseSpecies(species);
         if (baseSpecies == species || !IsSpeciesEnabled(baseSpecies) || IsStatDifferentForm(species))
             continue;
         for (u32 stat = 0; stat < NUM_STATS; stat++)

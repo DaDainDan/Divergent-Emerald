@@ -249,22 +249,20 @@ VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge::
 # 138 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setvar VAR_0x8004, 1
 # 139 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
-	setvar VAR_0x8005, FRONTIER_PARTY_SIZE
+	choosepartyforbattlefrontier FRONTIER_PARTY_SIZE
 # 140 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
-	special ChoosePartyForBattleFrontier
-# 141 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_5
 VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_4:
-# 144 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 143 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_SaveBeforeChallenge, MSGBOX_YESNO
-# 145 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 144 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	switch VAR_RESULT
-# 146 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 145 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case YES, VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_13
-# 147 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 146 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case NO, VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_14
-# 148 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 147 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case MULTI_B_PRESSED, VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_14
 VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_11:
 	end
@@ -280,7 +278,7 @@ VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_7:
 	release_end
 
 VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_5:
-# 142 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 141 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	goto VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_4
 
@@ -295,283 +293,283 @@ VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_10:
 	goto VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_7
 
 VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_13:
-# 146 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 145 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge
 	goto VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_11
 
 VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_14:
-# 149 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 148 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	goto VerdanturfTown_BattleTentLobby_EventScript_TryEnterChallenge_11
 
 
 VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge::
-# 155 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 154 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 0
-# 156 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 155 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
-# 157 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 156 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	verdanturftent_init
-# 158 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 157 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
-# 159 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 158 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
-# 160 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 159 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	special LoadPlayerParty
-# 161 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 160 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	closemessage
-# 162 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 161 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	delay 2
-# 163 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 162 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	call Common_EventScript_SaveGame
-# 164 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 163 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-# 165 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 164 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge_2
 VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge_1:
-# 169 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 168 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge
 	end
 
 VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge_2:
-# 166 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 165 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
-# 167 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 166 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge
 	goto VerdanturfTown_BattleTentLobby_EventScript_SaveBeforeChallenge_1
 
 
 VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge::
-# 174 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 173 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	special SavePlayerParty
-# 175 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 174 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	frontier_setpartyorder FRONTIER_PARTY_SIZE
-# 176 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 175 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_NowFollowMe, MSGBOX_DEFAULT
-# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 176 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	closemessage
-# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	applymovement LOCALID_VERDANTURF_TENT_ATTENDANT, VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
-# 179 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	applymovement LOCALID_PLAYER, VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
+# 179 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+	waitmovement 0
 # 180 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
-	waitmovement 0
-# 181 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	opendoor 6, 1
+# 181 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+	waitdooranim
 # 182 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
-	waitdooranim
-# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	applymovement LOCALID_VERDANTURF_TENT_ATTENDANT, VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_1
-# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	applymovement LOCALID_PLAYER, VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_2
-# 185 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	waitmovement 0
-# 186 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 185 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	closedoor 6, 1
-# 187 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 186 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	waitdooranim
-# 188 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 187 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	warp MAP_VERDANTURF_TOWN_BATTLE_TENT_CORRIDOR, 2, 7
-# 189 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 188 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 0
-# 190 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 189 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	waitstate
 	end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge::
-# 195 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 194 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	special LoadPlayerParty
-# 196 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 195 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge
 	end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_CancelChallenge::
-# 201 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 200 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_ReturnFortified, MSGBOX_DEFAULT
 	release_end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_AttractGiver::
-# 206 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 205 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	lock_faceplayer
-# 207 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 206 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto_if_set FLAG_RECEIVED_TM_ATTRACT, VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_2
-# 211 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 210 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep, MSGBOX_DEFAULT
 	giveitem ITEM_TM_ATTRACT
 # 0 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_5
 VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_4:
-# 215 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 214 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setflag FLAG_RECEIVED_TM_ATTRACT
-# 216 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 215 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_AttractionMutual, MSGBOX_DEFAULT
 	release_end
 
 VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_2:
-# 208 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 207 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_AttractionMutual, MSGBOX_DEFAULT
 	release_end
 
 VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_5:
-# 213 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 212 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto Common_EventScript_ShowBagIsFull
 	goto VerdanturfTown_BattleTentLobby_EventScript_AttractGiver_4
 
 
 VerdanturfTown_BattleTentLobby_EventScript_Boy1::
-# 221 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 220 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves, MSGBOX_NPC
 	end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_Boy2::
-# 226 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 225 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	lock
-# 227 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 226 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_MonsReluctantToUseDislikedMoves, MSGBOX_DEFAULT
 	release_end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_Scott::
-# 232 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 231 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	lock_faceplayer
-# 233 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 232 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto_if_set FLAG_MET_SCOTT_IN_VERDANTURF, VerdanturfTown_BattleTentLobby_EventScript_Scott_2
-# 237 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 236 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers, MSGBOX_DEFAULT
-# 238 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 237 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	addvar VAR_SCOTT_STATE, 1
-# 239 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 238 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setflag FLAG_MET_SCOTT_IN_VERDANTURF
 	release_end
 
 VerdanturfTown_BattleTentLobby_EventScript_Scott_2:
-# 234 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 233 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_ScottVisitRegularly, MSGBOX_DEFAULT
 	release_end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_LittleBoy::
-# 244 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 243 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	lock
-# 245 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 244 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry, MSGBOX_DEFAULT
 	release_end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_RulesBoard::
-# 250 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 249 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	lockall
-# 251 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 250 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox VerdanturfTown_BattleTentLobby_Text_RulesAreListed, MSGBOX_DEFAULT
-# 252 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 251 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	end
 
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard::
-# 257 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 256 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	message BattleFrontier_BattlePalaceLobby_Text_ReadWhichHeading
-# 258 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 257 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	waitmessage
-# 259 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 258 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	setvar VAR_0x8004, SCROLL_MULTI_BATTLE_TENT_RULES
-# 260 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 259 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	special ShowScrollableMultichoice
-# 261 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 260 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	switch VAR_RESULT
-# 262 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 261 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 0, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_3
-# 263 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 262 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 1, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_4
-# 264 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 263 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 2, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_5
-# 265 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 264 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 3, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_6
-# 266 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 265 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 4, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_7
-# 267 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 266 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 5, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_8
-# 268 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 267 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case 6, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_9
-# 269 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 268 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	case MULTI_B_PRESSED, VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_9
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1:
-# 273 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 272 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard
 	end
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_3:
-# 262 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 261 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleTentLobby_Text_ExplainLevelRules, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_4:
-# 263 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 262 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_5:
-# 264 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 263 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_6:
-# 265 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 264 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_7:
-# 266 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 265 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesUnderpowered, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_8:
-# 267 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 266 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesWhenInDanger, MSGBOX_DEFAULT
 	goto VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 VerdanturfTown_BattleTentLobby_EventScript_ReadRulesBoard_9:
-# 270 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 269 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	releaseall
 	end
 
 
-# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0:
-# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 178 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 177 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
 	step_end
 
-# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_1:
-# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	set_invisible
 	step_end
 
-# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 VerdanturfTown_BattleTentLobby_EventScript_EnterChallenge_Movement_2:
-# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 184 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 183 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	set_invisible
 	step_end
 
 VerdanturfTown_BattleTentLobby_Text_MonsReluctantToUseDislikedMoves::
-# 277 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 276 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "If it doesn't like a certain move,\n"
 	.string "a POKéMON will be reluctant to use it.\p"
 	.string "It doesn't matter how strong it is,\n"
@@ -584,7 +582,7 @@ VerdanturfTown_BattleTentLobby_Text_MonsReluctantToUseDislikedMoves::
 	.string "using a disliked move against its will.$"
 
 VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry::
-# 293 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 292 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "My big sister is gentle usually.\n"
 	.string "But when she gets angry,\l"
 	.string "she's really, really scary!\p"
@@ -592,7 +590,7 @@ VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry::
 	.string "if it gets angry!$"
 
 VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep::
-# 302 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 301 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "My feelings toward my POKéMON…\n"
 	.string "The attraction runs deep…\p"
 	.string "Oh, hi, you didn't see that, did you?\n"
@@ -601,14 +599,14 @@ VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep::
 	.string "your POKéMON?$"
 
 VerdanturfTown_BattleTentLobby_Text_AttractionMutual::
-# 313 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 312 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "My feelings toward my POKéMON…\n"
 	.string "I'm sure the attraction is mutual!\p"
 	.string "They battle exactly the way I want\n"
 	.string "them to!$"
 
 VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves::
-# 321 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 320 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "What kind of moves have you taught\n"
 	.string "your POKéMON?\p"
 	.string "I think you would give yourself\n"
@@ -616,7 +614,7 @@ VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves::
 	.string "heal or protect themselves.$"
 
 VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers::
-# 330 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 329 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "{SPEAKER NAME_SCOTT}Hey there, {PLAYER}{KUN}!\n"
 	.string "I thought I might see you here.\p"
 	.string "A BATTLE TENT's a place where\n"
@@ -627,7 +625,7 @@ VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers::
 	.string "the best you can!$"
 
 VerdanturfTown_BattleTentLobby_Text_ScottVisitRegularly::
-# 344 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
+# 343 "data/maps/VerdanturfTown_BattleTentLobby/scripts.pory"
 	.string "{SPEAKER NAME_SCOTT}I visit here regularly in hopes\n"
 	.string "of seeing tough TRAINERS in action\l"
 	.string "in whatever the situation.$"

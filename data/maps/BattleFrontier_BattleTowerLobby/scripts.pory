@@ -188,8 +188,7 @@ script BattleFrontier_BattleTowerLobby_EventScript_TryEnterSinglesChallenge {
     callnative(RemoveFollowingPokemon)
     frontier_get(FRONTIER_DATA_LVL_MODE)
     copyvar(VAR_0x8004, VAR_RESULT)
-    setvar(VAR_0x8005, FRONTIER_PARTY_SIZE)
-    special(ChoosePartyForBattleFrontier)
+    choosepartyforbattlefrontier(FRONTIER_PARTY_SIZE)
     if (var(VAR_RESULT) != 0) {
         msgbox(BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO)
 		if (var(VAR_RESULT) == YES) {
@@ -258,8 +257,7 @@ script BattleFrontier_BattleTowerLobby_EventScript_TryEnterDoublesChallenge {
     callnative(RemoveFollowingPokemon)
     frontier_get(FRONTIER_DATA_LVL_MODE)
     copyvar(VAR_0x8004, VAR_RESULT)
-    setvar(VAR_0x8005, FRONTIER_DOUBLES_PARTY_SIZE)
-    special(ChoosePartyForBattleFrontier)
+    choosepartyforbattlefrontier(FRONTIER_DOUBLES_PARTY_SIZE)
     if (var(VAR_RESULT) != 0) {
         msgbox(BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO)
 		if (var(VAR_RESULT) == YES) {
@@ -329,8 +327,7 @@ script BattleFrontier_BattleTowerLobby_EventScript_TryEnterMultisChallenge {
     callnative(RemoveFollowingPokemon)
     frontier_get(FRONTIER_DATA_LVL_MODE)
     copyvar(VAR_0x8004, VAR_RESULT)
-    setvar(VAR_0x8005, FRONTIER_MULTI_PARTY_SIZE)
-    special(ChoosePartyForBattleFrontier)
+    choosepartyforbattlefrontier(FRONTIER_MULTI_PARTY_SIZE)
     if (var(VAR_RESULT) != 0) {
         msgbox(BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO)
 		if (var(VAR_RESULT) == YES) {
@@ -399,8 +396,7 @@ script BattleFrontier_BattleTowerLobby_EventScript_TryEnterLinkMultisChallenge {
     callnative(RemoveFollowingPokemon)
     frontier_get(FRONTIER_DATA_LVL_MODE)
     copyvar(VAR_0x8004, VAR_RESULT)
-    setvar(VAR_0x8005, FRONTIER_MULTI_PARTY_SIZE)
-    special(ChoosePartyForBattleFrontier)
+    choosepartyforbattlefrontier(FRONTIER_MULTI_PARTY_SIZE)
     if (var(VAR_RESULT) != 0) {
         msgbox(BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering, MSGBOX_YESNO)
 		if (var(VAR_RESULT) == YES) {

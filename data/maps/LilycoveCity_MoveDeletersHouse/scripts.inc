@@ -41,7 +41,7 @@ LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget::
 # 19 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	waitstate
 # 20 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget_2
 LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget_1:
 # 23 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"

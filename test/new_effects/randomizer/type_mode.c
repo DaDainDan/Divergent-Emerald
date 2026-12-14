@@ -102,7 +102,7 @@ TEST("(Randomizer) Forms share their species' type swap")
     {
         if (!IsRandomizable(species))
             continue;
-        enum Species baseSpecies = GET_BASE_SPECIES_ID(species);
+        enum Species baseSpecies = GetBaseSpecies(species);
         if (species == baseSpecies || !IsRandomizable(baseSpecies))
             continue;
         EXPECT(ShareTypeSwap(baseSpecies, species));

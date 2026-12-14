@@ -1,8 +1,11 @@
 mapscripts FuchsiaCity_SafariZone_Entrance_Frlg_MapScripts {
     MAP_SCRIPT_ON_FRAME_TABLE [
-		VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 1: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn
-    	VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 2: FuchsiaCity_SafariZone_Entrance_EventScript_ExitEarly
-    	VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 3: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWalkIn
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_MANUAL_EXIT: FuchsiaCity_SafariZone_Entrance_EventScript_ExitEarly
+    	VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn
+    	VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_STEPS: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn
+    	VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS_MID_BATTLE: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWalkIn
+    	VAR_SAFARI_WARP_STATE, SAFARI_WARP_RETIRING: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn
+    	VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT: FuchsiaCity_SafariZone_Entrance_EventScript_ExitWarpIn
     ]
 }
 
@@ -41,6 +44,7 @@ script FuchsiaCity_SafariZone_Entrance_EventScript_ExitEarly {
 		end
     }
     msgbox(FuchsiaCity_SafariZone_Entrance_Text_PleaseReturnSafariBalls)
+    safari_exitnowarp
     goto(FuchsiaCity_SafariZone_Entrance_EventScript_ExitEnd)
 	end
 }
@@ -49,8 +53,7 @@ script FuchsiaCity_SafariZone_Entrance_EventScript_ExitEnd {
 	closemessage
     applymovement(LOCALID_PLAYER, moves(walk_down * 2))
     waitmovement(0)
-    special(ExitSafariMode)
-    setvar(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 0)
+    setvar(VAR_SAFARI_WARP_STATE, 0)
     releaseall
     end
 }
@@ -118,8 +121,7 @@ script FuchsiaCity_SafariZone_Entrance_EventScript_TryEnterSafariZone {
 		case 2: applymovement(LOCALID_PLAYER, moves(walk_up,  walk_right,  walk_up))
 	}
 	waitmovement(0)
-    special(EnterSafariMode)
-    setvar(VAR_MAP_SCENE_FUCHSIA_CITY_SAFARI_ZONE_ENTRANCE, 2)
+    safari_enter(SAFARI_EVENT_KANTO)
     warp(MAP_SAFARI_ZONE_CENTER, 255, 26, 30)
     waitstate
     end

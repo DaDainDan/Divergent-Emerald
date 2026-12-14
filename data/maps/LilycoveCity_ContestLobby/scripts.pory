@@ -542,7 +542,7 @@ script LilycoveCity_ContestLobby_EventScript_CancelLinkContest {
 script LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon {
     msgbox(LilycoveCity_ContestLobby_Text_EnterWhichPokemon3, MSGBOX_DEFAULT)
     setvar(VAR_CONTEST_RANK, 0)
-    if (choosecontestmon == PARTY_NOTHING_CHOSEN) {
+    if (choosecontestmon == PARTY_SLOT_CANCEL) {
         goto(LilycoveCity_ContestLobby_EventScript_CancelLinkContest)
     }
     special(TryEnterContestMon)

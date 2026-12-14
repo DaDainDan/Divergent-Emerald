@@ -1,14 +1,20 @@
 mapscripts Route121_SafariZoneEntrance_MapScripts {
     MAP_SCRIPT_ON_FRAME_TABLE [
-		VAR_SAFARI_ZONE_STATE, 1 {
-			lockall
-			applymovement(LOCALID_PLAYER, moves(walk_up,  walk_right * 7))
-			waitmovement(0)
-			setvar(VAR_SAFARI_ZONE_STATE, 0)
-			releaseall
-			end
-		}
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_STEPS: Route121_SafariZoneEntrance_EventScript_ExitSafariZone
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS: Route121_SafariZoneEntrance_EventScript_ExitSafariZone
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_NO_BALLS_MID_BATTLE: Route121_SafariZoneEntrance_EventScript_ExitSafariZone
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_RETIRING: Route121_SafariZoneEntrance_EventScript_ExitSafariZone
+		VAR_SAFARI_WARP_STATE, SAFARI_WARP_WHITEOUT: Route121_SafariZoneEntrance_EventScript_ExitSafariZone
     ]
+}
+
+script Route121_SafariZoneEntrance_EventScript_ExitSafariZone {
+	lockall
+	applymovement(LOCALID_PLAYER, moves(walk_up,  walk_right * 7))
+	waitmovement(0)
+	setvar(VAR_SAFARI_WARP_STATE, 0)
+	releaseall
+	end
 }
 
 script Route121_SafariZoneEntrance_EventScript_WelcomeAttendant {
@@ -67,8 +73,7 @@ script Route121_SafariZoneEntrance_EventScript_TryEnterSafariZone {
     hidemoneybox
     applymovement(LOCALID_PLAYER, moves(walk_left * 6,  walk_down,  delay_16))
     waitmovement(0)
-    special(EnterSafariMode)
-    setvar(VAR_SAFARI_ZONE_STATE, 2)
+    safari_enter(SAFARI_EVENT_HOENN)
     clearflag(FLAG_GOOD_LUCK_SAFARI_ZONE)
     warp(MAP_SAFARI_ZONE_SOUTH, 32, 33)
     waitstate

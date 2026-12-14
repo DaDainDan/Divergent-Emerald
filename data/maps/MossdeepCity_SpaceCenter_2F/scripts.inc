@@ -323,7 +323,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle::
 # 176 "data/maps/MossdeepCity_SpaceCenter_2F/scripts.pory"
 	fadescreen FADE_TO_BLACK
 # 177 "data/maps/MossdeepCity_SpaceCenter_2F/scripts.pory"
-	special ChooseHalfPartyForBattle
+	choosepartyforbattle 3
 # 178 "data/maps/MossdeepCity_SpaceCenter_2F/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_ne MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle_2

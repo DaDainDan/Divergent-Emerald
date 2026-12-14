@@ -15,7 +15,7 @@ script BattleFrontier_Lounge1_EventScript_Breeder {
 script BattleFrontier_Lounge1_EventScript_ChooseMonToShowBreeder {
     chooseboxmon
     waitstate
-    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+    if (var(VAR_0x8004) == PARTY_SLOT_CANCEL) {
         msgbox(BattleFrontier_Lounge1_Text_NoTimeForMyAdvice, MSGBOX_DEFAULT)
     	release_end
     } else {

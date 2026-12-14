@@ -23,7 +23,7 @@ SlateportCity_NameRatersHouse_EventScript_NameRater_2:
 # 9 "data/maps/SlateportCity_NameRatersHouse/scripts.pory"
 	waitstate
 # 10 "data/maps/SlateportCity_NameRatersHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_ne SlateportCity_NameRatersHouse_EventScript_NameRater_4
 	goto SlateportCity_NameRatersHouse_EventScript_NameRater_1
 

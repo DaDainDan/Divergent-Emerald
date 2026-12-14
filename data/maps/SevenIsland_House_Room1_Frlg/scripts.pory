@@ -66,7 +66,7 @@ script SevenIsland_House_Room1_EventScript_TrainerVisiting {
     }
     msgbox(SevenIsland_House_Room1_Text_LimitThreeMonsPerSide)
     fadescreen(FADE_TO_BLACK)
-    special(ChooseHalfPartyForBattle)
+    choosepartyforbattle(3)
     if (var(VAR_RESULT) == 0) {
         goto(SevenIsland_House_Room1_EventScript_DeclineBattle)
     }
@@ -80,7 +80,7 @@ script SevenIsland_House_Room1_EventScript_TrainerVisiting {
         goto(SevenIsland_House_Room1_EventScript_DeclineBattle)
     }
     special(SavePlayerParty)
-    special(ReducePlayerPartyToSelectedMons)
+    reduceplayerpartytoselectedmons
     msgbox(SevenIsland_House_Room1_Text_DontHoldAnythingBack)
     closemessage
 	switch (var(VAR_FACING)) {

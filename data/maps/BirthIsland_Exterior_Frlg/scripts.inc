@@ -13,9 +13,9 @@ BirthIsland_Exterior_Frlg_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 # 4 "data/maps/BirthIsland_Exterior_Frlg/scripts.pory"
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_DEOXYS_N
 # 5 "data/maps/BirthIsland_Exterior_Frlg/scripts.pory"
-	setvar VAR_DEOXYS_INTERACTION_STEP_COUNTER, 0
+	setvar VAR_DEOXYS_ROCK_STEP_COUNT, 0
 # 6 "data/maps/BirthIsland_Exterior_Frlg/scripts.pory"
-	setvar VAR_DEOXYS_INTERACTION_NUM, 0
+	setvar VAR_DEOXYS_ROCK_LEVEL, 0
 # 7 "data/maps/BirthIsland_Exterior_Frlg/scripts.pory"
 	goto_if_set FLAG_FOUGHT_DEOXYS, BirthIsland_Exterior_Frlg_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 # 11 "data/maps/BirthIsland_Exterior_Frlg/scripts.pory"

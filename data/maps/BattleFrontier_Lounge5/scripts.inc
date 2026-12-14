@@ -18,7 +18,7 @@ BattleFrontier_Lounge5_EventScript_NatureGirl_1:
 # 11 "data/maps/BattleFrontier_Lounge5/scripts.pory"
 	lock_faceplayer
 # 12 "data/maps/BattleFrontier_Lounge5/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq BattleFrontier_Lounge5_EventScript_NatureGirl_5
 BattleFrontier_Lounge5_EventScript_NatureGirl_4:
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies

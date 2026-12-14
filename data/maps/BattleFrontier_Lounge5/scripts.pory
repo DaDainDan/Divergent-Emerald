@@ -9,7 +9,7 @@ script BattleFrontier_Lounge5_EventScript_NatureGirl {
     chooseboxmon
     waitstate
     lock_faceplayer
-    if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+    if (var(VAR_0x8004) == PARTY_SLOT_CANCEL) {
         goto(BattleFrontier_Lounge5_EventScript_NatureGirlNoneShown)
     }
     if (specialvar(VAR_RESULT, ScriptGetPartyMonSpecies) == SPECIES_EGG) {

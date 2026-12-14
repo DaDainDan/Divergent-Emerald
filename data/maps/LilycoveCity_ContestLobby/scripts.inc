@@ -1066,7 +1066,7 @@ LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon::
 	setvar VAR_CONTEST_RANK, 0
 	choosecontestmon
 # 0 "data/maps/LilycoveCity_ContestLobby/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon_2
 LilycoveCity_ContestLobby_EventScript_ChooseLinkContestMon_1:
 # 548 "data/maps/LilycoveCity_ContestLobby/scripts.pory"

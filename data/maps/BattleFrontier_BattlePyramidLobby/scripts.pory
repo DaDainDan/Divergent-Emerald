@@ -137,8 +137,7 @@ script BattleFrontier_BattlePyramidLobby_EventScript_TryEnterChallenge {
     callnative(RemoveFollowingPokemon)
     frontier_get(FRONTIER_DATA_LVL_MODE)
     copyvar(VAR_0x8004, VAR_RESULT)
-    setvar(VAR_0x8005, FRONTIER_PARTY_SIZE)
-    special(ChoosePartyForBattleFrontier)
+    choosepartyforbattlefrontier(FRONTIER_PARTY_SIZE)
     if (var(VAR_RESULT) != 0) {
         msgbox(BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge, MSGBOX_YESNO)
 		if (var(VAR_RESULT) == YES) {

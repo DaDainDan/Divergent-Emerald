@@ -42,3 +42,35 @@ SINGLE_BATTLE_TEST("PROMISE: Curse deals 1/8th damage (Gen1-6) or 1/16th (Gen7+)
         EXPECT_EQ(curseDamage, opponent->maxHP / value);
     }
 }
+
+SINGLE_BATTLE_TEST("Psycho Shift transfers Curse to the target")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_CURSE); }
+        OPPONENT(SPECIES_GEODUDE) { Ability(ABILITY_STURDY); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PSYCHO_SHIFT); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHO_SHIFT, player);
+        MESSAGE("The opposing Geodude was cursed!");
+    } THEN {
+        EXPECT(opponent->status1 & STATUS1_CURSE);
+        EXPECT_EQ(player->status1, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Psycho Shift fails to transfer Curse to a Fairy type")
+{
+    GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_CLEFAIRY, 0) == TYPE_FAIRY);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_CURSE); }
+        OPPONENT(SPECIES_CLEFAIRY);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PSYCHO_SHIFT); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHO_SHIFT, player);
+    } THEN {
+        EXPECT_EQ(opponent->status1, 0);
+        EXPECT(player->status1 & STATUS1_CURSE);
+    }
+}

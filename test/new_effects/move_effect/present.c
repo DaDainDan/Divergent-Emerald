@@ -116,6 +116,23 @@ SINGLE_BATTLE_TEST("Present lowers all of a foe's stats by 1 stage instead of de
     }
 }
 
+SINGLE_BATTLE_TEST("Present does not heal a damaged foe on its gift roll")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { HP(50); MaxHP(200); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_PRESENT, WITH_RNG(RNG_PRESENT, 255)); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PRESENT, player);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        NOT HP_BAR(opponent);
+    } THEN {
+        EXPECT_EQ(opponent->hp, 50);
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 1);
+    }
+}
+
 DOUBLE_BATTLE_TEST("Present raises all of an ally's stats by 1 stage when the ally is at full HP")
 {
     GIVEN {
@@ -128,7 +145,10 @@ DOUBLE_BATTLE_TEST("Present raises all of an ally's stats by 1 stage when the al
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PRESENT, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        NOT HP_BAR(playerRight);
+        NONE_OF {
+            HP_BAR(playerRight);
+            MESSAGE("Wynaut's HP is full!");
+        }
     } THEN {
         EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(playerRight->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);

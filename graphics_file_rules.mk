@@ -12,6 +12,7 @@ JPCONTESTGFXDIR := graphics/contest/japanese
 TITLESCREENGFXDIR := graphics/title_screen
 
 types := none normal fight flying poison ground rock bug ghost steel mystery fire water grass electric psychic ice dragon dark fairy stellar terra frost ocean flame undead wind mud sand
+tera_types := $(filter-out terra frost ocean flame undead wind mud sand,$(types)) # No Tera icons for custom types
 contest_types := cool beauty cute smart tough
 onaji := onaji
 
@@ -102,6 +103,9 @@ $(TYPESGFXDIR)/move_types.4bpp: $(types:%=$(TYPESGFXDIR)/%.4bpp) $(contest_types
 $(TYPESGFXDIR)/move_types.gbapal: $(TYPESGFXDIR)/move_types_1.gbapal \
                                   $(TYPESGFXDIR)/move_types_2.gbapal \
                                   $(TYPESGFXDIR)/move_types_3.gbapal
+	@cat $^ >$@
+
+$(TYPESGFXDIR)/tera/move_types.4bpp: $(tera_types:%=$(TYPESGFXDIR)/tera/%.4bpp)
 	@cat $^ >$@
 
 $(ROULETTEGFXDIR)/roulette_tilt.4bpp: $(ROULETTEGFXDIR)/shroomish.4bpp \

@@ -353,7 +353,7 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
         #endif
         if (!forceMoveAnim)
         {
-            enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
+            enum { ANIM_MODE_DEFAULT, ANIM_MODE_PLAY, ANIM_MODE_SKIP } mode = ANIM_MODE_DEFAULT;
             if (animType == ANIM_TYPE_MOVE)
             {
                 switch (animId)
@@ -362,16 +362,16 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
                 // because the animations also change mon data.
                 case MOVE_TRANSFORM:
                 case MOVE_ALLY_SWITCH:
-                    mode = PLAY;
+                    mode = ANIM_MODE_PLAY;
                     break;
                 // Skip Celebrate even in non-headless because it's
                 // very noisy.
                 case MOVE_CELEBRATE:
-                    mode = SKIP;
+                    mode = ANIM_MODE_SKIP;
                     break;
                 }
             }
-            if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
+            if ((mode == ANIM_MODE_DEFAULT && gTestRunnerHeadless) || mode == ANIM_MODE_SKIP)
             {
                 gAnimScriptCallback = Nop;
                 gAnimScriptActive = FALSE;
@@ -695,6 +695,11 @@ static void Cmd_unloadallspritepals(void)
     UnloadAllSpritePalettes();
 }
 
+static bool32 IsBattlerAliveAndPresent(enum BattlerId battler)
+{
+    return IsBattlerAlive(battler) && IsBattlerSpritePresent(battler);
+}
+
 static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
 {
     u8 numTargets = 0;
@@ -727,7 +732,7 @@ static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
         {
             for (i = 0; i < gBattlersCount; i++)
             {
-                if (i != gBattleAnimAttacker && IS_ALIVE_AND_PRESENT(i))
+                if (i != gBattleAnimAttacker && IsBattlerAliveAndPresent(i))
                     targets[numTargets++] = i + MAX_BATTLERS_COUNT; // anim ids for battler ids
             }
         }
@@ -735,7 +740,7 @@ static u8 GetBattleAnimMoveTargets(u8 battlerArgIndex, enum BattlerId *targets)
     case TARGET_BOTH: // all opponents
         for (i = 0; i < gBattlersCount; i++)
         {
-            if (i != ignoredTgt && !IsBattlerAlly(i, ignoredTgt) && IS_ALIVE_AND_PRESENT(i))
+            if (i != ignoredTgt && !IsBattlerAlly(i, ignoredTgt) && IsBattlerAliveAndPresent(i))
                 targets[numTargets++] = i + MAX_BATTLERS_COUNT;
         }
         break;
@@ -1773,7 +1778,10 @@ void LoadMoveBg(u16 bgId)
 {
     if (IsContest())
     {
-        void *decompressionBuffer = malloc_and_decompress(gBattleAnimBackgroundTable[bgId].tilemap, NULL);
+        const u32 *tilemap = gBattleAnimBackgroundTable[bgId].tilemap;
+        u32 size = max(GetDecompressedDataSize(tilemap), (u32)BG_SCREEN_SIZE);
+        void *decompressionBuffer = AllocZeroed(size);
+        DecompressDataWithHeaderWram(tilemap, decompressionBuffer);
         RelocateBattleBgPal(GetBattleBgPaletteNum(), decompressionBuffer, 0x100, FALSE);
         DmaCopy32(3, decompressionBuffer, (void *)BG_SCREEN_ADDR(26), 0x800);
         Free(decompressionBuffer);

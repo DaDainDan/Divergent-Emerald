@@ -349,154 +349,152 @@ BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge::
 # 135 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	copyvar VAR_0x8004, VAR_RESULT
 # 136 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
-	setvar VAR_0x8005, DOME_BATTLE_PARTY_SIZE
+	choosepartyforbattlefrontier DOME_BATTLE_PARTY_SIZE
 # 137 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
-	special ChoosePartyForBattleFrontier
-# 138 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	frontier_resetsketch
-# 139 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 138 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_2
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_1:
-# 142 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 141 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	dome_set DOME_DATA_SELECTED_MONS
-# 143 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 142 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	dome_reduceparty
-# 144 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 143 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	dome_setopponent
-# 145 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 144 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_RightThisWay, MSGBOX_DEFAULT
-# 146 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 145 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	closemessage
-# 147 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 146 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	applymovement LOCALID_DOME_PRE_BATTLE_ATTENDANT, BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_Movement_0
+# 147 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+	waitmovement 0
 # 148 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
-	waitmovement 0
-# 149 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+# 149 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+	waitmovement 0
 # 150 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
-	waitmovement 0
-# 151 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	opendoor 5, 1
+# 151 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+	waitdooranim
 # 152 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
-	waitdooranim
-# 153 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_Movement_1
-# 154 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 153 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	waitmovement 0
-# 155 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 154 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	closedoor 5, 1
-# 156 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 155 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	waitdooranim
-# 157 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 156 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_BATTLE_ROOM, 9, 5
-# 158 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 157 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	setvar VAR_TEMP_0, 0
-# 159 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 158 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	waitstate
 	end
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_2:
-# 140 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 139 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_AskReadyForNextRound
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_1
 
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals::
-# 164 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 163 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	frontier_getbrainstatus
-# 165 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 164 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 166 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 165 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_SILVER, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_3
-# 167 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 166 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_STREAK, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_3
-# 174 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 173 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_GOLD, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_4
-# 175 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 174 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_4
-# 182 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 181 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	message BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForFinals
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_1:
 	return
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_3:
-# 168 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 167 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	goto_if_set FLAG_TEMP_1, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_6
-# 171 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 170 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver, MSGBOX_DEFAULT
-# 172 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 171 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	setflag FLAG_TEMP_1
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_1
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_4:
-# 176 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 175 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	goto_if_set FLAG_TEMP_1, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_9
-# 179 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 178 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGold, MSGBOX_DEFAULT
-# 180 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 179 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	setflag FLAG_TEMP_1
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_1
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_6:
-# 169 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 168 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_1
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_9:
-# 177 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 176 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGoldShort, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReadyForFinals_1
 
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle::
-# 188 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 187 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	setvar VAR_TEMP_0, 1
-# 189 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 188 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_RestoreMonsToFullHealth, MSGBOX_DEFAULT
-# 190 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 189 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	special LoadPlayerParty
-# 191 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	frontier_setpartyorder FRONTIER_PARTY_SIZE
-# 192 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	playfanfare MUS_HEAL
-# 193 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 192 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	waitfanfare
-# 194 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 193 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	special HealPlayerParty
-# 195 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 194 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	frontier_get FRONTIER_DATA_BATTLE_NUM
-# 196 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 195 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	switch VAR_RESULT
-# 197 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 196 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case DOME_ROUND2, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_3
-# 198 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 197 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case DOME_SEMIFINAL, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_4
-# 199 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 198 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	case DOME_FINAL, BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_5
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_1:
-# 201 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 200 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	fadescreen FADE_TO_BLACK
-# 202 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 201 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	dome_showstatictourneytree
-# 203 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 202 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	waitstate
-# 204 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 203 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_AskReadyForNextRound
 	end
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_3:
-# 197 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 196 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_Round1Complete, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_1
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_4:
-# 198 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 197 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_Round2Complete, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_1
 
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_5:
-# 199 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 198 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	msgbox BattleFrontier_BattleDomePreBattleRoom_Text_SemifinalsComplete, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleDomePreBattleRoom_EventScript_ReturnFromBattle_1
 
@@ -513,139 +511,139 @@ BattleFrontier_BattleDomePreBattleRoom_EventScript_EnterRoom_Movement_0:
 	walk_up
 	step_end
 
-# 147 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 146 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_Movement_0:
-# 147 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 146 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	walk_right
-# 147 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 146 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	face_left
 	step_end
 
-# 153 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 152 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 BattleFrontier_BattleDomePreBattleRoom_EventScript_ContinueChallenge_Movement_1:
-# 153 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 152 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	walk_up
-# 153 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 152 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	set_invisible
 	step_end
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForRound1::
-# 208 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 207 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your 1st-round match is next.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForRound2::
-# 213 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 212 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your 2nd-round match is next.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForSemifinals::
-# 218 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 217 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your semifinal match is next.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForFinals::
-# 223 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 222 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your final match is next.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ChooseTwoMons::
-# 228 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 227 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Please choose the two POKéMON\n"
 	.string "that are to appear in battle.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_RightThisWay::
-# 233 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 232 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Right this way, please.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_RestoreMonsToFullHealth::
-# 237 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 236 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Thank you for competing!\p"
 	.string "I'll restore your POKéMON to\n"
 	.string "full health.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_Round1Complete::
-# 244 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 243 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "All 1st-round matches have been\n"
 	.string "completed.\p"
 	.string "These are the teams that advanced!$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_Round2Complete::
-# 251 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 250 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "All 2nd-round matches have been\n"
 	.string "completed.\p"
 	.string "These are the teams that advanced!$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_SemifinalsComplete::
-# 258 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 257 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "All semifinal matches have been\n"
 	.string "completed.\p"
 	.string "These are the teams that advanced!$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForRound2::
-# 266 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 265 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Congratulations for getting through\n"
 	.string "the 1st round.\p"
 	.string "The 2nd round is next.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForSemifinals::
-# 275 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 274 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Congratulations for advancing\n"
 	.string "to the semifinals.\p"
 	.string "The best four teams meet in this round.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForFinals::
-# 284 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 283 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Congratulations for advancing\n"
 	.string "to the final match.\p"
 	.string "You're one win from the championship.\n"
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_PlayersNextOpponentIsTrainer::
-# 292 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 291 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "{PLAYER}'s next opponent\n"
 	.string "is this TRAINER.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInRound1::
-# 297 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 296 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "The tournament is in the 1st round.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInRound2::
-# 301 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 300 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "The tournament is in the 2nd round.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInSemifinals::
-# 305 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 304 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "The tournament is in the semifinals.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInFinals::
-# 309 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 308 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "The tournament is up to the final.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_SaveAndQuitGame::
-# 313 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 312 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Would you like to save and\n"
 	.string "quit the game?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_RetireYourChallenge::
-# 318 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 317 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Would you like to retire from your\n"
 	.string "Battle Tournament challenge?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_SavingDataPleaseWait::
-# 323 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 322 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "I am saving your data.\n"
 	.string "Please wait.$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch::
-# 328 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 327 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Should I record your last match\n"
 	.string "on your FRONTIER PASS?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver::
-# 333 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 332 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Congratulations for advancing\n"
 	.string "to the final match.\p"
 	.string "For the final match, you will challenge\n"
@@ -653,7 +651,7 @@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver::
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGold::
-# 344 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 343 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Congratulations for advancing\n"
 	.string "to the final match.\p"
 	.string "For the final match, you will challenge\n"
@@ -661,11 +659,11 @@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGold::
 	.string "Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort::
-# 354 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 353 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your final battle against TUCKER is\n"
 	.string "next. Are you ready?$"
 
 BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGoldShort::
-# 360 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
+# 359 "data/maps/BattleFrontier_BattleDomePreBattleRoom/scripts.pory"
 	.string "Your final battle against TUCKER is\n"
 	.string "next. Are you ready?$"

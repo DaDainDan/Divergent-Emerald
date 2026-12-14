@@ -147,6 +147,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
             if (!st->onlyChecking)
             {
                 st->script = BattleScript_ItDoesntAffectScrTarget;
+                gSpecialStatuses[cv->battlerDef].resultMessagePrinted = TRUE;
                 gBattleScripting.battler = cv->battlerDef;
             }
             return TRUE;
@@ -158,6 +159,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
             if (!st->onlyChecking)
             {
                 st->script = BattleScript_ItDoesntAffectScrTarget;
+                gSpecialStatuses[cv->battlerDef].resultMessagePrinted = TRUE;
                 gBattleScripting.battler = cv->battlerDef;
             }
             return TRUE;
@@ -171,6 +173,22 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
                 st->moveScript = BattleScript_ToxicThread;
         }
         break;
+    case EFFECT_MEMENTO:
+        if (CanBeCursed(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef]))
+        {
+            st->additionalEffectTriggers = TRUE;
+            if (!st->onlyChecking)
+                st->moveScript = BattleScript_MementoCurse;
+        }
+        break;
+    case EFFECT_SACRIFICIAL_FLAME:
+        if (CanBeBurned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef]))
+        {
+            st->additionalEffectTriggers = TRUE;
+            if (!st->onlyChecking)
+                st->moveScript = BattleScript_SacrificialFlameBurn;
+        }
+        break;
     case EFFECT_ULTRASONIC:
         if (cv->abilities[cv->battlerDef] == ABILITY_INNER_FOCUS) // OWN TEMPO
         {
@@ -179,6 +197,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
                 st->moveScript = BattleScript_SwaggerOwnTempoPrevents;
                 gBattlerAbility = cv->battlerDef;
                 gLastUsedAbility = ABILITY_INNER_FOCUS;
+                gSpecialStatuses[cv->battlerDef].resultMessagePrinted = TRUE;
                 RecordAbilityBattle(cv->battlerDef, ABILITY_INNER_FOCUS);
             }
         }
@@ -209,6 +228,7 @@ static bool32 CheckSpecificMoveCondition(struct BattleCalcValues *cv, struct Sta
             }
             return TRUE;
         }
+        [[fallthrough]];
     case EFFECT_SPIDER_WEB:
         if (!gBattleMons[cv->battlerDef].volatiles.escapePrevention
                  && GetConfig(B_GHOSTS_ESCAPE) >= GEN_6 && IS_BATTLER_OF_TYPE(cv->battlerDef, TYPE_GHOST))
@@ -568,7 +588,7 @@ static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct St
 
 static void StatChanged(struct BattleCalcValues *cv, struct StatChange *st, bool32 isMaxStage)
 {
-    gBattleStruct->moveResultFlags[cv->battlerDef] |= MOVE_RESULT_STAT_CHANGED;
+    AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_STAT_CHANGED);
     gBattleScripting.battler = cv->battlerDef;
     gBattleMons[cv->battlerDef].statStages[st->stat] += st->stage;
 
@@ -762,7 +782,7 @@ static bool32 IsHazePreventingIncrease(struct BattleCalcValues *cv, struct StatC
 
 //     if (!st->onlyChecking)
 //     {
-//         st->script = BattleScript_FlowerVeilProtectsRet;
+//         st->script = BattleScript_FlowerVeilProtects;
 //         gBattleScripting.battler = cv->battlerDef;
 //         gBattlerAbility = flowerVeilBattler;
 //         gLastUsedAbility = ABILITY_FLOWER_VEIL;
@@ -886,7 +906,7 @@ static bool32 IsMirrorArmorReflected(struct BattleCalcValues *cv, struct StatCha
     if (st->onlyChecking && !st->ignoreCertainFailure)
         return TRUE;
 
-    if (gBattleStruct->moveResultFlags[cv->battlerDef] & MOVE_RESULT_MIRROR_ARMOR_PENDING || !st->ignoreCertainFailure)
+    if (IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MIRROR_ARMOR_PENDING) || !st->ignoreCertainFailure)
     {
         st->silentFailure = FALSE; // Mirror Armor still deflects damaging move stat drops
         st->script = BattleScript_MirrorArmorReflect;
@@ -953,7 +973,7 @@ void AdjustStatStage(struct BattleCalcValues *cv, struct StatChange *st)
      || (cv->moveEffect == EFFECT_YOGA_POSE && cv->abilities[cv->battlerDef] == ABILITY_HYPER_FOCUS && st->stat == STAT_SPDEF))
         st->stage = st->stage + 1;
 
-    if (cv->holdEffects[cv->battlerDef] == HOLD_EFFECT_GRISEOUS_ORB && GET_BASE_SPECIES_ID(gBattleMons[cv->battlerDef].species) == SPECIES_GIRATINA)
+    if (cv->holdEffects[cv->battlerDef] == HOLD_EFFECT_GRISEOUS_ORB && GetBaseSpecies(gBattleMons[cv->battlerDef].species) == SPECIES_GIRATINA)
     {
         st->stage = -1 * st->stage;
         if (!st->onlyChecking)
@@ -1114,6 +1134,7 @@ static bool32 AbilityPreventsSpecificStatDrop(enum Ability ability, enum Stat st
     case ABILITY_ILLUMINATE:
         if (B_ILLUMINATE_EFFECT < GEN_9)
             return FALSE;
+        [[fallthrough]];
     // case ABILITY_KEEN_EYE:
     case ABILITY_MINDS_EYE:
         return stat == STAT_ACC;
@@ -1378,7 +1399,7 @@ bool32 CompareStat(enum BattlerId battler, enum Stat statId, u32 cmpTo, u32 cmpK
     // Because this command is used as a way of checking if a stat can be lowered/raised,
     // we need to do some modification at run-time.
     if (ability == ABILITY_CONTRARY
-    || (GetBattlerHoldEffect(battler) == HOLD_EFFECT_GRISEOUS_ORB && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_GIRATINA))
+    || (GetBattlerHoldEffect(battler) == HOLD_EFFECT_GRISEOUS_ORB && GetBaseSpecies(gBattleMons[battler].species) == SPECIES_GIRATINA))
     {
         if (cmpKind == CMP_GREATER_THAN)
             cmpKind = CMP_LESS_THAN;
@@ -1455,27 +1476,24 @@ static void SetAdditionalEffectsOnStatChange(struct BattleCalcValues *cv, struct
             st->moveScript = BattleScript_NoRetreatMessage;
         }
         break;
-    case EFFECT_MAGNET_RISE:
-        if (!gBattleMons[cv->battlerDef].volatiles.magnetRiseTimer)
-        {
-            gBattleMons[cv->battlerDef].volatiles.magnetRiseTimer = B_MAGNET_RISE_TIMER;
-            st->moveScript = BattleScript_MagnetRiseMessage;
-        }
-        break;
     case EFFECT_AUTOTOMIZE:
-        if (gBattleStruct->moveResultFlags[cv->battlerDef] & MOVE_RESULT_STAT_CHANGED
+        if (IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_STAT_CHANGED)
          && GetBattlerWeight(cv->battlerDef, cv->abilities[cv->battlerDef], cv->holdEffects[cv->battlerDef]) > 1)
         {
             gBattleMons[cv->battlerDef].volatiles.autotomizeCount++;
             st->moveScript = BattleScript_AutotomizeMessage;
         }
         break;
+    case EFFECT_STAT_CHANGE_HALF_HP:
+        if (IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_STAT_CHANGED))
+            st->moveScript = BattleScript_StatChangeHalfHp;
+        break;
     case EFFECT_HONE_EDGE:
     case EFFECT_NASTY_PLOT:
-        if (!gBattleMons[cv->battlerDef].volatiles.dragonCheer)
+        if (!gBattleMons[cv->battlerDef].volatiles.criticalHitBoost)
         {
             // MULTISTRING_CHOOSER must be set in script
-            gBattleMons[cv->battlerDef].volatiles.dragonCheer = TRUE;
+            gBattleMons[cv->battlerDef].volatiles.criticalHitBoost = CRIT_BOOST_ONE_STAGE;
             st->moveScript = BattleScript_FocusEnergyMessage;
         }
         break;
