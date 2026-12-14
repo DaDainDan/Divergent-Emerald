@@ -4660,7 +4660,7 @@ BattleScript_ItemHealHP_RemoveItemRet_AnimContinue:
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	destroyitempopup
-	jumpifholdeffect BS_ATTACKER, HOLD_EFFECT_SNACK, BattleScript_GiveLeftovers, TRUE
+	jumpifholdeffect BS_SCRIPTING, HOLD_EFFECT_SNACK, BattleScript_GiveLeftovers, TRUE
 	removeitem BS_SCRIPTING
 	waitabilitypopup
 	return
@@ -4668,6 +4668,8 @@ BattleScript_ItemHealHP_RemoveItemRet_AnimContinue:
 BattleScript_GiveLeftovers::
 	giveleftovers BS_SCRIPTING
 	printstring STRINGID_PKMNSSNACKTOLEFTOVERS
+	waitmessage B_WAIT_TIME_LONG
+	waitabilitypopup
 	return
 
 BattleScript_BerryPPHeal::

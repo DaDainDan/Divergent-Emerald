@@ -166,7 +166,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SUN;
-            BattleScriptExecute(BattleScript_DamagingWeather);
+            BattleScriptCall(BattleScript_DamagingWeather);
             effect = TRUE;
         }
         break;
@@ -198,7 +198,7 @@ static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum Battl
         {
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / (ability == ABILITY_SAND_FORCE ? 8 : 16), gFieldStatuses);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDHEAL;
-            BattleScriptExecute(BattleScript_HealingWeather);
+            BattleScriptCall(BattleScript_HealingWeather);
             effect = TRUE;
         }
         break;
@@ -493,6 +493,7 @@ static bool32 HandleEndTurnFirstEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_HEALER:
         case ABILITY_HYDRATION:
         case ABILITY_SHED_SKIN:
+        case ABILITY_COMATOSE:
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;
             break;
@@ -1499,6 +1500,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
             break;
         case ABILITY_CUD_CHEW:
         case ABILITY_SLOW_START:
+        case ABILITY_STAKEOUT:
         // case ABILITY_BAD_DREAMS:
         case ABILITY_BALL_FETCH:
         case ABILITY_HARVEST:

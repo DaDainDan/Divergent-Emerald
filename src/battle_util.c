@@ -2185,9 +2185,9 @@ bool32 TryChangeStatusRoom(enum BattlerId battler, u32 statusFlag, u8 *timer)
         gFieldStatuses |= statusFlag;
 
         if (IsDoubleBattle())
-            *timer = gBattleTurnCounter + 5;
+            *timer = 5;
         else
-            *timer = gBattleTurnCounter + 7;
+            *timer = 7;
 
         gBattleScripting.battler = battler;
         return TRUE;
@@ -4230,9 +4230,11 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             //     break;
             case ABILITY_DRY_SKIN:
                 if (IsBattlerWeatherAffected(GetBattlerHoldEffect(battler), GetWeather(), B_WEATHER_SUN))
+                {
                     SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 8);
                     BattleScriptCall(BattleScript_SolarPowerActivates);
                     effect++;
+                }
             // Dry Skin works similarly to Rain Dish in Rain
                 [[fallthrough]];
             case ABILITY_HYDRATION:
@@ -4935,7 +4937,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             {
                 gEffectBattler = gBattlerAttacker;
                 gBattleScripting.battler = battler;
-                gBattleScripting.moveEffect = MOVE_EFFECT_BURN;
+                gBattleScripting.moveEffect = MOVE_EFFECT_FROSTBITE;
                 PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
                 BattleScriptCall(BattleScript_AbilityStatusEffect);
                 effect++;
@@ -5707,7 +5709,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (IsBattlerAlive(gBattlerAttacker)
              && !gBattleStruct->unableToUseMove
              && (move == MOVE_MOONBLAST || move == MOVE_MOONLIGHT || move == MOVE_LUNAR_DANCE)
-             && CompareStat(gBattlerTarget, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+             && CompareStat(gBattlerAttacker, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
                 gEffectBattler = gBattlerAbility = gBattlerAttacker;
                 SetStatChange(gBattlerAttacker, STAT_SPATK, 1);
