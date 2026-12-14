@@ -484,7 +484,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_STOCKPILING] =
     {
         COMPOUND_STRING("Stockpiling"),
-        COMPOUND_STRING("The Pokémon's Defense and Sp. Def stats are boosted by 1 stage for each time it has used Stockpile.")
+        COMPOUND_STRING("The Pokémon has stored energy to Swallow and Expend. Each Stockpile boosts its Defense and Sp. Def by 1 stage; Energy Sink boosts Sp. Atk instead.")
     },
     [INFO_TAUNT] =
     {
@@ -2312,7 +2312,7 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveStatusTimer(INFO_SYRUPY, vol->syrupBombTimer, B_SYRUP_BOMB_TIMER, side);
     TryAddActiveStatusTimer(INFO_WISH, gBattleStruct->wish[battler].counter, 2, side);
     TryAddActiveStatusTimer(INFO_PERISHING, vol->perishSongTimer, 3, side);
-    TryAddActiveStatusTimer(INFO_STOCKPILING, vol->stockpileCounter, 3, side);
+    TryAddActiveStatusTimer(INFO_STOCKPILING, vol->stockpileCounter, GetStockpileCap(battler), side);
 
     TryAddActiveThirdType(battler, side);
 

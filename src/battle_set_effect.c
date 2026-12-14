@@ -448,7 +448,7 @@ static void HandleSetEffectStatChange(struct BattleCalcValues *cv, struct SetEff
         if (stage == 0)
             continue;
 
-        if (se->additionalEffect->moveEffect == MOVE_EFFECT_STAT_MINUS)
+        if (se->moveEffect == MOVE_EFFECT_STAT_MINUS)
             stage = -1 * stage;
 
         if (cv->onlyChecking)
@@ -2064,9 +2064,9 @@ static void HandleSetEffectSpite(struct BattleCalcValues *cv, struct SetEffect *
 
         PREPARE_MOVE_BUFFER(gBattleTextBuff1, lastMove)
 
-        ConvertIntToDecimalStringN(gBattleTextBuff2, ppToDeduct, STR_CONV_MODE_LEFT_ALIGN, 1);
+        ConvertIntToDecimalStringN(gBattleTextBuff2, ppToDeduct, STR_CONV_MODE_LEFT_ALIGN, 2);
 
-        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff2, 1, ppToDeduct)
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleTextBuff2, 2, ppToDeduct)
 
         gBattleMons[se->effectBattler].pp[moveSlot] -= ppToDeduct;
 
