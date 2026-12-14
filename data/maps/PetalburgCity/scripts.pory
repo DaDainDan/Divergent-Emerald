@@ -385,6 +385,7 @@ script PetalburgCity_EventScript_WallyBattle {
 		trainerbattle_no_intro(TRAINER_WALLY_PETALBURG_BOND, "Just as strong as always.")
 		msgbox("\.", MSGBOX_DEFAULT)
 	}
+	setvar(VAR_PETALBURG_CITY_STATE, 5)
 	setvar(VAR_WALLY_CALL_STEP_COUNTER, 0)
 	setflag(FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL)
 	releaseall

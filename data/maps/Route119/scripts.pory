@@ -87,7 +87,8 @@ script Route119_EventScript_BattleMay {
     }
 	msgbox(Route119_Text_MayPresentForYou, MSGBOX_DEFAULT)
     if (giveitem(ITEM_UTILITY_UMBRELLA) == FALSE) {
-        goto(Common_EventScript_BagIsFull)
+        call(Common_EventScript_BagIsFull)
+        clearflag(FLAG_ITEM_ROUTE_119_UTILITY_UMBRELLA)
     }
     setflag(FLAG_RECEIVED_HM_FLY)
     msgbox(Route119_Text_MayExplainFly, MSGBOX_DEFAULT)
@@ -104,7 +105,8 @@ script Route119_EventScript_BattleBrendan {
     }
 	msgbox(Route119_Text_BrendanIllGiveYouThis, MSGBOX_DEFAULT)
     if (giveitem(ITEM_UTILITY_UMBRELLA) == FALSE) {
-        goto(Common_EventScript_BagIsFull)
+        call(Common_EventScript_BagIsFull)
+        clearflag(FLAG_ITEM_ROUTE_119_UTILITY_UMBRELLA)
     }
     setflag(FLAG_RECEIVED_HM_FLY)
     msgbox(Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT)

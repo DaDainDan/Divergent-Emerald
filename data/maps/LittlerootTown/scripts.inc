@@ -292,12 +292,6 @@ LittlerootTown_EventScript_BeginDexUpgradeScene::
 	end
 
 
-LittlerootTown_EventScript_FatManOld::
-# 171 "data/maps/LittlerootTown/scripts.pory"
-	msgbox LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC
-	end
-
-
 LittlerootTown_EventScript_Boy::
 # 176 "data/maps/LittlerootTown/scripts.pory"
 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC

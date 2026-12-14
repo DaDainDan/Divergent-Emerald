@@ -69,6 +69,10 @@ script SlateportCity_BattleTentLobby_EventScript_LostChallenge {
     slateporttent_save(0)
     playse(SE_SAVE)
     waitse
+    msgbox(SlateportCity_BattleTentLobby_Text_LookForwardToNextVisit, MSGBOX_DEFAULT)
+    closemessage
+    setvar(VAR_TEMP_CHALLENGE_STATUS, 255)
+    releaseall
     end
 }
 

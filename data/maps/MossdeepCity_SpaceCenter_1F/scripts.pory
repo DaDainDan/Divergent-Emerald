@@ -447,8 +447,8 @@ text MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice {
 	“Please don't try to stop us.
 	We will take the fuel no matter what.
 
-	“Let there be more land!
-	                                          TEAM MAGMA”"
+	“Let there be more land!\n"
+	"                                          TEAM MAGMA”"
 }
 
 text MossdeepCity_SpaceCenter_1F_Text_HaveYouSeenAnyShards {

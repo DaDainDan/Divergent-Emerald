@@ -1753,44 +1753,44 @@ BattleFrontier_BattleTowerLobby_Text_DidntSaveBeforeQuitting::
 BattleFrontier_BattleTowerLobby_Text_CongratsBeatenSeven::
 # 786 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Congratulations!\n"
-	.string "You've beaten all seven TRAINERS!$"
+	.string "You've beaten all seven TRAINERS!\p$"
 
 BattleFrontier_BattleTowerLobby_Text_EarnedFabulousPrize::
-# 794 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 792 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "For beating seven TRAINERS in a row,\n"
-	.string "you have earned this fabulous prize!$"
+	.string "you have earned this fabulous prize!\p$"
 
 BattleFrontier_BattleTowerLobby_Text_ReceivedPrize::
-# 801 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 797 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "{PLAYER} received the prize\n"
 	.string "{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_BagFullMakeRoom::
-# 807 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 803 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Oh, your BAG appears to be full.\p"
 	.string "Please make room in your BAG, then come\n"
 	.string "see me.$"
 
 BattleFrontier_BattleTowerLobby_Text_ThankYouForPlaying::
-# 814 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
-	.string "Thank you for playing!$"
+# 810 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+	.string "Thank you for playing!\p$"
 
 BattleFrontier_BattleTowerLobby_Text_RecordWillBeSaved::
-# 820 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 814 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your record will be saved.\n"
 	.string "Please wait.$"
 
 BattleFrontier_BattleTowerLobby_Text_WeveBeenWaitingForYou::
-# 825 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
-	.string "We've been waiting for you!$"
+# 819 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+	.string "We've been waiting for you!\p$"
 
 BattleFrontier_BattleTowerLobby_Text_ProgressWillBeSaved::
-# 831 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 823 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Before entering a BATTLE ROOM, your\n"
 	.string "progress will be saved. Please wait.$"
 
 BattleFrontier_BattleTowerLobby_Text_AboutToFace50thTrainer::
-# 836 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 828 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "You're finally about to face the\n"
 	.string "50th TRAINER.\p"
 	.string "From here on, every time you beat seven\n"
@@ -1799,18 +1799,18 @@ BattleFrontier_BattleTowerLobby_Text_AboutToFace50thTrainer::
 	.string "Good luck!$"
 
 BattleFrontier_BattleTowerLobby_Text_HereAreSomeRibbons::
-# 847 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 839 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Here are some RIBBONS for beating\n"
 	.string "seven tough TRAINERS in a row.\p"
 	.string "{PLAYER} received some RIBBONS!$"
 
 BattleFrontier_BattleTowerLobby_Text_PutRibbonOnMons::
-# 854 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 846 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "{PLAYER} put the RIBBONS on\n"
 	.string "the challenger POKéMON.$"
 
 BattleFrontier_BattleTowerLobby_Text_DescribeFeelingsAboutBattleTower::
-# 859 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 851 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me, do you have a moment?\p"
 	.string "Can you describe your feelings when\n"
 	.string "you're about to begin a BATTLE TOWER\l"
@@ -1818,45 +1818,45 @@ BattleFrontier_BattleTowerLobby_Text_DescribeFeelingsAboutBattleTower::
 	.string "lost a match?$"
 
 BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouBegin::
-# 868 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 860 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Okay, what are your feelings when\n"
 	.string "you're about to begin a match?$"
 
 BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouveWon::
-# 873 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 865 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "What do you feel when you've won\n"
 	.string "a match?$"
 
 BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouveLost::
-# 878 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 870 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Can I hear about your feelings when\n"
 	.string "you have lost a match?$"
 
 BattleFrontier_BattleTowerLobby_Text_DontThinkMuchAboutIt::
-# 883 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 875 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Oh, so you don't think much about it?\n"
 	.string "You're one cool customer.$"
 
 BattleFrontier_BattleTowerLobby_Text_ChangedYourMind::
-# 888 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 880 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Hunh? You changed your mind?\n"
 	.string "I guess you're fickle.$"
 
 BattleFrontier_BattleTowerLobby_Text_ThatsHowYouFeel::
-# 893 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 885 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Okay, so that's how you feel?\n"
 	.string "That's quite original.\p"
 	.string "Thanks!$"
 
 BattleFrontier_BattleTowerLobby_Text_WinsInRowRecorded::
-# 900 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 892 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The number of matches you win in a row\n"
 	.string "is recorded.\p"
 	.string "I'd better not get beaten in\n"
 	.string "an embarrassing way!$"
 
 BattleFrontier_BattleTowerLobby_Text_CanLeaveUntilLossOrSevenWins::
-# 908 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 900 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Once you've entered the BATTLE TOWER,\n"
 	.string "you can't leave until you either lose\l"
 	.string "or you beat seven TRAINERS in a row.\p"
@@ -1864,7 +1864,7 @@ BattleFrontier_BattleTowerLobby_Text_CanLeaveUntilLossOrSevenWins::
 	.string "to the challenge.$"
 
 BattleFrontier_BattleTowerLobby_Text_DoubleBattleRoomConstruction::
-# 918 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 910 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Welcome to the BATTLE TOWER\n"
 	.string "DOUBLE BATTLE CORNER!\p"
 	.string "Unfortunately, the BATTLE ROOMS\n"
@@ -1873,7 +1873,7 @@ BattleFrontier_BattleTowerLobby_Text_DoubleBattleRoomConstruction::
 	.string "is completed.$"
 
 BattleFrontier_BattleTowerLobby_Text_MultiBattleRoomConstruction::
-# 930 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 922 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Welcome to the BATTLE TOWER\n"
 	.string "MULTI BATTLE CORNER!\p"
 	.string "Unfortunately, the BATTLE ROOMS\n"
@@ -1882,38 +1882,38 @@ BattleFrontier_BattleTowerLobby_Text_MultiBattleRoomConstruction::
 	.string "is completed.$"
 
 BattleFrontier_BattleTowerLobby_Text_LookForwardToAnotherChallenge::
-# 941 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 933 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "We look forward to seeing you on\n"
 	.string "another challenge!$"
 
 BattleFrontier_BattleTowerLobby_Text_WhichLevelMode::
-# 946 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 938 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE ROOM offers two levels\n"
 	.string "of challenge, Level 50 and Open Level.\l"
 	.string "Which is your choice?$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectMons::
-# 953 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 945 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Please select the POKéMON you wish\n"
 	.string "to enter.$"
 
 BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering::
-# 958 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 950 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Before entering a BATTLE ROOM, your\n"
 	.string "progress must be saved. Is that okay?$"
 
 BattleFrontier_BattleTowerLobby_Text_ShowYouToBattleRoom::
-# 963 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 955 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "I will now show you to the\n"
 	.string "{STR_VAR_1} BATTLE ROOM.$"
 
 BattleFrontier_BattleTowerLobby_Text_RecordLastMatch::
-# 968 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 960 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Shall I record your last BATTLE TOWER\n"
 	.string "match on your FRONTIER PASS?$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50::
-# 974 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 966 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have {STR_VAR_2} eligible POKéMON.\p"
 	.string "You must have {STR_VAR_2} different POKéMON\n"
@@ -1923,11 +1923,11 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsEnd::
-# 988 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 980 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Please come see me when you are ready.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpen::
-# 993 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 985 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have {STR_VAR_2} eligible POKéMON.\p"
 	.string "You must have {STR_VAR_2} different POKéMON\n"
@@ -1937,7 +1937,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpen::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles::
-# 1007 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 999 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have three eligible POKéMON.\p"
 	.string "You must have three different POKéMON\n"
@@ -1947,7 +1947,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles::
-# 1021 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1013 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have three eligible POKéMON.\p"
 	.string "You must have three different POKéMON\n"
@@ -1957,7 +1957,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles::
-# 1035 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1027 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have four eligible POKéMON.\p"
 	.string "You must have four different POKéMON\n"
@@ -1967,7 +1967,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles::
-# 1049 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1041 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have four eligible POKéMON.\p"
 	.string "You must have four different POKéMON\n"
@@ -1977,7 +1977,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis::
-# 1063 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1055 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have two eligible POKéMON.\p"
 	.string "You must have two different POKéMON\n"
@@ -1987,7 +1987,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis::
-# 1077 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1069 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Excuse me!\p"
 	.string "You don't have two eligible POKéMON.\p"
 	.string "You must have two different POKéMON\n"
@@ -1997,7 +1997,7 @@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis::
 	.string "EGGS{STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle::
-# 1091 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1083 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Where the talents of TRAINERS\n"
 	.string "are put to the test!\p"
 	.string "Welcome to the BATTLE TOWER!\p"
@@ -2005,12 +2005,12 @@ BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle::
 	.string "BATTLE ROOMS.$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeSinglesChallenge::
-# 1101 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1093 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Would you like to take the SINGLE\n"
 	.string "BATTLE ROOM challenge?$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainSinglesChallenge::
-# 1106 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1098 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER's SINGLE BATTLE\n"
 	.string "ROOMS are facilities for conducting\l"
 	.string "SINGLE BATTLES with three POKéMON.\p"
@@ -2026,12 +2026,12 @@ BattleFrontier_BattleTowerLobby_Text_ExplainSinglesChallenge::
 	.string "you will be disqualified.$"
 
 BattleFrontier_BattleTowerLobby_Text_SelectThreeMons::
-# 1127 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1119 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Now please select the three POKéMON\n"
 	.string "that are to be entered.$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeDoubleBattle::
-# 1132 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1124 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Where the talents of TRAINERS\n"
 	.string "are put to the test!\p"
 	.string "Welcome to the BATTLE TOWER!\p"
@@ -2039,12 +2039,12 @@ BattleFrontier_BattleTowerLobby_Text_WelcomeDoubleBattle::
 	.string "BATTLE ROOMS.$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeDoublesChallenge::
-# 1142 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1134 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Would you like to take the DOUBLE\n"
 	.string "BATTLE ROOM challenge?$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainDoublesChallenge::
-# 1147 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1139 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER's DOUBLE BATTLE\n"
 	.string "ROOMS are facilities for conducting\l"
 	.string "DOUBLE BATTLES with four POKéMON.\p"
@@ -2060,12 +2060,12 @@ BattleFrontier_BattleTowerLobby_Text_ExplainDoublesChallenge::
 	.string "you will be disqualified.$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectFourMons::
-# 1168 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1160 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Now please select the four POKéMON\n"
 	.string "that are to be entered.$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeMultiBattle::
-# 1173 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1165 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Where the talents of TRAINERS\n"
 	.string "are put to the test!\p"
 	.string "Welcome to the BATTLE TOWER!\p"
@@ -2073,12 +2073,12 @@ BattleFrontier_BattleTowerLobby_Text_WelcomeMultiBattle::
 	.string "BATTLE ROOMS.$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeMultisChallenge::
-# 1183 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1175 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Would you like to take the MULTI\n"
 	.string "BATTLE ROOM challenge?$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainMultisChallenge::
-# 1188 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1180 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER's MULTI BATTLE\n"
 	.string "ROOMS are facilities for conducting\l"
 	.string "MULTI BATTLES.\p"
@@ -2102,12 +2102,12 @@ BattleFrontier_BattleTowerLobby_Text_ExplainMultisChallenge::
 	.string "you will be disqualified.$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons::
-# 1220 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1212 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Now please select the two POKéMON\n"
 	.string "that are to be entered.$"
 
 BattleFrontier_BattleTowerLobby_Text_WelcomeLinkMultiBattle::
-# 1225 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1217 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Where the talents of TRAINERS\n"
 	.string "are put to the test!\p"
 	.string "Welcome to the BATTLE TOWER!\p"
@@ -2115,12 +2115,12 @@ BattleFrontier_BattleTowerLobby_Text_WelcomeLinkMultiBattle::
 	.string "BATTLE ROOMS.$"
 
 BattleFrontier_BattleTowerLobby_Text_TakeLinkMultisChallenge::
-# 1235 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1227 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Would you like to take the LINK MULTI\n"
 	.string "BATTLE ROOM challenge?$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainLinkMultisChallenge::
-# 1240 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1232 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER's MULTI BATTLE\n"
 	.string "ROOMS are facilities for conducting\l"
 	.string "MULTI BATTLES with a friend.\p"
@@ -2142,12 +2142,12 @@ BattleFrontier_BattleTowerLobby_Text_ExplainLinkMultisChallenge::
 	.string "MULTI BATTLES in a row nonstop.$"
 
 BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons2::
-# 1269 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1261 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Now please select the two POKéMON\n"
 	.string "that are to be entered.$"
 
 BattleFrontier_BattleTowerLobby_Text_ChoseSameMonAsFriend::
-# 1275 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1267 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "You have chosen the same kind of\n"
 	.string "POKéMON as your friend.\p"
 	.string "Please choose two POKéMON different\n"
@@ -2155,75 +2155,75 @@ BattleFrontier_BattleTowerLobby_Text_ChoseSameMonAsFriend::
 	.string "you wish to enter, and register again.$"
 
 BattleFrontier_BattleTowerLobby_Text_LinkMultiOnlyForTwoPlayers::
-# 1284 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1276 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The LINK MULTI BATTLE ROOM challenge\n"
 	.string "is only for two linked players.$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMon::
-# 1289 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1281 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your friend has also selected\n"
 	.string "the POKéMON {STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMons::
-# 1294 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1286 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your friend has also selected the\n"
 	.string "POKéMON {STR_VAR_1} and {STR_VAR_2}.$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlMode::
-# 1299 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1291 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your friend has chosen a different\n"
 	.string "battle level.$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMon::
-# 1305 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1297 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your friend has chosen a different\n"
 	.string "battle level.\p"
 	.string "Your friend has also selected\n"
 	.string "the POKéMON {STR_VAR_1}.$"
 
 BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMons::
-# 1314 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1306 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Your friend has chosen a different\n"
 	.string "battle level.\p"
 	.string "Your friend has also selected the\n"
 	.string "POKéMON {STR_VAR_1} and {STR_VAR_2}.$"
 
 BattleFrontier_BattleTowerLobby_Text_ChooseDifferentMonsMatchLvlMode::
-# 1322 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1314 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Please choose two POKéMON different\n"
 	.string "from your friend's, match the level\l"
 	.string "you wish to enter, and register again.$"
 
 BattleFrontier_BattleTowerLobby_Text_SaveGameBeforeShowingIn::
-# 1328 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1320 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "I will save the game before\n"
 	.string "showing you in. Please wait.$"
 
 BattleFrontier_BattleTowerLobby_Text_CongratsDefeatedMaiden::
-# 1333 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1325 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Congratulations!\n"
 	.string "You have defeated the SALON MAIDEN\l"
 	.string "and swept seven TRAINERS!$"
 
 BattleFrontier_BattleTowerLobby_Text_AwardYouTheseBattlePoints::
-# 1339 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1331 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "In recognition of your infinite talent,\n"
 	.string "we award you these Battle Point(s).$"
 
 BattleFrontier_Text_ObtainedXBattlePoints::
-# 1344 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1336 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "{PLAYER} obtained {STR_VAR_1} Battle Point(s).$"
 
 BattleFrontier_BattleTowerLobby_Text_RulesAreListed::
-# 1348 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1340 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER rules are listed.$"
 
 BattleFrontier_BattleTowerLobby_Text_ReadWhichHeading::
-# 1352 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1344 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Which heading do you want to read?$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainTowerRules::
-# 1356 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1348 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE TOWER is a facility where\n"
 	.string "four types of battles are waged--\l"
 	.string "SINGLE BATTLE, DOUBLE BATTLE, MULTI\l"
@@ -2234,7 +2234,7 @@ BattleFrontier_BattleTowerLobby_Text_ExplainTowerRules::
 	.string "the type of battle you wish to enter.$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainMonRules::
-# 1369 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1361 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "Depending on the BATTLE ROOM you are\n"
 	.string "entering, you will be required to take\l"
 	.string "a certain number of POKéMON.\p"
@@ -2244,7 +2244,7 @@ BattleFrontier_BattleTowerLobby_Text_ExplainMonRules::
 	.string "and the MULTI modes both require two.$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainSalonRules::
-# 1381 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1373 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The BATTLE SALON is where you must\n"
 	.string "find a partner to form a tag team for\l"
 	.string "the MULTI BATTLE ROOM challenge.\p"
@@ -2255,7 +2255,7 @@ BattleFrontier_BattleTowerLobby_Text_ExplainSalonRules::
 	.string "after winning seven straight matches.$"
 
 BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules::
-# 1394 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
+# 1386 "data/maps/BattleFrontier_BattleTowerLobby/scripts.pory"
 	.string "The LINK MULTI BATTLE Mode is for two\n"
 	.string "friends to mount a challenge together.\p"
 	.string "You and your friend must be linked with\n"

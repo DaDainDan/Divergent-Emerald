@@ -762,7 +762,7 @@ PetalburgCity_Gym_EventScript_WallysDadArrives_11:
 # 348 "data/maps/PetalburgCity_Gym/scripts.pory"
 	removeobject LOCALID_PETALBURG_GYM_WALLYS_DAD
 # 349 "data/maps/PetalburgCity_Gym/scripts.pory"
-	setvar VAR_PETALBURG_CITY_STATE, 4
+	setvar VAR_PETALBURG_CITY_STATE, 6
 # 350 "data/maps/PetalburgCity_Gym/scripts.pory"
 	clearflag FLAG_HIDE_PETALBURG_CITY_WALLYS_DAD
 # 351 "data/maps/PetalburgCity_Gym/scripts.pory"

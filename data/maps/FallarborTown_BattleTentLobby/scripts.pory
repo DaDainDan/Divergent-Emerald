@@ -39,6 +39,26 @@ script FallarborTown_BattleTentLobby_EventScript_WonChallenge {
     fallarbortent_save(0)
     playse(SE_SAVE)
     waitse
+    goto(FallarborTown_BattleTentLobby_EventScript_GivePrize)
+}
+
+script FallarborTown_BattleTentLobby_EventScript_GivePrize {
+    msgbox(FallarborTown_BattleTentLobby_Text_PresentYouWithPrize, MSGBOX_DEFAULT)
+    fallarbortent_giveprize
+	if (var(VAR_RESULT) == FALSE) {
+		msgbox(FallarborTown_BattleTentLobby_Text_BagFullReturnForPrize, MSGBOX_DEFAULT)
+		waitmessage
+	} else {
+		frontier_set(FRONTIER_DATA_CHALLENGE_STATUS, 0)
+		message(FallarborTown_BattleTentLobby_Text_ReceivedPrize)
+		waitmessage
+		playfanfare(MUS_OBTAIN_ITEM)
+		waitfanfare
+		msgbox(FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT)
+	}
+    closemessage
+    setvar(VAR_TEMP_CHALLENGE_STATUS, 255)
+    releaseall
     end
 }
 
@@ -75,25 +95,7 @@ script FallarborTown_BattleTentLobby_EventScript_Attendant {
     if (var(VAR_RESULT) != ITEM_NONE) {
         lockall
 		msgbox(FallarborTown_BattleTentLobby_Text_BeatThreeTrainers, MSGBOX_DEFAULT)
-		msgbox(FallarborTown_BattleTentLobby_Text_PresentYouWithPrize, MSGBOX_DEFAULT)
-		fallarbortent_giveprize
-		if (var(VAR_RESULT) == FALSE) {
-			msgbox(FallarborTown_BattleTentLobby_Text_BagFullReturnForPrize, MSGBOX_DEFAULT)
-			waitmessage
-			closemessage
-			setvar(VAR_TEMP_CHALLENGE_STATUS, 255)
-		} else {
-			frontier_set(FRONTIER_DATA_CHALLENGE_STATUS, 0)
-			message(FallarborTown_BattleTentLobby_Text_ReceivedPrize)
-			waitmessage
-			playfanfare(MUS_OBTAIN_ITEM)
-			waitfanfare
-			msgbox(FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT)
-			closemessage
-			setvar(VAR_TEMP_CHALLENGE_STATUS, 255)
-		}
-		releaseall
-		end
+		goto(FallarborTown_BattleTentLobby_EventScript_GivePrize)
     }
     special(SavePlayerParty)
     msgbox(FallarborTown_BattleTentLobby_Text_WelcomeToBattleTent, MSGBOX_DEFAULT)

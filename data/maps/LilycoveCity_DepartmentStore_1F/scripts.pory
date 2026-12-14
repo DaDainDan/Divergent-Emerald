@@ -128,10 +128,9 @@ text LilycoveCity_DepartmentStore_1F_Text_Azumarill {
 }
 
 text LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign {
-	"1F: SERVICE COUNTER
-	    LOTTERY CORNER
-
-	2F: TRAINER'S ZONE
+	"1F: SERVICE COUNTER\n"
+	"    LOTTERY CORNER\p"
+	"2F: TRAINER'S ZONE
 
 	3F: BATTLE COLLECTION
 

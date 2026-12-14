@@ -167,7 +167,7 @@ script DewfordTown_Hall_EventScript_DebateReact1 {
         applymovement(LOCALID_PLAYER, Common_Movement_StepFasterRight)
     	waitmovement(0)
     }
-    end
+    return
 }
 
 script DewfordTown_Hall_EventScript_DebateReact2 {
@@ -183,7 +183,7 @@ script DewfordTown_Hall_EventScript_DebateReact2 {
         applymovement(LOCALID_PLAYER, Common_Movement_StepFasterLeft)
     }
 	waitmovement(0)
-    end
+    return
 }
 
 script DewfordTown_Hall_EventScript_SludgeBombMan {

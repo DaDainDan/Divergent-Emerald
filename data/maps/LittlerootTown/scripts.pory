@@ -167,10 +167,10 @@ script LittlerootTown_EventScript_BeginDexUpgradeScene {
     end
 }
 
-script LittlerootTown_EventScript_FatManOld {
-    msgbox(LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC)
-    end
-}
+// script LittlerootTown_EventScript_FatManOld {
+//     msgbox(LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC)
+//     end
+// }
 
 script LittlerootTown_EventScript_Boy {
     msgbox(LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC)

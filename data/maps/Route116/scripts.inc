@@ -194,24 +194,6 @@ Route116_EventScript_Briney::
 	release_end
 
 
-Route116_EventScript_BrineyTriggerOld::
-# 110 "data/maps/Route116/scripts.pory"
-	lockall
-# 111 "data/maps/Route116/scripts.pory"
-	applymovement LOCALID_ROUTE116_BRINEY, Common_Movement_StepFasterRight
-# 112 "data/maps/Route116/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_StepFasterLeft
-# 113 "data/maps/Route116/scripts.pory"
-	waitmovement 0
-# 114 "data/maps/Route116/scripts.pory"
-	msgbox Route116_Text_ScoundrelMadeOffWithPeeko, MSGBOX_DEFAULT
-# 115 "data/maps/Route116/scripts.pory"
-	setvar VAR_ROUTE116_STATE, 2
-# 116 "data/maps/Route116/scripts.pory"
-	releaseall
-	end
-
-
 Route116_EventScript_BrineyTrigger::
 # 121 "data/maps/Route116/scripts.pory"
 	lockall

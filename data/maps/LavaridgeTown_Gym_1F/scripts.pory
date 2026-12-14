@@ -87,10 +87,11 @@ script LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated {
     setflag(FLAG_HIDE_MAUVILLE_GYM_WATTSON)
     clearflag(FLAG_HIDE_MAUVILLE_CITY_WATTSON)
     if (giveitem(ITEM_HM_SURF) == FALSE) {
-        goto(Common_EventScript_BagIsFull)
+        call(Common_EventScript_BagIsFull)
+    } else {
+        msgbox(LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT)
+        setflag(FLAG_RECEIVED_HM_SURF)
     }
-    msgbox(LavaridgeTown_Gym_1F_Text_ExplainOverheat, MSGBOX_DEFAULT)
-    setflag(FLAG_RECEIVED_HM_SURF)
     closemessage
     delay(30)
     playfanfare(MUS_REGISTER_MATCH_CALL)

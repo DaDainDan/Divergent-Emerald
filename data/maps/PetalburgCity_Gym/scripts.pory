@@ -346,7 +346,7 @@ script PetalburgCity_Gym_EventScript_WallysDadArrives {
 	}
 	waitmovement(0)
     removeobject(LOCALID_PETALBURG_GYM_WALLYS_DAD)
-    setvar(VAR_PETALBURG_CITY_STATE, 4)
+    setvar(VAR_PETALBURG_CITY_STATE, 6)
     clearflag(FLAG_HIDE_PETALBURG_CITY_WALLYS_DAD)
     warp(MAP_PETALBURG_CITY, 15, 8)
     waitstate

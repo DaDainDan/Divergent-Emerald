@@ -311,7 +311,7 @@ DewfordTown_Hall_EventScript_DebateReact1::
 	compare VAR_0x8008, 0
 	goto_if_eq DewfordTown_Hall_EventScript_DebateReact1_3
 DewfordTown_Hall_EventScript_DebateReact1_1:
-	end
+	return
 
 DewfordTown_Hall_EventScript_DebateReact1_2:
 # 167 "data/maps/DewfordTown_Hall/scripts.pory"
@@ -341,7 +341,7 @@ DewfordTown_Hall_EventScript_DebateReact2::
 DewfordTown_Hall_EventScript_DebateReact2_1:
 # 185 "data/maps/DewfordTown_Hall/scripts.pory"
 	waitmovement 0
-	end
+	return
 
 DewfordTown_Hall_EventScript_DebateReact2_2:
 # 177 "data/maps/DewfordTown_Hall/scripts.pory"

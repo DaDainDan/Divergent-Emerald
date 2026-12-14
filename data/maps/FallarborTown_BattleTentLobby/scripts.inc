@@ -73,478 +73,483 @@ FallarborTown_BattleTentLobby_EventScript_WonChallenge::
 	playse SE_SAVE
 # 41 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitse
+# 42 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	goto FallarborTown_BattleTentLobby_EventScript_GivePrize
+	return
+
+
+FallarborTown_BattleTentLobby_EventScript_GivePrize::
+# 46 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox FallarborTown_BattleTentLobby_Text_PresentYouWithPrize, MSGBOX_DEFAULT
+# 47 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	fallarbortent_giveprize
+# 48 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq FallarborTown_BattleTentLobby_EventScript_GivePrize_2
+# 52 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
+# 53 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	message FallarborTown_BattleTentLobby_Text_ReceivedPrize
+# 54 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	waitmessage
+# 55 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	playfanfare MUS_OBTAIN_ITEM
+# 56 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	waitfanfare
+# 57 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT
+FallarborTown_BattleTentLobby_EventScript_GivePrize_1:
+# 59 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	closemessage
+# 60 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+# 61 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	releaseall
 	end
+
+FallarborTown_BattleTentLobby_EventScript_GivePrize_2:
+# 49 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox FallarborTown_BattleTentLobby_Text_BagFullReturnForPrize, MSGBOX_DEFAULT
+# 50 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	waitmessage
+	goto FallarborTown_BattleTentLobby_EventScript_GivePrize_1
 
 
 FallarborTown_BattleTentLobby_EventScript_LostChallenge::
-# 46 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 66 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lockall
-# 47 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 67 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	message FallarborTown_BattleTentLobby_Text_ThankYouWaitWhileSaving
-# 48 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 68 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitmessage
-# 49 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 69 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_LVL_MODE, FRONTIER_LVL_50
-# 50 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 70 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	fallarbortent_save 0
-# 51 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 71 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	playse SE_SAVE
-# 52 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 72 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitse
-# 53 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 73 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT
-# 54 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 74 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	closemessage
-# 55 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 75 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-# 56 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 76 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	releaseall
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_ResumeChallenge::
-# 61 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 81 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lockall
-# 62 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 82 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	message FallarborTown_BattleTentLobby_Text_LookingForwardToArrival
-# 63 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 83 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitmessage
-# 64 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 84 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	fallarbortent_save CHALLENGE_STATUS_SAVING
-# 65 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 85 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	playse SE_SAVE
-# 66 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 86 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitse
-# 67 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 87 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_PAUSED, FALSE
-# 68 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 88 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-# 69 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 89 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_EnterChallenge
 	return
 
 
 FallarborTown_BattleTentLobby_EventScript_Attendant::
-# 73 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 93 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lock_faceplayer
-# 74 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 94 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	fallarbortent_getprize
-# 75 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 95 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, ITEM_NONE
 	goto_if_ne FallarborTown_BattleTentLobby_EventScript_Attendant_2
-# 98 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	special SavePlayerParty
-# 99 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_WelcomeToBattleTent, MSGBOX_DEFAULT
+FallarborTown_BattleTentLobby_EventScript_Attendant_1:
 # 100 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	special SavePlayerParty
+# 101 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox FallarborTown_BattleTentLobby_Text_WelcomeToBattleTent, MSGBOX_DEFAULT
+# 102 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge
 	end
 
 FallarborTown_BattleTentLobby_EventScript_Attendant_2:
-# 76 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 96 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lockall
-# 77 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 97 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_BeatThreeTrainers, MSGBOX_DEFAULT
-# 78 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_PresentYouWithPrize, MSGBOX_DEFAULT
-# 79 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	fallarbortent_giveprize
-# 80 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq FallarborTown_BattleTentLobby_EventScript_Attendant_5
-# 86 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
-# 87 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	message FallarborTown_BattleTentLobby_Text_ReceivedPrize
-# 88 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitmessage
-# 89 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	playfanfare MUS_OBTAIN_ITEM
-# 90 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitfanfare
-# 91 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2, MSGBOX_DEFAULT
-# 92 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	closemessage
-# 93 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-FallarborTown_BattleTentLobby_EventScript_Attendant_4:
-# 95 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	releaseall
-	end
-
-FallarborTown_BattleTentLobby_EventScript_Attendant_5:
-# 81 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_BagFullReturnForPrize, MSGBOX_DEFAULT
-# 82 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitmessage
-# 83 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	closemessage
-# 84 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-	goto FallarborTown_BattleTentLobby_EventScript_Attendant_4
+# 98 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	goto FallarborTown_BattleTentLobby_EventScript_GivePrize
+	goto FallarborTown_BattleTentLobby_EventScript_Attendant_1
 
 
 FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge::
-# 105 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	message FallarborTown_BattleTentLobby_Text_TakeChallenge
-# 106 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitmessage
 # 107 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	multichoice 17, 6, MULTI_CHALLENGEINFO, FALSE
+	message FallarborTown_BattleTentLobby_Text_TakeChallenge
 # 108 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	switch VAR_RESULT
+	waitmessage
 # 109 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 0, FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_3
+	multichoice 17, 6, MULTI_CHALLENGEINFO, FALSE
 # 110 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	switch VAR_RESULT
+# 111 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case 0, FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_3
+# 112 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case 1, FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_4
-# 113 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 115 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case 2, FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_5
-# 114 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 116 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case MULTI_B_PRESSED, FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_5
 FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_1:
 	end
 
 FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_3:
-# 109 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 111 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_1
 
 FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_4:
-# 111 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 113 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_ExplainFallarborTent, MSGBOX_DEFAULT
-# 112 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 114 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_1
 
 FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_5:
-# 115 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 117 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_CancelChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_AskEnterChallenge_1
 
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge::
-# 121 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA
-# 122 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
 # 123 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_RESULT, 2
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_ARENA
 # 124 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_checkineligible
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
 # 125 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	setvar VAR_RESULT, 2
+# 126 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	frontier_checkineligible
+# 127 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	compare VAR_0x8004, TRUE
 	goto_if_eq FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_2
-# 132 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_LVL_MODE, FRONTIER_LVL_TENT
-# 133 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_SelectThreeMons, MSGBOX_DEFAULT
 # 134 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	frontier_set FRONTIER_DATA_LVL_MODE, FRONTIER_LVL_TENT
 # 135 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_0x8004, 2
+	msgbox FallarborTown_BattleTentLobby_Text_SelectThreeMons, MSGBOX_DEFAULT
 # 136 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	choosepartyforbattlefrontier FRONTIER_PARTY_SIZE
+	fadescreen FADE_TO_BLACK
 # 137 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	setvar VAR_0x8004, 2
+# 138 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	choosepartyforbattlefrontier FRONTIER_PARTY_SIZE
+# 139 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_5
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_4:
-# 140 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_SaveBeforeChallenge, MSGBOX_YESNO
-# 141 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	switch VAR_RESULT
 # 142 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case YES, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_13
+	msgbox FallarborTown_BattleTentLobby_Text_SaveBeforeChallenge, MSGBOX_YESNO
 # 143 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case NO, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_14
+	switch VAR_RESULT
 # 144 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case YES, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_13
+# 145 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case NO, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_14
+# 146 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case MULTI_B_PRESSED, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_14
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_11:
 	end
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_2:
-# 126 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	switch VAR_RESULT
-# 127 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case FRONTIER_LVL_50, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_9
 # 128 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	switch VAR_RESULT
+# 129 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case FRONTIER_LVL_50, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_9
+# 130 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case FRONTIER_LVL_OPEN, FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_10
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_7:
 	release_end
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_5:
-# 138 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 140 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_4
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_9:
-# 127 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 129 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_7
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_10:
-# 128 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 130 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_7
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_13:
-# 142 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 144 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_11
 
 FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_14:
-# 145 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 147 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_TryEnterChallenge_11
 
 
 FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge::
-# 151 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 0
-# 152 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
 # 153 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	fallarbortent_init
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 # 154 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
+	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
 # 155 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_PAUSED, FALSE
+	fallarbortent_init
 # 156 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	special LoadPlayerParty
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
 # 157 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	closemessage
+	frontier_set FRONTIER_DATA_PAUSED, FALSE
 # 158 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	delay 2
+	special LoadPlayerParty
 # 159 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	call Common_EventScript_SaveGame
+	closemessage
 # 160 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+	delay 2
 # 161 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	call Common_EventScript_SaveGame
+# 162 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+# 163 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge_2
 FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge_1:
-# 165 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 167 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_EnterChallenge
 	end
 
 FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge_2:
-# 162 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 164 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
-# 163 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 165 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_CancelChallenge
 	goto FallarborTown_BattleTentLobby_EventScript_SaveBeforeChallenge_1
 
 
 FallarborTown_BattleTentLobby_EventScript_EnterChallenge::
-# 170 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	special SavePlayerParty
-# 171 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	frontier_setpartyorder FRONTIER_PARTY_SIZE
 # 172 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_GuideYouToBattleTent, MSGBOX_DEFAULT
+	special SavePlayerParty
 # 173 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	closemessage
+	frontier_setpartyorder FRONTIER_PARTY_SIZE
 # 174 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	applymovement LOCALID_FALLARBOR_TENT_ATTENDANT, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
+	msgbox FallarborTown_BattleTentLobby_Text_GuideYouToBattleTent, MSGBOX_DEFAULT
 # 175 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	applymovement LOCALID_PLAYER, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
+	closemessage
 # 176 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_FALLARBOR_TENT_ATTENDANT, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
 # 177 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	opendoor 6, 1
+	applymovement LOCALID_PLAYER, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0
 # 178 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitdooranim
-# 179 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	applymovement LOCALID_FALLARBOR_TENT_ATTENDANT, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_1
-# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	applymovement LOCALID_PLAYER, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_2
-# 181 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitmovement 0
-# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	closedoor 6, 1
-# 183 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 179 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	opendoor 6, 1
+# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitdooranim
+# 181 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	applymovement LOCALID_FALLARBOR_TENT_ATTENDANT, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_1
+# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	applymovement LOCALID_PLAYER, FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_2
+# 183 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	waitmovement 0
 # 184 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	warp MAP_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR, 2, 7
+	closedoor 6, 1
 # 185 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	waitdooranim
 # 186 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	warp MAP_FALLARBOR_TOWN_BATTLE_TENT_CORRIDOR, 2, 7
+# 187 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+# 188 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	waitstate
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_LoadPartyCancelChallenge::
-# 191 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 193 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	special LoadPlayerParty
-# 192 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 194 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_CancelChallenge
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_CancelChallenge::
-# 197 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 199 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge, MSGBOX_DEFAULT
 	release_end
 
 
 FallarborTown_BattleTentLobby_EventScript_Hiker::
-# 202 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 204 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_CameToCampOut, MSGBOX_NPC
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_LittleBoy::
-# 207 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 209 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid, MSGBOX_NPC
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_Lass::
-# 212 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 214 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lock_faceplayer
-# 213 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 215 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto_if_unset FLAG_RECEIVED_TM_FRUSTRATION, FallarborTown_BattleTentLobby_EventScript_Lass_2
 FallarborTown_BattleTentLobby_EventScript_Lass_1:
-# 220 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 222 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_PowerOfHatred, MSGBOX_DEFAULT
 	release_end
 
 FallarborTown_BattleTentLobby_EventScript_Lass_2:
-# 214 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 216 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_YouLookSoft, MSGBOX_NPC
 	giveitem ITEM_TM_FRUSTRATION
 # 0 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq FallarborTown_BattleTentLobby_EventScript_Lass_5
 FallarborTown_BattleTentLobby_EventScript_Lass_4:
-# 218 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 220 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	setflag FLAG_RECEIVED_TM_FRUSTRATION
 	goto FallarborTown_BattleTentLobby_EventScript_Lass_1
 
 FallarborTown_BattleTentLobby_EventScript_Lass_5:
-# 216 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 218 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto Common_EventScript_ShowBagIsFull
 	goto FallarborTown_BattleTentLobby_EventScript_Lass_4
 
 
 FallarborTown_BattleTentLobby_EventScript_Scott::
-# 225 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 227 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	lock_faceplayer
-# 226 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 228 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto_if_set FLAG_MET_SCOTT_IN_FALLARBOR, FallarborTown_BattleTentLobby_EventScript_Scott_2
-# 230 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone, MSGBOX_DEFAULT
-# 231 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	addvar VAR_SCOTT_STATE, 1
 # 232 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone, MSGBOX_DEFAULT
+# 233 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	addvar VAR_SCOTT_STATE, 1
+# 234 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	setflag FLAG_MET_SCOTT_IN_FALLARBOR
 	release_end
 
 FallarborTown_BattleTentLobby_EventScript_Scott_2:
-# 227 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 229 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox FallarborTown_BattleTentLobby_Text_ScottMakeChallenge, MSGBOX_DEFAULT
 	release_end
 
 
 FallarborTown_BattleTentLobby_EventScript_RulesBoard::
-# 237 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	lockall
-# 238 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	msgbox BattleFrontier_BattleArenaLobby_Text_RulesAreListed, MSGBOX_DEFAULT
 # 239 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	lockall
+# 240 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	msgbox BattleFrontier_BattleArenaLobby_Text_RulesAreListed, MSGBOX_DEFAULT
+# 241 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	end
 
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard::
-# 244 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading
-# 245 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	waitmessage
 # 246 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	multichoice 17, 0, MULTI_FALLARBOR_TENT_RULES, FALSE
+	message BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading
 # 247 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	switch VAR_RESULT
+	waitmessage
 # 248 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 0, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_3
+	multichoice 17, 0, MULTI_FALLARBOR_TENT_RULES, FALSE
 # 249 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 1, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_4
+	switch VAR_RESULT
 # 250 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 2, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_5
+	case 0, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_3
 # 251 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 3, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_6
+	case 1, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_4
 # 252 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 4, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_7
+	case 2, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_5
 # 253 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
-	case 5, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_8
+	case 3, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_6
 # 254 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case 4, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_7
+# 255 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+	case 5, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_8
+# 256 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	case MULTI_B_PRESSED, FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_8
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1:
-# 258 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 260 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard
 	end
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_3:
-# 248 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 250 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox BattleTentLobby_Text_ExplainLevelRules, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_4:
-# 249 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 251 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattleArenaLobby_Text_ExplainBattleRules, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_5:
-# 250 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 252 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattleArenaLobby_Text_ExplainMindRules, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_6:
-# 251 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 253 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattleArenaLobby_Text_ExplainSkillRules, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_7:
-# 252 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 254 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	msgbox BattleFrontier_BattleArenaLobby_Text_ExplainBodyRules, MSGBOX_DEFAULT
 	goto FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_1
 
 FallarborTown_BattleTentLobby_EventScript_ReadRulesBoard_8:
-# 255 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 257 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	releaseall
 	end
 
 
-# 174 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 176 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_0:
-# 174 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 176 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 174 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 176 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 174 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 176 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
 	step_end
 
-# 179 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 181 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_1:
-# 179 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 181 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 179 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 181 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	set_invisible
 	step_end
 
-# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 FallarborTown_BattleTentLobby_EventScript_EnterChallenge_Movement_2:
-# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	walk_up
-# 180 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 182 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	set_invisible
 	step_end
 
 FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid::
-# 262 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 264 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "Fufufufufu.\p"
 	.string "I'm going to make everyone think\n"
 	.string "I'm just a kid and let them play down.\p"
@@ -552,14 +557,14 @@ FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid::
 	.string "the title!$"
 
 FallarborTown_BattleTentLobby_Text_YouLookSoft::
-# 272 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 274 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "You look kind of soft, kid.\p"
 	.string "You should toughen up or some other\n"
 	.string "trainer's going to eat you alive.\p"
 	.string "Here's a TM to help you out.$"
 
 FallarborTown_BattleTentLobby_Text_PowerOfHatred::
-# 281 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 283 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "That TM is more powerful the angrier\n"
 	.string "your POKéMON becomes.\p"
 	.string "Being nice might make you feel better,\n"
@@ -567,7 +572,7 @@ FallarborTown_BattleTentLobby_Text_PowerOfHatred::
 	.string "winning, no matter the cost.$"
 
 FallarborTown_BattleTentLobby_Text_CameToCampOut::
-# 290 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 292 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "I heard something about some tent,\n"
 	.string "so I came to camp out.\p"
 	.string "I didn't know that tents these days\n"
@@ -576,7 +581,7 @@ FallarborTown_BattleTentLobby_Text_CameToCampOut::
 	.string "my hand at battling!$"
 
 FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone::
-# 301 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 303 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "{SPEAKER NAME_SCOTT}Hi, {PLAYER}{KUN}!\n"
 	.string "So you came out to this BATTLE TENT!\p"
 	.string "The people in these parts tend to be\n"
@@ -592,7 +597,7 @@ FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone::
 	.string "Keep working at it!$"
 
 FallarborTown_BattleTentLobby_Text_ScottMakeChallenge::
-# 323 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
+# 325 "data/maps/FallarborTown_BattleTentLobby/scripts.pory"
 	.string "{SPEAKER NAME_SCOTT}Instead of wasting your\n"
 	.string "time with the likes of me, why not\l"
 	.string "make a challenge?$"

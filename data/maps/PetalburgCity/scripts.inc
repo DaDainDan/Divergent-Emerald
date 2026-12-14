@@ -754,10 +754,12 @@ PetalburgCity_EventScript_WallyBattle_20:
 	msgbox PetalburgCity_EventScript_WallyBattle_Text_1, MSGBOX_DEFAULT
 PetalburgCity_EventScript_WallyBattle_24:
 # 388 "data/maps/PetalburgCity/scripts.pory"
-	setvar VAR_WALLY_CALL_STEP_COUNTER, 0
+	setvar VAR_PETALBURG_CITY_STATE, 5
 # 389 "data/maps/PetalburgCity/scripts.pory"
-	setflag FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL
+	setvar VAR_WALLY_CALL_STEP_COUNTER, 0
 # 390 "data/maps/PetalburgCity/scripts.pory"
+	setflag FLAG_ENABLE_FIRST_WALLY_POKENAV_CALL
+# 391 "data/maps/PetalburgCity/scripts.pory"
 	releaseall
 	end
 
@@ -824,17 +826,17 @@ PetalburgCity_EventScript_WallyBattle_25:
 
 
 PetalburgCity_EventScript_GuardSpirit::
-# 395 "data/maps/PetalburgCity/scripts.pory"
-	lock_faceplayer
 # 396 "data/maps/PetalburgCity/scripts.pory"
+	lock_faceplayer
+# 397 "data/maps/PetalburgCity/scripts.pory"
 	msgbox PetalburgCity_EventScript_GuardSpirit_Text_0, MSGBOX_DEFAULT
 	release_end
 
 
 PetalburgCity_EventScript_GuardStrength::
-# 407 "data/maps/PetalburgCity/scripts.pory"
-	lock_faceplayer
 # 408 "data/maps/PetalburgCity/scripts.pory"
+	lock_faceplayer
+# 409 "data/maps/PetalburgCity/scripts.pory"
 	msgbox PetalburgCity_EventScript_GuardStrength_Text_0, MSGBOX_DEFAULT
 	release_end
 
@@ -1628,7 +1630,7 @@ PetalburgCity_EventScript_WallyBattle_Text_3:
 	.string "Just as strong as always.$"
 
 PetalburgCity_EventScript_GuardSpirit_Text_0:
-# 396 "data/maps/PetalburgCity/scripts.pory"
+# 397 "data/maps/PetalburgCity/scripts.pory"
 	.string "You are approaching the entrance to\n"
 	.string "Petalburg Dojo's Path of Spirit.\p"
 	.string "I'm afraid you are not strong enough\n"
@@ -1636,7 +1638,7 @@ PetalburgCity_EventScript_GuardSpirit_Text_0:
 	.string "Come back with more experience.$"
 
 PetalburgCity_EventScript_GuardStrength_Text_0:
-# 408 "data/maps/PetalburgCity/scripts.pory"
+# 409 "data/maps/PetalburgCity/scripts.pory"
 	.string "You are approaching the entrance to\n"
 	.string "Petalburg Dojo's Path of Power.\p"
 	.string "I'm afraid you are not strong enough\n"
@@ -1644,13 +1646,13 @@ PetalburgCity_EventScript_GuardStrength_Text_0:
 	.string "Come back with more experience.$"
 
 PetalburgCity_Text_WhereIsWally::
-# 418 "data/maps/PetalburgCity/scripts.pory"
+# 419 "data/maps/PetalburgCity/scripts.pory"
 	.string "Where has our WALLY gone?\p"
 	.string "We have to leave for VERDANTURF TOWN\n"
 	.string "very soon…$"
 
 PetalburgCity_Text_AreYouRookieTrainer::
-# 425 "data/maps/PetalburgCity/scripts.pory"
+# 426 "data/maps/PetalburgCity/scripts.pory"
 	.string "Hiya! Are you maybe…\n"
 	.string "A rookie TRAINER?\p"
 	.string "Do you know what POKéMON TRAINERS\n"
@@ -1659,16 +1661,16 @@ PetalburgCity_Text_AreYouRookieTrainer::
 	.string "is in the town.$"
 
 PetalburgCity_Text_ThisIsPetalburgGym::
-# 436 "data/maps/PetalburgCity/scripts.pory"
+# 437 "data/maps/PetalburgCity/scripts.pory"
 	.string "See? This is PETALBURG CITY's GYM.$"
 
 PetalburgCity_Text_ThisIsGymSign::
-# 440 "data/maps/PetalburgCity/scripts.pory"
+# 441 "data/maps/PetalburgCity/scripts.pory"
 	.string "This is the GYM's sign. Look for it\n"
 	.string "whenever you're looking for a GYM.$"
 
 PetalburgCity_Text_WaterReflection::
-# 445 "data/maps/PetalburgCity/scripts.pory"
+# 446 "data/maps/PetalburgCity/scripts.pory"
 	.string "My face is reflected in the water.\p"
 	.string "It's a shining grin full of hope…\p"
 	.string "Or it could be a look of somber silence\n"
@@ -1676,39 +1678,39 @@ PetalburgCity_Text_WaterReflection::
 	.string "What do you see reflected in your face?$"
 
 PetalburgCity_Text_FullPartyExplanation::
-# 456 "data/maps/PetalburgCity/scripts.pory"
+# 457 "data/maps/PetalburgCity/scripts.pory"
 	.string "Let's say you have six POKéMON.\n"
 	.string "If you catch another one…\p"
 	.string "It is automatically sent to a STORAGE\n"
 	.string "BOX over a PC connection.$"
 
 PetalburgCity_Text_GymSign::
-# 464 "data/maps/PetalburgCity/scripts.pory"
+# 465 "data/maps/PetalburgCity/scripts.pory"
 	.string "PETALBURG CITY POKéMON GYM\n"
 	.string "LEADER: NORMAN\l"
 	.string "“A man in pursuit of power!”$"
 
 PetalburgCity_Text_CitySign::
-# 470 "data/maps/PetalburgCity/scripts.pory"
+# 471 "data/maps/PetalburgCity/scripts.pory"
 	.string "PETALBURG CITY\n"
 	.string "“Where people mingle with nature.”$"
 
 PetalburgCity_Text_NormansLodgeSign::
-# 475 "data/maps/PetalburgCity/scripts.pory"
+# 476 "data/maps/PetalburgCity/scripts.pory"
 	.string "NORMAN'S LODGE$"
 
 PetalburgCity_Text_WallyHouseSign::
-# 479 "data/maps/PetalburgCity/scripts.pory"
+# 480 "data/maps/PetalburgCity/scripts.pory"
 	.string "WALLY'S HOUSE$"
 
 PetalburgCity_Text_AreYouATrainer::
-# 483 "data/maps/PetalburgCity/scripts.pory"
+# 484 "data/maps/PetalburgCity/scripts.pory"
 	.string "Excuse me!\p"
 	.string "Let me guess, from the way you're\n"
 	.string "dressed, are you a POKéMON TRAINER?$"
 
 PetalburgCity_Text_WellMaybeNot::
-# 490 "data/maps/PetalburgCity/scripts.pory"
+# 491 "data/maps/PetalburgCity/scripts.pory"
 	.string "… … … … … …\p"
 	.string "Well, maybe not.\n"
 	.string "Your clothes aren't all that dirty.\p"
@@ -1716,7 +1718,7 @@ PetalburgCity_Text_WellMaybeNot::
 	.string "or maybe you're just an ordinary kid.$"
 
 PetalburgCity_Text_ImLookingForTalentedTrainers::
-# 500 "data/maps/PetalburgCity/scripts.pory"
+# 501 "data/maps/PetalburgCity/scripts.pory"
 	.string "I'm roaming the land in search of\n"
 	.string "talented TRAINERS.\p"
 	.string "I'm sorry to have taken your time.$"

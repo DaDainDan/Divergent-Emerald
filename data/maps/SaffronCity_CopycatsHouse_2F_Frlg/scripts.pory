@@ -59,10 +59,10 @@ text SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale {
 	I asked you.
 
 	{PLAYER}: Pardon?
-	You're weird!
-	 
-	COPYCAT: Hmm? Quit mimicking?
-	But that's my favorite hobby!"
+	You're weird!\l"
+	" \l"
+	"COPYCAT: Hmm? Quit mimicking?\l"
+	"But that's my favorite hobby!"
 }
 
 text Text_MimicTeach {

@@ -160,11 +160,12 @@ LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_18:
 	msgbox LilycoveCity_DepartmentStoreRooftop_Text_CanOfDrinkDroppedDown, MSGBOX_DEFAULT
 # 96 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	call LilycoveCity_DepartmentStoreRooftop_EventScript_GiveDrink
-# 97 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	call LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink
-# 98 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	call LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink
-# 99 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	random 64
+# 0 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_24
+LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_23:
+# 103 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseNewDrink
 	end
 
@@ -225,112 +226,117 @@ LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_22:
 	removemoney 800
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_18
 
+LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_24:
+# 98 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	call LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink
+	random 64
+# 0 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_26
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_23
+
+LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_26:
+# 100 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	call LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink_23
+
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_GiveDrink::
-# 104 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 108 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	additem VAR_TEMP_0
-# 105 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 109 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	bufferitemname STR_VAR_2, VAR_TEMP_0
-# 106 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 110 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	bufferstdstring STR_VAR_3, STDSTRING_ITEMS
-# 107 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 111 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
 	return
 
 
-LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink::
-	random 64
-# 0 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	compare VAR_RESULT, 0
-	goto_if_ne LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_2
+LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink::
 	checkitemspace VAR_TEMP_0
 # 0 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	compare VAR_RESULT, FALSE
-	goto_if_eq LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_3
-LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_1:
-# 118 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	playse SE_VEND
+	goto_if_eq LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink_2
+LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink_1:
 # 119 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	msgbox LilycoveCity_DepartmentStoreRooftop_Text_ExtraCanOfDrinkDroppedDown, MSGBOX_DEFAULT
+	playse SE_VEND
 # 120 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	msgbox LilycoveCity_DepartmentStoreRooftop_Text_ExtraCanOfDrinkDroppedDown, MSGBOX_DEFAULT
+# 121 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	call LilycoveCity_DepartmentStoreRooftop_EventScript_GiveDrink
 	return
 
-LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_2:
-# 113 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseNewDrink
-	goto LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_1
-
-LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_3:
-# 116 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink_2:
+# 117 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_NoRoomForDrink
-	goto LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink_1
+	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink_1
 
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseNewDrink::
-# 125 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	message LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike
 # 126 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	waitmessage
+	message LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike
 # 127 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	waitmessage
+# 128 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink
 	end
 
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_NoRoomForDrink::
-# 132 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	msgbox gText_TheBagIsFull, MSGBOX_DEFAULT
 # 133 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	msgbox gText_TheBagIsFull, MSGBOX_DEFAULT
+# 134 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	goto LilycoveCity_DepartmentStoreRooftop_EventScript_ExitVendingMachine
 	end
 
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_ExitVendingMachine::
-# 138 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
-	hidemoneybox
 # 139 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+	hidemoneybox
+# 140 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	releaseall
 	end
 
 
 LilycoveCity_DepartmentStoreRooftop_Text_SetDatesForClearOutSales::
-# 143 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 144 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Don't they have set dates for their\n"
 	.string "clear-out sales?\p"
 	.string "I watch TV, but they never show any\n"
 	.string "commercials.$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_BeenWaitingForClearOutSale::
-# 151 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 152 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Yes! I've been waiting a long time for\n"
 	.string "this clear-out sale.\p"
 	.string "They have items that you can only get\n"
 	.string "here. I'm going to load up, that I am!$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_BoneDryThirsty::
-# 159 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 160 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Ohh… I'm bone-dry thirsty!$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike::
-# 163 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 164 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "It's a VENDING MACHINE.\n"
 	.string "Which drink would you like?$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_CanOfDrinkDroppedDown::
-# 168 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 169 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Clang!\p"
 	.string "A can of {STR_VAR_1} dropped down.$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_ExtraCanOfDrinkDroppedDown::
-# 174 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 175 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Clang!\p"
 	.string "Score! An extra can of {STR_VAR_1}\n"
 	.string "dropped down!$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_NotEnoughMoney::
-# 181 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 182 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Not enough money…$"
 
 LilycoveCity_DepartmentStoreRooftop_Text_DecidedAgainstBuyingDrink::
-# 185 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
+# 186 "data/maps/LilycoveCity_DepartmentStoreRooftop/scripts.pory"
 	.string "Decided against buying a drink.$"

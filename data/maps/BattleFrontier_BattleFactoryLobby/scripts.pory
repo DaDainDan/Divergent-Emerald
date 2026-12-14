@@ -57,6 +57,24 @@ script BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints {
     factory_save(0)
     playse(SE_SAVE)
     waitse
+    goto(BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle)
+}
+
+script BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge {
+    lockall
+    message(BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults)
+    waitmessage
+    frontier_checkairshow
+    special(LoadPlayerParty)
+    callnative(UpdateFollowingPokemon)
+    factory_set(FACTORY_DATA_WIN_STREAK_ACTIVE, FALSE)
+    factory_save(0)
+    playse(SE_SAVE)
+    waitse
+    goto(BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle)
+}
+
+script BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle {
     frontier_get(FRONTIER_DATA_RECORD_DISABLED)
     if (var(VAR_RESULT) == FALSE) {
         message(BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch)
@@ -71,19 +89,6 @@ script BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints {
     setvar(VAR_TEMP_CHALLENGE_STATUS, 255)
     releaseall
     end
-}
-
-script BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge {
-    lockall
-    message(BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults)
-    waitmessage
-    frontier_checkairshow
-    special(LoadPlayerParty)
-    callnative(UpdateFollowingPokemon)
-    factory_set(FACTORY_DATA_WIN_STREAK_ACTIVE, FALSE)
-    factory_save(0)
-    playse(SE_SAVE)
-    waitse
 }
 
 script BattleFrontier_BattleFactoryLobby_EventScript_ResumeChallenge {

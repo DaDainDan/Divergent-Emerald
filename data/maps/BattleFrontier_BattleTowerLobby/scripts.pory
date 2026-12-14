@@ -785,17 +785,13 @@ text BattleFrontier_BattleTowerLobby_Text_DidntSaveBeforeQuitting {
 
 text BattleFrontier_BattleTowerLobby_Text_CongratsBeatenSeven {
 	"Congratulations!
-	You've beaten all seven TRAINERS!
-
-	"
+	You've beaten all seven TRAINERS!\p"
 }
 
 // Unused
 text BattleFrontier_BattleTowerLobby_Text_EarnedFabulousPrize {
 	"For beating seven TRAINERS in a row,
-	you have earned this fabulous prize!
-
-	"
+	you have earned this fabulous prize!\p"
 }
 
 text BattleFrontier_BattleTowerLobby_Text_ReceivedPrize {
@@ -812,9 +808,7 @@ text BattleFrontier_BattleTowerLobby_Text_BagFullMakeRoom {
 }
 
 text BattleFrontier_BattleTowerLobby_Text_ThankYouForPlaying {
-	"Thank you for playing!
-
-	"
+	"Thank you for playing!\p"
 }
 
 text BattleFrontier_BattleTowerLobby_Text_RecordWillBeSaved {
@@ -823,9 +817,7 @@ text BattleFrontier_BattleTowerLobby_Text_RecordWillBeSaved {
 }
 
 text BattleFrontier_BattleTowerLobby_Text_WeveBeenWaitingForYou {
-	"We've been waiting for you!
-
-	"
+	"We've been waiting for you!\p"
 }
 
 text BattleFrontier_BattleTowerLobby_Text_ProgressWillBeSaved {

@@ -77,9 +77,7 @@ ProfBirch_EventScript_RatePokedex::
 	return
 
 ProfBirch_EventScript_GiveShinyCharm::
-	msgbox gBirchDexRatingText_OnANationwideBasis, MSGBOX_DEFAULT
 	giveitem ITEM_SHINY_CHARM
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	setflag FLAG_RECEIVED_SHINY_CHARM
-	release
-	end
+	return

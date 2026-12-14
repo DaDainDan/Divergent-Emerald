@@ -38,19 +38,19 @@ AbandonedShip_CaptainsOffice_EventScript_CaptSternAide_8:
 AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner::
 # 17 "data/maps/AbandonedShip_CaptainsOffice/scripts.pory"
 	.string "I'm investigating this ship on behalf\n"
-	.string "of CAPT. STERN.\l"
-	.string "He also asked me to find a SCANNER,\l"
+	.string "of CAPT. STERN.\p"
+	.string "He also asked me to find a SCANNER,\n"
 	.string "but I haven't had any success…$"
 
 AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner::
-# 24 "data/maps/AbandonedShip_CaptainsOffice/scripts.pory"
-	.string "Oh! That's a SCANNER!\n"
-	.string "Listen, can I get you to deliver that\l"
-	.string "to CAPT. STERN?\l"
-	.string "I want to investigate this ship a\l"
+# 25 "data/maps/AbandonedShip_CaptainsOffice/scripts.pory"
+	.string "Oh! That's a SCANNER!\p"
+	.string "Listen, can I get you to deliver that\n"
+	.string "to CAPT. STERN?\p"
+	.string "I want to investigate this ship a\n"
 	.string "little more.$"
 
 AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus::
-# 32 "data/maps/AbandonedShip_CaptainsOffice/scripts.pory"
+# 35 "data/maps/AbandonedShip_CaptainsOffice/scripts.pory"
 	.string "This ship is called S.S. CACTUS.\n"
 	.string "It seems to be from an earlier era.$"

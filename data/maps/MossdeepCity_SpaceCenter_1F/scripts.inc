@@ -707,7 +707,7 @@ MossdeepCity_SpaceCenter_1F_Text_MagmaIntentToStealNotice::
 	.string "“Please don't try to stop us.\n"
 	.string "We will take the fuel no matter what.\p"
 	.string "“Let there be more land!\n"
-	.string "TEAM MAGMA”$"
+	.string "                                          TEAM MAGMA”$"
 
 MossdeepCity_SpaceCenter_1F_Text_HaveYouSeenAnyShards::
 # 454 "data/maps/MossdeepCity_SpaceCenter_1F/scripts.pory"

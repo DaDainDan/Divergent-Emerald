@@ -81,8 +81,9 @@ SaffronCity_CopycatsHouse_2F_Text_MimickingFavoriteHobbyFemale::
 	.string "{PLAYER}: No, not me.\n"
 	.string "I asked you.\p"
 	.string "{PLAYER}: Pardon?\n"
-	.string "You're weird!\p"
-	.string "COPYCAT: Hmm? Quit mimicking?\n"
+	.string "You're weird!\l"
+	.string " \l"
+	.string "COPYCAT: Hmm? Quit mimicking?\l"
 	.string "But that's my favorite hobby!$"
 
 Text_MimicTeach::

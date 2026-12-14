@@ -155,10 +155,10 @@ script Route120_EventScript_Steven {
     release_end
 }
 
-script Route120_EventScript_BridgeKecleon {
-    msgbox(Kecleon_Text_SomethingUnseeable, MSGBOX_NPC)
-    end
-}
+// script Route120_EventScript_BridgeKecleon {
+//     msgbox(Kecleon_Text_SomethingUnseeable, MSGBOX_NPC)
+//     end
+// }
 
 script Route120_EventScript_RouteSignFortree {
     msgbox(Route120_Text_RouteSignFortree, MSGBOX_SIGN)

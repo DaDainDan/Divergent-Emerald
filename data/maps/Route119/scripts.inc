@@ -188,11 +188,11 @@ Route119_EventScript_BattleMay_1:
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route119_EventScript_BattleMay_7
 Route119_EventScript_BattleMay_6:
-# 92 "data/maps/Route119/scripts.pory"
-	setflag FLAG_RECEIVED_HM_FLY
 # 93 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_MayExplainFly, MSGBOX_DEFAULT
+	setflag FLAG_RECEIVED_HM_FLY
 # 94 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_MayExplainFly, MSGBOX_DEFAULT
+# 95 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_RivalExitScottArrive
 	end
 
@@ -213,316 +213,320 @@ Route119_EventScript_BattleMay_5:
 
 Route119_EventScript_BattleMay_7:
 # 90 "data/maps/Route119/scripts.pory"
-	goto Common_EventScript_BagIsFull
+	call Common_EventScript_BagIsFull
+# 91 "data/maps/Route119/scripts.pory"
+	clearflag FLAG_ITEM_ROUTE_119_UTILITY_UMBRELLA
 	goto Route119_EventScript_BattleMay_6
 
 
 Route119_EventScript_BattleBrendan::
-# 99 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_BrendanIntro, MSGBOX_DEFAULT
 # 100 "data/maps/Route119/scripts.pory"
-	switch VAR_STARTER_MON
+	msgbox Route119_Text_BrendanIntro, MSGBOX_DEFAULT
 # 101 "data/maps/Route119/scripts.pory"
-	case PC_CHOSE_TREECKO, Route119_EventScript_BattleBrendan_3
+	switch VAR_STARTER_MON
 # 102 "data/maps/Route119/scripts.pory"
-	case PC_CHOSE_TORCHIC, Route119_EventScript_BattleBrendan_4
+	case PC_CHOSE_TREECKO, Route119_EventScript_BattleBrendan_3
 # 103 "data/maps/Route119/scripts.pory"
+	case PC_CHOSE_TORCHIC, Route119_EventScript_BattleBrendan_4
+# 104 "data/maps/Route119/scripts.pory"
 	case PC_CHOSE_MUDKIP, Route119_EventScript_BattleBrendan_5
 Route119_EventScript_BattleBrendan_1:
-# 105 "data/maps/Route119/scripts.pory"
+# 106 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_BrendanIllGiveYouThis, MSGBOX_DEFAULT
 	giveitem ITEM_UTILITY_UMBRELLA
 # 0 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route119_EventScript_BattleBrendan_7
 Route119_EventScript_BattleBrendan_6:
-# 109 "data/maps/Route119/scripts.pory"
-	setflag FLAG_RECEIVED_HM_FLY
-# 110 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT
 # 111 "data/maps/Route119/scripts.pory"
+	setflag FLAG_RECEIVED_HM_FLY
+# 112 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT
+# 113 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_RivalExitScottArrive
 	end
 
 Route119_EventScript_BattleBrendan_3:
-# 101 "data/maps/Route119/scripts.pory"
+# 102 "data/maps/Route119/scripts.pory"
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_TORCHIC, Route119_Text_BrendanDefeat
 	goto Route119_EventScript_BattleBrendan_1
 
 Route119_EventScript_BattleBrendan_4:
-# 102 "data/maps/Route119/scripts.pory"
+# 103 "data/maps/Route119/scripts.pory"
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_MUDKIP, Route119_Text_BrendanDefeat
 	goto Route119_EventScript_BattleBrendan_1
 
 Route119_EventScript_BattleBrendan_5:
-# 103 "data/maps/Route119/scripts.pory"
+# 104 "data/maps/Route119/scripts.pory"
 	trainerbattle_no_intro TRAINER_BRENDAN_ROUTE_119_TREECKO, Route119_Text_BrendanDefeat
 	goto Route119_EventScript_BattleBrendan_1
 
 Route119_EventScript_BattleBrendan_7:
-# 107 "data/maps/Route119/scripts.pory"
-	goto Common_EventScript_BagIsFull
+# 108 "data/maps/Route119/scripts.pory"
+	call Common_EventScript_BagIsFull
+# 109 "data/maps/Route119/scripts.pory"
+	clearflag FLAG_ITEM_ROUTE_119_UTILITY_UMBRELLA
 	goto Route119_EventScript_BattleBrendan_6
 
 
 Route119_EventScript_RivalExitScottArrive::
-# 116 "data/maps/Route119/scripts.pory"
-	closemessage
-# 117 "data/maps/Route119/scripts.pory"
-	switch VAR_TEMP_1
 # 118 "data/maps/Route119/scripts.pory"
-	case 1, Route119_EventScript_RivalExitScottArrive_3
+	closemessage
 # 119 "data/maps/Route119/scripts.pory"
+	switch VAR_TEMP_1
+# 120 "data/maps/Route119/scripts.pory"
+	case 1, Route119_EventScript_RivalExitScottArrive_3
+# 121 "data/maps/Route119/scripts.pory"
 	case 2, Route119_EventScript_RivalExitScottArrive_4
 Route119_EventScript_RivalExitScottArrive_1:
-# 121 "data/maps/Route119/scripts.pory"
-	removeobject LOCALID_ROUTE119_RIVAL
-# 122 "data/maps/Route119/scripts.pory"
-	addobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 # 123 "data/maps/Route119/scripts.pory"
-	delay 30
+	removeobject LOCALID_ROUTE119_RIVAL
 # 124 "data/maps/Route119/scripts.pory"
-	switch VAR_TEMP_1
+	addobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 # 125 "data/maps/Route119/scripts.pory"
+	delay 30
+# 126 "data/maps/Route119/scripts.pory"
+	switch VAR_TEMP_1
+# 127 "data/maps/Route119/scripts.pory"
 	case 1, Route119_EventScript_RivalExitScottArrive_7
-# 128 "data/maps/Route119/scripts.pory"
+# 130 "data/maps/Route119/scripts.pory"
 	case 2, Route119_EventScript_RivalExitScottArrive_8
 Route119_EventScript_RivalExitScottArrive_5:
-# 132 "data/maps/Route119/scripts.pory"
-	waitmovement 0
-# 133 "data/maps/Route119/scripts.pory"
-	removeobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 # 134 "data/maps/Route119/scripts.pory"
-	setvar VAR_ROUTE119_STATE, 1
+	waitmovement 0
 # 135 "data/maps/Route119/scripts.pory"
-	savebgm MUS_DUMMY
+	removeobject LOCALID_ROUTE119_RIVAL_ON_BIKE
 # 136 "data/maps/Route119/scripts.pory"
-	fadedefaultbgm
+	setvar VAR_ROUTE119_STATE, 1
 # 137 "data/maps/Route119/scripts.pory"
-	delay 60
+	savebgm MUS_DUMMY
 # 138 "data/maps/Route119/scripts.pory"
-	switch VAR_TEMP_1
+	fadedefaultbgm
 # 139 "data/maps/Route119/scripts.pory"
-	case 1, Route119_EventScript_RivalExitScottArrive_11
+	delay 60
 # 140 "data/maps/Route119/scripts.pory"
+	switch VAR_TEMP_1
+# 141 "data/maps/Route119/scripts.pory"
+	case 1, Route119_EventScript_RivalExitScottArrive_11
+# 142 "data/maps/Route119/scripts.pory"
 	case 2, Route119_EventScript_RivalExitScottArrive_12
 Route119_EventScript_RivalExitScottArrive_9:
-# 142 "data/maps/Route119/scripts.pory"
-	addobject LOCALID_ROUTE119_SCOTT
-# 143 "data/maps/Route119/scripts.pory"
-	applymovement LOCALID_ROUTE119_SCOTT, Route119_EventScript_RivalExitScottArrive_Movement_4
 # 144 "data/maps/Route119/scripts.pory"
-	waitmovement 0
+	addobject LOCALID_ROUTE119_SCOTT
 # 145 "data/maps/Route119/scripts.pory"
-	addvar VAR_SCOTT_STATE, 1
+	applymovement LOCALID_ROUTE119_SCOTT, Route119_EventScript_RivalExitScottArrive_Movement_4
 # 146 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_ScottWayToGoBeSeeingYou, MSGBOX_DEFAULT
+	waitmovement 0
 # 147 "data/maps/Route119/scripts.pory"
-	closemessage
+	addvar VAR_SCOTT_STATE, 1
 # 148 "data/maps/Route119/scripts.pory"
-	switch VAR_TEMP_1
+	msgbox Route119_Text_ScottWayToGoBeSeeingYou, MSGBOX_DEFAULT
 # 149 "data/maps/Route119/scripts.pory"
-	case 1, Route119_EventScript_RivalExitScottArrive_15
+	closemessage
 # 150 "data/maps/Route119/scripts.pory"
+	switch VAR_TEMP_1
+# 151 "data/maps/Route119/scripts.pory"
+	case 1, Route119_EventScript_RivalExitScottArrive_15
+# 152 "data/maps/Route119/scripts.pory"
 	case 2, Route119_EventScript_RivalExitScottArrive_16
 Route119_EventScript_RivalExitScottArrive_13:
-# 152 "data/maps/Route119/scripts.pory"
-	waitmovement 0
-# 153 "data/maps/Route119/scripts.pory"
-	removeobject LOCALID_ROUTE119_SCOTT
 # 154 "data/maps/Route119/scripts.pory"
+	waitmovement 0
+# 155 "data/maps/Route119/scripts.pory"
+	removeobject LOCALID_ROUTE119_SCOTT
+# 156 "data/maps/Route119/scripts.pory"
 	releaseall
 	end
 
 Route119_EventScript_RivalExitScottArrive_3:
-# 118 "data/maps/Route119/scripts.pory"
+# 120 "data/maps/Route119/scripts.pory"
 	call Route119_EventScript_SetRivalPos1
 	goto Route119_EventScript_RivalExitScottArrive_1
 
 Route119_EventScript_RivalExitScottArrive_4:
-# 119 "data/maps/Route119/scripts.pory"
+# 121 "data/maps/Route119/scripts.pory"
 	call Route119_EventScript_SetRivalPos2
 	goto Route119_EventScript_RivalExitScottArrive_1
 
 Route119_EventScript_RivalExitScottArrive_7:
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_PLAYER, Route119_EventScript_RivalExitScottArrive_Movement_0
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_EventScript_RivalExitScottArrive_Movement_1
 	goto Route119_EventScript_RivalExitScottArrive_5
 
 Route119_EventScript_RivalExitScottArrive_8:
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_PLAYER, Route119_EventScript_RivalExitScottArrive_Movement_2
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_ROUTE119_RIVAL_ON_BIKE, Route119_EventScript_RivalExitScottArrive_Movement_3
 	goto Route119_EventScript_RivalExitScottArrive_5
 
 Route119_EventScript_RivalExitScottArrive_11:
-# 139 "data/maps/Route119/scripts.pory"
+# 141 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_SCOTT, 27, 25
 	goto Route119_EventScript_RivalExitScottArrive_9
 
 Route119_EventScript_RivalExitScottArrive_12:
-# 140 "data/maps/Route119/scripts.pory"
+# 142 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_SCOTT, 28, 25
 	goto Route119_EventScript_RivalExitScottArrive_9
 
 Route119_EventScript_RivalExitScottArrive_15:
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_ROUTE119_SCOTT, Route119_EventScript_RivalExitScottArrive_Movement_5
 	goto Route119_EventScript_RivalExitScottArrive_13
 
 Route119_EventScript_RivalExitScottArrive_16:
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	applymovement LOCALID_ROUTE119_SCOTT, Route119_EventScript_RivalExitScottArrive_Movement_6
 	goto Route119_EventScript_RivalExitScottArrive_13
 
 
 Route119_EventScript_SetRivalPos1::
-# 159 "data/maps/Route119/scripts.pory"
+# 161 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_RIVAL, 25, 32
-# 160 "data/maps/Route119/scripts.pory"
+# 162 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_RIVAL_ON_BIKE, 25, 32
 	return
 
 
 Route119_EventScript_SetRivalPos2::
-# 165 "data/maps/Route119/scripts.pory"
+# 167 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_RIVAL, 26, 32
-# 166 "data/maps/Route119/scripts.pory"
+# 168 "data/maps/Route119/scripts.pory"
 	setobjectxyperm LOCALID_ROUTE119_RIVAL_ON_BIKE, 26, 32
 	return
 
 
 Route119_EventScript_CyclingTriathleteM::
-# 171 "data/maps/Route119/scripts.pory"
+# 173 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_TallGrassSnaresBikeTires, MSGBOX_NPC
 	end
 
 
 Route119_EventScript_RouteSignFortree::
-# 176 "data/maps/Route119/scripts.pory"
+# 178 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_RouteSignFortree, MSGBOX_SIGN
 	end
 
 
 Route119_EventScript_WeatherInstituteSign::
-# 181 "data/maps/Route119/scripts.pory"
+# 183 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_WeatherInstitute, MSGBOX_SIGN
 	end
 
 
 Route119_EventScript_MoveTutor::
-# 186 "data/maps/Route119/scripts.pory"
+# 188 "data/maps/Route119/scripts.pory"
 	lock_faceplayer
-# 187 "data/maps/Route119/scripts.pory"
+# 189 "data/maps/Route119/scripts.pory"
 	goto_if_unset FLAG_MET_ROUTE_119_FERAL_TUTOR, Route119_EventScript_MoveTutor_2
 Route119_EventScript_MoveTutor_1:
-# 191 "data/maps/Route119/scripts.pory"
-	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
-# 192 "data/maps/Route119/scripts.pory"
-	setvar VAR_TEMP_C, SCROLL_MULTI_FERAL_MOVE_TUTOR
 # 193 "data/maps/Route119/scripts.pory"
-	setvar VAR_0x8006, 0
+	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
 # 194 "data/maps/Route119/scripts.pory"
+	setvar VAR_TEMP_C, SCROLL_MULTI_FERAL_MOVE_TUTOR
+# 195 "data/maps/Route119/scripts.pory"
+	setvar VAR_0x8006, 0
+# 196 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_ChooseFeralMove
 	end
 
 Route119_EventScript_MoveTutor_2:
-# 188 "data/maps/Route119/scripts.pory"
+# 190 "data/maps/Route119/scripts.pory"
 	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
-# 189 "data/maps/Route119/scripts.pory"
+# 191 "data/maps/Route119/scripts.pory"
 	setflag FLAG_MET_ROUTE_119_FERAL_TUTOR
 	goto Route119_EventScript_MoveTutor_1
 
 
 Route119_EventScript_ChooseFeralMove::
-# 199 "data/maps/Route119/scripts.pory"
-	setvar VAR_0x8004, SCROLL_MULTI_FERAL_MOVE_TUTOR
-# 200 "data/maps/Route119/scripts.pory"
-	special ShowScrollableMultichoice
 # 201 "data/maps/Route119/scripts.pory"
-	copyvar VAR_TEMP_FRONTIER_TUTOR_SELECTION, VAR_RESULT
+	setvar VAR_0x8004, SCROLL_MULTI_FERAL_MOVE_TUTOR
 # 202 "data/maps/Route119/scripts.pory"
-	switch VAR_RESULT
+	special ShowScrollableMultichoice
 # 203 "data/maps/Route119/scripts.pory"
-	case 0, Route119_EventScript_ChooseFeralMove_3
+	copyvar VAR_TEMP_FRONTIER_TUTOR_SELECTION, VAR_RESULT
 # 204 "data/maps/Route119/scripts.pory"
-	case 1, Route119_EventScript_ChooseFeralMove_4
+	switch VAR_RESULT
 # 205 "data/maps/Route119/scripts.pory"
-	case 2, Route119_EventScript_ChooseFeralMove_5
+	case 0, Route119_EventScript_ChooseFeralMove_3
 # 206 "data/maps/Route119/scripts.pory"
-	case 3, Route119_EventScript_ChooseFeralMove_6
+	case 1, Route119_EventScript_ChooseFeralMove_4
 # 207 "data/maps/Route119/scripts.pory"
-	case 4, Route119_EventScript_ChooseFeralMove_7
+	case 2, Route119_EventScript_ChooseFeralMove_5
 # 208 "data/maps/Route119/scripts.pory"
-	case 5, Route119_EventScript_ChooseFeralMove_8
+	case 3, Route119_EventScript_ChooseFeralMove_6
 # 209 "data/maps/Route119/scripts.pory"
-	case 6, Route119_EventScript_ChooseFeralMove_9
+	case 4, Route119_EventScript_ChooseFeralMove_7
 # 210 "data/maps/Route119/scripts.pory"
-	case 7, Route119_EventScript_ChooseFeralMove_10
+	case 5, Route119_EventScript_ChooseFeralMove_8
 # 211 "data/maps/Route119/scripts.pory"
-	case 8, Route119_EventScript_ChooseFeralMove_11
+	case 6, Route119_EventScript_ChooseFeralMove_9
 # 212 "data/maps/Route119/scripts.pory"
+	case 7, Route119_EventScript_ChooseFeralMove_10
+# 213 "data/maps/Route119/scripts.pory"
+	case 8, Route119_EventScript_ChooseFeralMove_11
+# 214 "data/maps/Route119/scripts.pory"
 	case MULTI_B_PRESSED, Route119_EventScript_ChooseFeralMove_11
 Route119_EventScript_ChooseFeralMove_1:
-# 215 "data/maps/Route119/scripts.pory"
+# 217 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_ConfirmMoveSelection
 	end
 
 Route119_EventScript_ChooseFeralMove_3:
-# 203 "data/maps/Route119/scripts.pory"
+# 205 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_DRAGON_CLAW
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_4:
-# 204 "data/maps/Route119/scripts.pory"
+# 206 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_METAL_CLAW
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_5:
-# 205 "data/maps/Route119/scripts.pory"
+# 207 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_SHADOW_CLAW
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_6:
-# 206 "data/maps/Route119/scripts.pory"
+# 208 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_SICKLE_CLAW
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_7:
-# 207 "data/maps/Route119/scripts.pory"
+# 209 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_FIRE_FANG
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_8:
-# 208 "data/maps/Route119/scripts.pory"
+# 210 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_ICE_FANG
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_9:
-# 209 "data/maps/Route119/scripts.pory"
+# 211 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_POISON_FANG
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_10:
-# 210 "data/maps/Route119/scripts.pory"
+# 212 "data/maps/Route119/scripts.pory"
 	setvar VAR_0x8005, MOVE_THUNDER_FANG
 	goto Route119_EventScript_ChooseFeralMove_1
 
 Route119_EventScript_ChooseFeralMove_11:
-# 213 "data/maps/Route119/scripts.pory"
+# 215 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_ExitTutorMoveSelect
 	goto Route119_EventScript_ChooseFeralMove_1
 
 
 Route119_EventScript_ConfirmMoveSelection::
-# 220 "data/maps/Route119/scripts.pory"
-	special BufferBattleFrontierTutorMoveName
-# 221 "data/maps/Route119/scripts.pory"
-	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_YESNO
 # 222 "data/maps/Route119/scripts.pory"
+	special BufferBattleFrontierTutorMoveName
+# 223 "data/maps/Route119/scripts.pory"
+	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_YESNO
+# 224 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, NO
 	goto_if_eq Route119_EventScript_ConfirmMoveSelection_2
 Route119_EventScript_ConfirmMoveSelection_1:
@@ -530,289 +534,289 @@ Route119_EventScript_ConfirmMoveSelection_1:
 # 0 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq Route119_EventScript_ConfirmMoveSelection_5
-# 242 "data/maps/Route119/scripts.pory"
+# 244 "data/maps/Route119/scripts.pory"
 	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
-# 243 "data/maps/Route119/scripts.pory"
+# 245 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_ExitTutorMoveSelect
 	end
 
 Route119_EventScript_ConfirmMoveSelection_2:
-# 223 "data/maps/Route119/scripts.pory"
-	message Route119_EventScript_MoveTutor_Text_0
-# 224 "data/maps/Route119/scripts.pory"
-	waitmessage
 # 225 "data/maps/Route119/scripts.pory"
-	setvar VAR_0x8006, 1
+	message Route119_EventScript_MoveTutor_Text_0
 # 226 "data/maps/Route119/scripts.pory"
+	waitmessage
+# 227 "data/maps/Route119/scripts.pory"
+	setvar VAR_0x8006, 1
+# 228 "data/maps/Route119/scripts.pory"
 	goto Route119_EventScript_ChooseFeralMove
 	goto Route119_EventScript_ConfirmMoveSelection_1
 
 Route119_EventScript_ConfirmMoveSelection_5:
-# 229 "data/maps/Route119/scripts.pory"
-	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
-# 230 "data/maps/Route119/scripts.pory"
-	fadescreen FADE_TO_BLACK
 # 231 "data/maps/Route119/scripts.pory"
-	special CloseBattleFrontierTutorWindow
+	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
 # 232 "data/maps/Route119/scripts.pory"
-	chooseboxmon SELECT_PC_MON_MOVE_TUTOR
+	fadescreen FADE_TO_BLACK
 # 233 "data/maps/Route119/scripts.pory"
-	waitstate
+	special CloseBattleFrontierTutorWindow
 # 234 "data/maps/Route119/scripts.pory"
+	chooseboxmon SELECT_PC_MON_MOVE_TUTOR
+# 235 "data/maps/Route119/scripts.pory"
+	waitstate
+# 236 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, FALSE
 	goto_if_eq Route119_EventScript_ConfirmMoveSelection_8
-# 238 "data/maps/Route119/scripts.pory"
+# 240 "data/maps/Route119/scripts.pory"
 	msgbox Route119_EventScript_MoveTutor_Text_0, MSGBOX_DEFAULT
-# 239 "data/maps/Route119/scripts.pory"
+# 241 "data/maps/Route119/scripts.pory"
 	removeitem ITEM_TINY_MUSHROOM, 1
 	release_end
 
 Route119_EventScript_ConfirmMoveSelection_8:
-# 235 "data/maps/Route119/scripts.pory"
+# 237 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_DeclineTutor, MSGBOX_DEFAULT
 	release_end
 
 
 Route119_EventScript_ExitTutorMoveSelect::
-# 248 "data/maps/Route119/scripts.pory"
+# 250 "data/maps/Route119/scripts.pory"
 	special CloseBattleFrontierTutorWindow
-# 249 "data/maps/Route119/scripts.pory"
+# 251 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_DeclineTutor, MSGBOX_DEFAULT
 	release_end
 
 
 Route119_EventScript_Brent::
-# 258 "data/maps/Route119/scripts.pory"
+# 260 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_BRENT, Route119_Text_BrentIntro, Route119_Text_BrentDefeat
-# 259 "data/maps/Route119/scripts.pory"
+# 261 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_BrentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Elias::
-# 264 "data/maps/Route119/scripts.pory"
+# 266 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_ELIAS, Route119_Text_EliasIntro, Route119_Text_EliasDefeat
-# 265 "data/maps/Route119/scripts.pory"
+# 267 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_EliasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Taylor::
-# 270 "data/maps/Route119/scripts.pory"
+# 272 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_TAYLOR, Route119_Text_TaylorIntro, Route119_Text_TaylorDefeat
-# 271 "data/maps/Route119/scripts.pory"
+# 273 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_TaylorPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Jason::
-# 276 "data/maps/Route119/scripts.pory"
+# 278 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_JASON, Route119_Text_JasonIntro, Route119_Text_JasonDefeat
-# 277 "data/maps/Route119/scripts.pory"
+# 279 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_JasonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Greg::
-# 282 "data/maps/Route119/scripts.pory"
+# 284 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_GREG, Route119_Text_GregIntro, Route119_Text_GregDefeat
-# 283 "data/maps/Route119/scripts.pory"
+# 285 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_GregPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Kent::
-# 288 "data/maps/Route119/scripts.pory"
+# 290 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_KENT, Route119_Text_KentIntro, Route119_Text_KentDefeat
-# 289 "data/maps/Route119/scripts.pory"
+# 291 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_KentPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Jackson::
-# 294 "data/maps/Route119/scripts.pory"
+# 296 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_JACKSON_1, Route119_Text_JacksonIntro, Route119_Text_JacksonDefeat, Route119_EventScript_RegisterJackson
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 # 0 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq Route119_EventScript_Jackson_2
-# 300 "data/maps/Route119/scripts.pory"
+# 302 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_JacksonPostBattle, MSGBOX_DEFAULT
 	release_end
 
 Route119_EventScript_Jackson_2:
-# 296 "data/maps/Route119/scripts.pory"
+# 298 "data/maps/Route119/scripts.pory"
 	trainerbattle_rematch TRAINER_JACKSON_1, Route119_Text_JacksonRematchIntro, Route119_Text_JacksonRematchDefeat
-# 297 "data/maps/Route119/scripts.pory"
+# 299 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_JacksonPostRematch, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_RegisterJackson::
-# 305 "data/maps/Route119/scripts.pory"
-	special PlayerFaceTrainerAfterBattle
-# 306 "data/maps/Route119/scripts.pory"
-	waitmovement 0
 # 307 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_JacksonRegister, MSGBOX_DEFAULT
+	special PlayerFaceTrainerAfterBattle
 # 308 "data/maps/Route119/scripts.pory"
+	waitmovement 0
+# 309 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_JacksonRegister, MSGBOX_DEFAULT
+# 310 "data/maps/Route119/scripts.pory"
 	register_matchcall TRAINER_JACKSON_1
 	release_end
 
 
 Route119_EventScript_Catherine::
-# 313 "data/maps/Route119/scripts.pory"
+# 315 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_CATHERINE_1, Route119_Text_CatherineIntro, Route119_Text_CatherineDefeat, Route119_EventScript_RegisterCatherine
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 # 0 "data/maps/Route119/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq Route119_EventScript_Catherine_2
-# 319 "data/maps/Route119/scripts.pory"
+# 321 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_CatherinePostBattle, MSGBOX_DEFAULT
 	release_end
 
 Route119_EventScript_Catherine_2:
-# 315 "data/maps/Route119/scripts.pory"
+# 317 "data/maps/Route119/scripts.pory"
 	trainerbattle_rematch TRAINER_CATHERINE_1, Route119_Text_CatherineRematchIntro, Route119_Text_CatherineRematchDefeat
-# 316 "data/maps/Route119/scripts.pory"
+# 318 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_CatherinePostRematch, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_RegisterCatherine::
-# 324 "data/maps/Route119/scripts.pory"
-	special PlayerFaceTrainerAfterBattle
-# 325 "data/maps/Route119/scripts.pory"
-	waitmovement 0
 # 326 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_CatherineRegister, MSGBOX_DEFAULT
+	special PlayerFaceTrainerAfterBattle
 # 327 "data/maps/Route119/scripts.pory"
+	waitmovement 0
+# 328 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_CatherineRegister, MSGBOX_DEFAULT
+# 329 "data/maps/Route119/scripts.pory"
 	register_matchcall TRAINER_CATHERINE_1
 	release_end
 
 
 Route119_EventScript_Hugh::
-# 332 "data/maps/Route119/scripts.pory"
+# 334 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_HUGH, Route119_Text_HughIntro, Route119_Text_HughDefeat
-# 333 "data/maps/Route119/scripts.pory"
+# 335 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_HughPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Phil::
-# 338 "data/maps/Route119/scripts.pory"
+# 340 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_PHIL, Route119_Text_PhilIntro, Route119_Text_PhilDefeat
-# 339 "data/maps/Route119/scripts.pory"
+# 341 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_PhilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Yasu::
-# 344 "data/maps/Route119/scripts.pory"
+# 346 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_YASU, Route119_Text_YasuIntro, Route119_Text_YasuDefeat
-# 345 "data/maps/Route119/scripts.pory"
+# 347 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_YasuPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Takashi::
-# 350 "data/maps/Route119/scripts.pory"
+# 352 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_TAKASHI, Route119_Text_TakashiIntro, Route119_Text_TakashiDefeat
-# 351 "data/maps/Route119/scripts.pory"
+# 353 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_TakashiPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Hideo::
-# 356 "data/maps/Route119/scripts.pory"
+# 358 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_HIDEO, Route119_Text_HideoIntro, Route119_Text_HideoDefeat
-# 357 "data/maps/Route119/scripts.pory"
+# 359 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_HideoPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Chris::
-# 362 "data/maps/Route119/scripts.pory"
+# 364 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_CHRIS, Route119_Text_ChrisIntro, Route119_Text_ChrisDefeat
-# 363 "data/maps/Route119/scripts.pory"
+# 365 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_ChrisPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Fabian::
-# 368 "data/maps/Route119/scripts.pory"
+# 370 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_FABIAN, Route119_Text_FabianIntro, Route119_Text_FabianDefeat
-# 369 "data/maps/Route119/scripts.pory"
+# 371 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_FabianPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Dayton::
-# 374 "data/maps/Route119/scripts.pory"
+# 376 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_DAYTON, Route119_Text_DaytonIntro, Route119_Text_DaytonDefeat
-# 375 "data/maps/Route119/scripts.pory"
+# 377 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_DaytonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_Rachel::
-# 380 "data/maps/Route119/scripts.pory"
+# 382 "data/maps/Route119/scripts.pory"
 	trainerbattle_single TRAINER_RACHEL, Route119_Text_RachelIntro, Route119_Text_RachelDefeat
-# 381 "data/maps/Route119/scripts.pory"
+# 383 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_RachelPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 
 Route119_EventScript_BridgeAquaGrunt1::
-# 386 "data/maps/Route119/scripts.pory"
-	lock_faceplayer
-# 387 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
 # 388 "data/maps/Route119/scripts.pory"
+	lock_faceplayer
+# 389 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_StayAwayFromWeatherInstitute, MSGBOX_DEFAULT
+# 390 "data/maps/Route119/scripts.pory"
 	goto Common_EventScript_FaceOriginalDirection
 	return
 
 
 Route119_EventScript_BridgeAquaGrunt2::
-# 392 "data/maps/Route119/scripts.pory"
-	lock_faceplayer
-# 393 "data/maps/Route119/scripts.pory"
-	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT
 # 394 "data/maps/Route119/scripts.pory"
+	lock_faceplayer
+# 395 "data/maps/Route119/scripts.pory"
+	msgbox Route119_Text_DontGoNearWeatherInstitute, MSGBOX_DEFAULT
+# 396 "data/maps/Route119/scripts.pory"
 	goto Common_EventScript_FaceOriginalDirection
 	return
 
 
 Route119_EventScript_Boy1::
-# 398 "data/maps/Route119/scripts.pory"
+# 400 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_ThoughtFlyByCatchingBirdMons, MSGBOX_NPC
 	end
 
 
 Route119_EventScript_Boy2::
-# 403 "data/maps/Route119/scripts.pory"
+# 405 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_CanYourMonMakeSecretBase, MSGBOX_NPC
 	end
 
 
 Route119_EventScript_TrainerTipsDecoration::
-# 408 "data/maps/Route119/scripts.pory"
+# 410 "data/maps/Route119/scripts.pory"
 	msgbox Route119_Text_TrainerTipsDecoration, MSGBOX_SIGN
 	end
 
 
 Route119_EventScript_ScottWonAtFortreeGymCall::
-# 413 "data/maps/Route119/scripts.pory"
-	lockall
-# 414 "data/maps/Route119/scripts.pory"
-	pokenavcall Route119_Text_ScottYouWonAtFortreeGym
 # 415 "data/maps/Route119/scripts.pory"
-	waitmessage
+	lockall
 # 416 "data/maps/Route119/scripts.pory"
-	clearflag FLAG_SCOTT_CALL_FORTREE_GYM
+	pokenavcall Route119_Text_ScottYouWonAtFortreeGym
 # 417 "data/maps/Route119/scripts.pory"
-	addvar VAR_SCOTT_STATE, 1
+	waitmessage
 # 418 "data/maps/Route119/scripts.pory"
+	clearflag FLAG_SCOTT_CALL_FORTREE_GYM
+# 419 "data/maps/Route119/scripts.pory"
+	addvar VAR_SCOTT_STATE, 1
+# 420 "data/maps/Route119/scripts.pory"
 	releaseall
 	end
 
@@ -863,142 +867,142 @@ Route119_EventScript_RivalEncounter_Movement_1:
 	run_up
 	step_end
 
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_0:
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 	delay_16
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 	step_faster_right
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 	delay_8
-# 126 "data/maps/Route119/scripts.pory"
+# 128 "data/maps/Route119/scripts.pory"
 	step_faster_up
 	step_end
 
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_1:
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_right
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_right
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
-# 127 "data/maps/Route119/scripts.pory"
+# 129 "data/maps/Route119/scripts.pory"
 	run_up
 	step_end
 
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_2:
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 	delay_16
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 	step_faster_left
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 	delay_8
-# 129 "data/maps/Route119/scripts.pory"
+# 131 "data/maps/Route119/scripts.pory"
 	step_faster_up
 	step_end
 
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_3:
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_left
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_right
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_right
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
-# 130 "data/maps/Route119/scripts.pory"
+# 132 "data/maps/Route119/scripts.pory"
 	run_up
 	step_end
 
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_4:
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_down
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_down
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_down
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_down
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_left
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_left
-# 143 "data/maps/Route119/scripts.pory"
+# 145 "data/maps/Route119/scripts.pory"
 	walk_down
 	step_end
 
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_5:
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_right
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_right
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
-# 149 "data/maps/Route119/scripts.pory"
+# 151 "data/maps/Route119/scripts.pory"
 	walk_up
 	step_end
 
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 Route119_EventScript_RivalExitScottArrive_Movement_6:
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_right
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
-# 150 "data/maps/Route119/scripts.pory"
+# 152 "data/maps/Route119/scripts.pory"
 	walk_up
 	step_end
 
 Route119_EventScript_MoveTutor_Text_0:
-# 188 "data/maps/Route119/scripts.pory"
+# 190 "data/maps/Route119/scripts.pory"
 	.string "…$"
 
 Route119_Text_DeclineTutor::
-# 253 "data/maps/Route119/scripts.pory"
+# 255 "data/maps/Route119/scripts.pory"
 	.string "…$"
 
 Route119_Text_MayIntro::
-# 422 "data/maps/Route119/scripts.pory"
+# 424 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_MAY}{PLAYER}{KUN}!\n"
 	.string "Where were you? I was looking for you!\p"
 	.string "How much stronger have you gotten?\n"
@@ -1007,20 +1011,20 @@ Route119_Text_MayIntro::
 	.string "Of course you are! Go!$"
 
 Route119_Text_MayDefeat::
-# 433 "data/maps/Route119/scripts.pory"
+# 435 "data/maps/Route119/scripts.pory"
 	.string "Achah!\n"
 	.string "{PLAYER}{KUN}, you're strong!\p"
 	.string "I was worried that you might be\n"
 	.string "struggling with your training.$"
 
 Route119_Text_MayPresentForYou::
-# 441 "data/maps/Route119/scripts.pory"
+# 443 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_MAY}But I had absolutely nothing to\n"
 	.string "worry about! Keep it up!\p"
 	.string "And, here! I have a present for you.$"
 
 Route119_Text_MayExplainFly::
-# 448 "data/maps/Route119/scripts.pory"
+# 450 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_MAY}Use FLY, and your POKéMON will\n"
 	.string "instantly carry you to any town you've\l"
 	.string "already visited.\p"
@@ -1034,7 +1038,7 @@ Route119_Text_MayExplainFly::
 	.string "Well, let's meet again somewhere!$"
 
 Route119_Text_BrendanIntro::
-# 466 "data/maps/Route119/scripts.pory"
+# 468 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_BRENDAN}{PLAYER}! So this is where\n"
 	.string "you've been looking for POKéMON?\p"
 	.string "Let me see how good you got.\n"
@@ -1043,19 +1047,19 @@ Route119_Text_BrendanIntro::
 	.string "It's a battle, so battle!$"
 
 Route119_Text_BrendanDefeat::
-# 477 "data/maps/Route119/scripts.pory"
+# 479 "data/maps/Route119/scripts.pory"
 	.string "Hmm…\n"
 	.string "You've gotten pretty darn decent.$"
 
 Route119_Text_BrendanIllGiveYouThis::
-# 482 "data/maps/Route119/scripts.pory"
+# 484 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_BRENDAN}I'd say you're good enough\n"
 	.string "to search for POKéMON anywhere.\p"
 	.string "Here, I'll give you this.\n"
 	.string "Try it out.$"
 
 Route119_Text_BrendanExplainFly::
-# 490 "data/maps/Route119/scripts.pory"
+# 492 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_BRENDAN}Use FLY, and your POKéMON\n"
 	.string "instantly carries you to any town\l"
 	.string "you've already visited.\p"
@@ -1064,7 +1068,7 @@ Route119_Text_BrendanExplainFly::
 	.string "Anyway, I have to move along.$"
 
 Route119_Text_ScottWayToGoBeSeeingYou::
-# 501 "data/maps/Route119/scripts.pory"
+# 503 "data/maps/Route119/scripts.pory"
 	.string "{SPEAKER NAME_SCOTT}Hahahah!\n"
 	.string "Way to go, {PLAYER}{KUN}!\p"
 	.string "I just passed by a TRAINER riding\n"
@@ -1079,7 +1083,7 @@ Route119_Text_ScottWayToGoBeSeeingYou::
 	.string "Well, I'll be seeing you!$"
 
 Route119_Text_ScottYouWonAtFortreeGym::
-# 521 "data/maps/Route119/scripts.pory"
+# 523 "data/maps/Route119/scripts.pory"
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
 	.string "{SPEAKER NAME_SCOTT}Hiya, {PLAYER}{KUN}, it's me!\p"
@@ -1095,19 +1099,19 @@ Route119_Text_ScottYouWonAtFortreeGym::
 	.string "… … … … … Click!$"
 
 Route119_Text_StayAwayFromWeatherInstitute::
-# 542 "data/maps/Route119/scripts.pory"
+# 544 "data/maps/Route119/scripts.pory"
 	.string "We're standing lookout here.\p"
 	.string "Hey, you! Stay away from the WEATHER\n"
 	.string "INSTITUTE. It's not safe.$"
 
 Route119_Text_DontGoNearWeatherInstitute::
-# 549 "data/maps/Route119/scripts.pory"
+# 551 "data/maps/Route119/scripts.pory"
 	.string "Lookout duty is surprisingly boring.\p"
 	.string "Hey, you! Please don't go near the\n"
 	.string "WEATHER INSTITUTE.$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons::
-# 556 "data/maps/Route119/scripts.pory"
+# 558 "data/maps/Route119/scripts.pory"
 	.string "I thought you FLY by catching a whole\n"
 	.string "flock of BIRD POKéMON, and then\l"
 	.string "hanging on to them somehow.\p"
@@ -1117,29 +1121,29 @@ Route119_Text_ThoughtFlyByCatchingBirdMons::
 	.string "time ago…$"
 
 Route119_Text_TallGrassSnaresBikeTires::
-# 568 "data/maps/Route119/scripts.pory"
+# 570 "data/maps/Route119/scripts.pory"
 	.string "Tch…\n"
 	.string "It's a no-go…\p"
 	.string "The tall grass snares BIKE tires.\n"
 	.string "There's no way you can cycle here.$"
 
 Route119_Text_CanYourMonMakeSecretBase::
-# 576 "data/maps/Route119/scripts.pory"
+# 578 "data/maps/Route119/scripts.pory"
 	.string "Can your POKéMON use its SECRET POWER\n"
 	.string "on a big pile of grass and make a\l"
 	.string "SECRET BASE?$"
 
 Route119_Text_RouteSignFortree::
-# 582 "data/maps/Route119/scripts.pory"
+# 584 "data/maps/Route119/scripts.pory"
 	.string "ROUTE 119\n"
 	.string "{RIGHT_ARROW} FORTREE CITY$"
 
 Route119_Text_WeatherInstitute::
-# 587 "data/maps/Route119/scripts.pory"
+# 589 "data/maps/Route119/scripts.pory"
 	.string "WEATHER INSTITUTE$"
 
 Route119_Text_TrainerTipsDecoration::
-# 591 "data/maps/Route119/scripts.pory"
+# 593 "data/maps/Route119/scripts.pory"
 	.string "TRAINER TIPS\p"
 	.string "Up to sixteen decorations and\n"
 	.string "furniture items can be placed in\l"
@@ -1149,49 +1153,49 @@ Route119_Text_TrainerTipsDecoration::
 	.string "way you want.$"
 
 Route119_Text_DragonClawDesc::
-# 603 "data/maps/Route119/scripts.pory"
+# 605 "data/maps/Route119/scripts.pory"
 	.string "A swipe of sharp\n"
 	.string "claws filled with\n"
 	.string "draconic fury.$"
 
 Route119_Text_MetalClawDesc::
-# 609 "data/maps/Route119/scripts.pory"
+# 611 "data/maps/Route119/scripts.pory"
 	.string "A swipe of sharp\n"
 	.string "steel-like claws.\n"
 	.string "Can lower Def.$"
 
 Route119_Text_ShadowClawDesc::
-# 615 "data/maps/Route119/scripts.pory"
+# 617 "data/maps/Route119/scripts.pory"
 	.string "A swipe of sharp\n"
 	.string "cursed claws that\n"
 	.string "can lower Sp. Def.$"
 
 Route119_Text_SickleClawDesc::
-# 621 "data/maps/Route119/scripts.pory"
+# 623 "data/maps/Route119/scripts.pory"
 	.string "A swipe of sharp\n"
 	.string "chilled claws that\n"
 	.string "can frostbite.$"
 
 Route119_Text_FireFangDesc::
-# 627 "data/maps/Route119/scripts.pory"
+# 629 "data/maps/Route119/scripts.pory"
 	.string "A bite with sharp\n"
 	.string "fangs that can\n"
 	.string "inflict burn.$"
 
 Route119_Text_IceFangDesc::
-# 633 "data/maps/Route119/scripts.pory"
+# 635 "data/maps/Route119/scripts.pory"
 	.string "A bite with sharp\n"
 	.string "fangs that can\n"
 	.string "inflict frost.$"
 
 Route119_Text_PoisonFangDesc::
-# 639 "data/maps/Route119/scripts.pory"
+# 641 "data/maps/Route119/scripts.pory"
 	.string "A bite with sharp\n"
 	.string "fangs that can\n"
 	.string "inflict poison.$"
 
 Route119_Text_ThunderFangDesc::
-# 645 "data/maps/Route119/scripts.pory"
+# 647 "data/maps/Route119/scripts.pory"
 	.string "A bite with sharp\n"
 	.string "fangs that can\n"
 	.string "cause paralysis.$"

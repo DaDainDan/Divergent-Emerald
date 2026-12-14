@@ -1,7 +1,5 @@
 mapscripts BattleFrontier_BattlePikeThreePathRoom_MapScripts {
-    MAP_SCRIPT_ON_RESUME {
-        // BattleFrontier_BattlePikeRoom_OnResume
-    }
+    MAP_SCRIPT_ON_RESUME: BattleFrontier_BattlePikeRoom_OnResume
     MAP_SCRIPT_ON_FRAME_TABLE [
 		VAR_TEMP_CHALLENGE_STATUS, 0 {
 			frontier_getstatus

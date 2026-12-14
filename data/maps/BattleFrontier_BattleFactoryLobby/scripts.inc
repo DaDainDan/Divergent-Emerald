@@ -107,474 +107,482 @@ BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints::
 # 59 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitse
 # 60 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	frontier_get FRONTIER_DATA_RECORD_DISABLED
-# 61 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	compare VAR_RESULT, FALSE
-	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_2
-BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_1:
-# 69 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit, MSGBOX_DEFAULT
-# 70 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	closemessage
-# 71 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
-# 72 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	releaseall
-	end
-
-BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_2:
-# 62 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	message BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch
-# 63 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitmessage
-# 64 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
-# 65 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	compare VAR_RESULT, 0
-	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_4
-	goto BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_1
-
-BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_4:
-# 66 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	call BattleFrontier_EventScript_SaveBattle
-	goto BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints_1
-
-
-BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge::
-# 77 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	lockall
-# 78 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	message BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults
-# 79 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitmessage
-# 80 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	frontier_checkairshow
-# 81 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	special LoadPlayerParty
-# 82 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	callnative UpdateFollowingPokemon
-# 83 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	factory_set FACTORY_DATA_WIN_STREAK_ACTIVE, FALSE
-# 84 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	factory_save 0
-# 85 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	playse SE_SAVE
-# 86 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitse
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle
 	return
 
 
-BattleFrontier_BattleFactoryLobby_EventScript_ResumeChallenge::
-# 90 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge::
+# 64 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lockall
-# 91 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	message BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume
-# 92 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 65 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	message BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults
+# 66 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitmessage
-# 93 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	factory_save CHALLENGE_STATUS_SAVING
-# 94 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 67 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	frontier_checkairshow
+# 68 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	special LoadPlayerParty
+# 69 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	callnative UpdateFollowingPokemon
+# 70 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	factory_set FACTORY_DATA_WIN_STREAK_ACTIVE, FALSE
+# 71 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	factory_save 0
+# 72 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	playse SE_SAVE
-# 95 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 73 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitse
-# 96 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_PAUSED, FALSE
-# 97 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 74 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle
+	return
+
+
+BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle::
+# 78 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	frontier_get FRONTIER_DATA_RECORD_DISABLED
+# 79 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	compare VAR_RESULT, FALSE
+	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_2
+BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_1:
+# 87 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit, MSGBOX_DEFAULT
+# 88 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	closemessage
+# 89 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+# 90 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	releaseall
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_2:
+# 80 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	message BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch
+# 81 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	waitmessage
+# 82 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE
+# 83 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_4
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_1
+
+BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_4:
+# 84 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	call BattleFrontier_EventScript_SaveBattle
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskRecordBattle_1
+
+
+BattleFrontier_BattleFactoryLobby_EventScript_ResumeChallenge::
+# 95 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	lockall
+# 96 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	message BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume
+# 97 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	waitmessage
 # 98 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	setvar VAR_0x8006, 2
+	factory_save CHALLENGE_STATUS_SAVING
 # 99 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	playse SE_SAVE
+# 100 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	waitse
+# 101 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	frontier_set FRONTIER_DATA_PAUSED, FALSE
+# 102 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+# 103 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	setvar VAR_0x8006, 2
+# 104 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_SinglesAttendant::
-# 104 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 109 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lock_faceplayer
-# 105 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 110 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_FACTORY
-# 106 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 111 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
-# 107 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 112 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_Attendant
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_DoublesAttendant::
-# 112 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 117 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_FACTORY
-# 113 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 118 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES
-# 114 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 119 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_Attendant
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_Attendant::
-# 119 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 124 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	special SavePlayerParty
-# 120 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 125 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	switch VAR_FRONTIER_BATTLE_MODE
-# 121 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 126 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_SINGLES, BattleFrontier_BattleFactoryLobby_EventScript_Attendant_3
-# 122 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 127 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryLobby_EventScript_Attendant_4
 BattleFrontier_BattleFactoryLobby_EventScript_Attendant_1:
-# 124 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 129 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_Attendant_3:
-# 121 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 126 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_Attendant_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_Attendant_4:
-# 122 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 127 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_Attendant_1
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge::
-# 129 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 134 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	switch VAR_FRONTIER_BATTLE_MODE
-# 130 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 135 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_SINGLES, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_3
-# 131 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 136 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_4
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_1:
-# 133 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitmessage
-# 134 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	multichoice 17, 6, MULTI_CHALLENGEINFO, FALSE
-# 135 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	switch VAR_RESULT
-# 136 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 0, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_7
-# 137 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 1, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_8
 # 138 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 2, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_9
+	waitmessage
 # 139 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	multichoice 17, 6, MULTI_CHALLENGEINFO, FALSE
+# 140 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	switch VAR_RESULT
+# 141 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 0, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_7
+# 142 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 1, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_8
+# 143 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 2, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_9
+# 144 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_9
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_5:
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_3:
-# 130 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 135 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	message BattleFrontier_BattleFactoryLobby_Text_TakeSinglesChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_4:
-# 131 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 136 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	message BattleFrontier_BattleFactoryLobby_Text_TakeDoublesChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_7:
-# 136 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 141 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_5
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_8:
-# 137 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 142 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_5
 
 BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_9:
-# 140 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 145 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge_5
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge::
-# 146 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 151 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	message BattleFrontier_BattleFactoryLobby_Text_WhichLevelMode
-# 147 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 152 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitmessage
-# 148 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 153 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	multichoice 17, 6, MULTI_LEVEL_MODE, FALSE
-# 149 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 154 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	compare VAR_RESULT, FRONTIER_LVL_TENT
 	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_2
-# 149 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 154 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	compare VAR_RESULT, MULTI_B_PRESSED
 	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_2
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_1:
-# 152 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 157 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_LVL_MODE, VAR_RESULT
-# 153 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 158 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_OkayToSaveBeforeChallenge, MSGBOX_YESNO
-# 154 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 159 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_7
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_6:
-# 171 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 176 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	special LoadPlayerParty
-# 172 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 177 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	callnative UpdateFollowingPokemon
-# 173 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 178 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_2:
-# 150 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 155 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_7:
-# 155 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 0
-# 156 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	factory_init
-# 157 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
-# 158 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	factory_set FACTORY_DATA_WIN_STREAK_ACTIVE, TRUE
-# 159 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	frontier_set FRONTIER_DATA_PAUSED, FALSE
 # 160 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 # 161 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	delay 2
+	factory_init
 # 162 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	call Common_EventScript_SaveGame
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, CHALLENGE_STATUS_SAVING
 # 163 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+	factory_set FACTORY_DATA_WIN_STREAK_ACTIVE, TRUE
 # 164 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	frontier_set FRONTIER_DATA_PAUSED, FALSE
+# 165 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	closemessage
+# 166 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	delay 2
+# 167 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	call Common_EventScript_SaveGame
+# 168 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 255
+# 169 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_10
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_9:
-# 168 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 173 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_0x8006, 0
-# 169 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 174 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_6
 
 BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_10:
-# 165 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 170 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, 0
-# 166 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 171 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
 	goto BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge_9
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge::
-# 178 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	special SavePlayerParty
-# 179 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	msgbox BattleFrontier_BattleFactoryLobby_Text_StepThisWay, MSGBOX_DEFAULT
-# 180 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	closemessage
-# 181 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	switch VAR_FRONTIER_BATTLE_MODE
-# 182 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case FRONTIER_MODE_SINGLES, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_3
 # 183 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	special SavePlayerParty
+# 184 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	msgbox BattleFrontier_BattleFactoryLobby_Text_StepThisWay, MSGBOX_DEFAULT
+# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	closemessage
+# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	switch VAR_FRONTIER_BATTLE_MODE
+# 187 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case FRONTIER_MODE_SINGLES, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_3
+# 188 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_4
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_1:
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	applymovement VAR_LAST_TALKED, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_0
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_1
-# 187 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitmovement 0
-# 188 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM, 8, 13
-# 189 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	setvar VAR_TEMP_CHALLENGE_STATUS, 0
 # 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_0
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_1
+# 192 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	waitmovement 0
+# 193 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM, 8, 13
+# 194 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+# 195 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitstate
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_3:
-# 182 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 187 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_LAST_TALKED, LOCALID_FACTORY_ATTENDANT_SINGLES
 	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_4:
-# 183 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 188 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	setvar VAR_LAST_TALKED, LOCALID_FACTORY_ATTENDANT_DOUBLES
 	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_1
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge::
-# 195 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 200 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	switch VAR_FRONTIER_BATTLE_MODE
-# 196 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 201 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_SINGLES, BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_3
-# 197 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 202 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_4
 BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_1:
-# 199 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 204 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeChallenge
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_3:
-# 196 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 201 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_4:
-# 197 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 202 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ExplainChallenge_1
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge::
-# 204 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 209 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit, MSGBOX_DEFAULT
 	release_end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_ShowSinglesResults::
-# 209 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 214 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lockall
-# 210 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 215 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	frontier_results FRONTIER_FACILITY_FACTORY, FRONTIER_MODE_SINGLES
-# 211 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 216 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitbuttonpress
-# 212 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 217 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	special RemoveRecordsWindow
-# 213 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 218 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	releaseall
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_ShowDoublesResults::
-# 218 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 223 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lockall
-# 219 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 224 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	frontier_results FRONTIER_FACILITY_FACTORY, FRONTIER_MODE_DOUBLES
-# 220 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 225 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	waitbuttonpress
-# 221 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 226 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	special RemoveRecordsWindow
-# 222 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 227 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	releaseall
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_Woman::
-# 227 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 232 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves, MSGBOX_NPC
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_Camper::
-# 232 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 237 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_SwappedForWeakMon, MSGBOX_NPC
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_Picnicker::
-# 237 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 242 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lock
-# 238 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 243 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_NeedToCheckOpponentsMons, MSGBOX_DEFAULT
 	release_end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_FatMan::
-# 243 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 248 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_CantFigureOutStaffHints, MSGBOX_NPC
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_RulesBoard::
-# 248 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 253 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	lockall
-# 249 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 254 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_RulesAreListed, MSGBOX_DEFAULT
-# 250 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 255 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
 	end
 
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard::
-# 255 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	message BattleFrontier_BattleFactoryLobby_Text_ReadWhichHeading
-# 256 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	waitmessage
-# 257 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	multichoice 17, 0, MULTI_BATTLE_FACTORY_RULES, FALSE
-# 258 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	switch VAR_RESULT
-# 259 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 0, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_3
 # 260 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 1, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_4
+	message BattleFrontier_BattleFactoryLobby_Text_ReadWhichHeading
 # 261 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 2, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_5
+	waitmessage
 # 262 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 3, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_6
+	multichoice 17, 0, MULTI_BATTLE_FACTORY_RULES, FALSE
 # 263 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 4, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_7
+	switch VAR_RESULT
 # 264 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
-	case 5, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_8
+	case 0, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_3
 # 265 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 1, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_4
+# 266 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 2, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_5
+# 267 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 3, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_6
+# 268 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 4, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_7
+# 269 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+	case 5, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_8
+# 270 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	case MULTI_B_PRESSED, BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_8
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1:
-# 269 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 274 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
 	end
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_3:
-# 259 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 264 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_4:
-# 260 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 265 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_5:
-# 261 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 266 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNumberRules, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_6:
-# 262 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 267 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_7:
-# 263 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 268 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainOpenLvRules, MSGBOX_DEFAULT
 	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_1
 
 BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard_8:
-# 266 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 271 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	releaseall
 	end
 
 
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_0:
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 185 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 190 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	set_invisible
 	step_end
 
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge_Movement_1:
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
-# 186 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 191 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	walk_up
 	step_end
 
 BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle::
-# 273 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 278 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Where the intelligence of TRAINERS\n"
 	.string "is put to the test!\p"
 	.string "Welcome to the BATTLE FACTORY!\p"
@@ -582,12 +590,12 @@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle::
 	.string "Single Tournament.$"
 
 BattleFrontier_BattleFactoryLobby_Text_TakeSinglesChallenge::
-# 283 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 288 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Would you like to take the Battle\n"
 	.string "Swap Single challenge?$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge::
-# 288 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 293 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "The Battle Swap Single Tournament\n"
 	.string "is a SINGLE BATTLE competition using\l"
 	.string "only rental POKéMON.\p"
@@ -606,30 +614,30 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge::
 	.string "disqualified from your challenge.$"
 
 BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit::
-# 313 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 318 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "We look forward to your next visit.$"
 
 BattleFrontier_BattleFactoryLobby_Text_WhichLevelMode::
-# 317 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 322 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Which level do you wish to challenge?\n"
 	.string "Level 50 or Open Level?$"
 
 BattleFrontier_BattleFactoryLobby_Text_OkayToSaveBeforeChallenge::
-# 322 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 327 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Before you begin your challenge,\n"
 	.string "I need to save the game. Is that okay?$"
 
 BattleFrontier_BattleFactoryLobby_Text_WillHoldMonsForSafekeeping::
-# 328 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 333 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Okay, I will hold your POKéMON for\n"
 	.string "safekeeping while you compete.$"
 
 BattleFrontier_BattleFactoryLobby_Text_StepThisWay::
-# 333 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 338 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Please step this way.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults::
-# 337 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 342 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Thank you for participating!\p"
 	.string "I will return your POKéMON in exchange\n"
 	.string "for our rental POKéMON.\p"
@@ -637,51 +645,51 @@ BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults::
 	.string "Please wait.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ReturnMons::
-# 348 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 353 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "I will return your POKéMON in exchange\n"
 	.string "for our rental POKéMON.$"
 
 BattleFrontier_BattleFactoryLobby_Text_CongratsSevenWins::
-# 353 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 358 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Congratulations! You've won seven\n"
 	.string "straight Battle Swap matches!$"
 
 BattleFrontier_BattleFactoryLobby_Text_AwardBattlePointsForStreak::
-# 359 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 364 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "In recognition of your 7-win streak,\n"
 	.string "we award you these Battle Point(s).$"
 
 BattleFrontier_BattleFactoryLobby_Text_MaxBattlePoints::
-# 365 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 370 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Oh, oh, oh!\p"
 	.string "Your Battle Points are maxed.\p"
 	.string "Please come back after using\n"
 	.string "some Battle Points.$"
 
 BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume::
-# 374 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 379 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "We've been waiting for you!\p"
 	.string "Before we resume your challenge,\n"
 	.string "I must save the game.$"
 
 BattleFrontier_BattleFactoryLobby_Text_DidntSaveBeforeQuitting::
-# 381 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 386 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "I'm sorry to say this, but you didn't\n"
 	.string "save before you quit playing last time.\p"
 	.string "As a result, you have been disqualified\n"
 	.string "from your challenge.$"
 
 BattleFrontier_BattleFactoryLobby_Text_WellReturnMons::
-# 390 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 395 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "We'll return your personal POKéMON.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ReceivedPrizeItem::
-# 395 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 400 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "{PLAYER} received the prize\n"
 	.string "{STR_VAR_1}.$"
 
 BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle::
-# 400 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 405 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Where the intelligence of TRAINERS\n"
 	.string "is put to the test!\p"
 	.string "Welcome to the BATTLE FACTORY!\p"
@@ -689,12 +697,12 @@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle::
 	.string "Double Tournament.$"
 
 BattleFrontier_BattleFactoryLobby_Text_TakeDoublesChallenge::
-# 410 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 415 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Would you like to take the Battle\n"
 	.string "Swap Double challenge?$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge::
-# 415 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 420 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "The Battle Swap Double Tournament\n"
 	.string "is a DOUBLE BATTLE competition using\l"
 	.string "only rental POKéMON.\p"
@@ -713,32 +721,32 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge::
 	.string "you will be disqualified.$"
 
 BattleFrontier_BattleFactoryLobby_Text_CongratsForDefeatingHead::
-# 440 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 445 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Congratulations for defeating\n"
 	.string "the FACTORY HEAD and winning\l"
 	.string "seven matches in a row!$"
 
 BattleFrontier_BattleFactoryLobby_Text_AwardBattlePoints::
-# 446 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 451 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "In recognition of your wealth of\n"
 	.string "knowledge and keen intelligence,\l"
 	.string "we award you these Battle Point(s).$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExchangeMonsAndSave::
-# 452 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 457 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Let me exchange your POKéMON\n"
 	.string "for our rental POKéMON.\p"
 	.string "I need to save the battle data,\n"
 	.string "so please wait.$"
 
 BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch::
-# 460 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 465 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Would you like to record your last\n"
 	.string "BATTLE FACTORY match on your\l"
 	.string "FRONTIER PASS?$"
 
 BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves::
-# 466 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 471 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Hi!\n"
 	.string "You, there!\p"
 	.string "Are you thinking that the events here\n"
@@ -751,13 +759,13 @@ BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves::
 	.string "it will be tough to keep winning.$"
 
 BattleFrontier_BattleFactoryLobby_Text_SwappedForWeakMon::
-# 482 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 487 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "I swapped for a weak POKéMON…\n"
 	.string "I thought it was a good kind to have…\p"
 	.string "They wiped the floor with us…$"
 
 BattleFrontier_BattleFactoryLobby_Text_NeedToCheckOpponentsMons::
-# 489 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 494 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Things haven't been going my way\n"
 	.string "at all.\p"
 	.string "You need to check your opponent's\n"
@@ -765,14 +773,14 @@ BattleFrontier_BattleFactoryLobby_Text_NeedToCheckOpponentsMons::
 	.string "they're any good.$"
 
 BattleFrontier_BattleFactoryLobby_Text_CantFigureOutStaffHints::
-# 498 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 503 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "You know how the staff here give you\n"
 	.string "a few hints about your next opponent?\p"
 	.string "Well, I'm a full-grown man, but I have\n"
 	.string "trouble figuring out their hints.$"
 
 BattleFrontier_BattleFactoryLobby_Text_RentalMonsAreVaried::
-# 507 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 512 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Like, I'm really tough, but I get bored\n"
 	.string "really easily, so I just kept swapping\l"
 	.string "and battling over and over.\p"
@@ -781,15 +789,15 @@ BattleFrontier_BattleFactoryLobby_Text_RentalMonsAreVaried::
 	.string "varied the rental POKéMON.$"
 
 BattleFrontier_BattleFactoryLobby_Text_RulesAreListed::
-# 517 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 522 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "The Battle Swap rules are listed.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ReadWhichHeading::
-# 521 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 526 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "Which heading do you want to read?$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules::
-# 525 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 530 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "In a Battle Swap event, you may use\n"
 	.string "only three POKéMON.\p"
 	.string "Whether you are renting or swapping,\n"
@@ -797,14 +805,14 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules::
 	.string "of the same POKéMON.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules::
-# 534 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 539 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "You may swap POKéMON only with\n"
 	.string "the TRAINER you have just defeated.\p"
 	.string "You may swap for only those POKéMON\n"
 	.string "used by the beaten TRAINER.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNumberRules::
-# 542 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 547 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "After every battle you win, you may\n"
 	.string "swap for one of your defeated\l"
 	.string "opponent's POKéMON.\p"
@@ -812,7 +820,7 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNumberRules::
 	.string "with the seventh TRAINER in the event.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules::
-# 551 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 556 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "There are two key points to be aware\n"
 	.string "of when swapping POKéMON.\p"
 	.string "First, when swapping, you can't check\n"
@@ -825,7 +833,7 @@ BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules::
 	.string "even when swaps are made.$"
 
 BattleFrontier_BattleFactoryLobby_Text_ExplainOpenLvRules::
-# 567 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
+# 572 "data/maps/BattleFrontier_BattleFactoryLobby/scripts.pory"
 	.string "In the Open Level, the rental POKéMON\n"
 	.string "and the opposing TRAINERS' POKéMON\l"
 	.string "are all Level 100.$"

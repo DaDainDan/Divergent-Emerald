@@ -94,8 +94,12 @@ script LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseDrink {
     playse(SE_VEND)
     msgbox(LilycoveCity_DepartmentStoreRooftop_Text_CanOfDrinkDroppedDown, MSGBOX_DEFAULT)
     call(LilycoveCity_DepartmentStoreRooftop_EventScript_GiveDrink)
-    call(LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink) // 1/64 chance of an additional drink dropping
-    call(LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink) // 1/64 * the prev 1/64 chance of a third additional drink dropping, ~ 0.02% chance
+    if (random(64) == 0) { // 1/64 chance of an additional drink dropping
+        call(LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink)
+        if (random(64) == 0) { // 1/64 * the prev 1/64 chance of a third additional drink dropping, ~ 0.02% chance
+            call(LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink)
+        }
+    }
     goto(LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseNewDrink)
     end
 }
@@ -108,11 +112,8 @@ script LilycoveCity_DepartmentStoreRooftop_EventScript_GiveDrink {
 	return
 }
 
-script LilycoveCity_DepartmentStoreRooftop_EventScript_RandomExtraDrink {
-	if (random(64) != 0) {
-        goto(LilycoveCity_DepartmentStoreRooftop_EventScript_ChooseNewDrink)
-    }
-    elif (checkitemspace(VAR_TEMP_0) == FALSE) {
+script LilycoveCity_DepartmentStoreRooftop_EventScript_ExtraDrink {
+    if (checkitemspace(VAR_TEMP_0) == FALSE) {
         goto(LilycoveCity_DepartmentStoreRooftop_EventScript_NoRoomForDrink)
     }
     playse(SE_VEND)

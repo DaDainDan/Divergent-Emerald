@@ -237,7 +237,7 @@ LilycoveCity_DepartmentStore_1F_Text_Azumarill::
 LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign::
 # 130 "data/maps/LilycoveCity_DepartmentStore_1F/scripts.pory"
 	.string "1F: SERVICE COUNTER\n"
-	.string "LOTTERY CORNER\p"
+	.string "    LOTTERY CORNER\p"
 	.string "2F: TRAINER'S ZONE\p"
 	.string "3F: BATTLE COLLECTION\p"
 	.string "4F: TM CORNER\p"
@@ -245,7 +245,7 @@ LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign::
 	.string "ROOFTOP: ROOFTOP PLAZA$"
 
 LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun::
-# 145 "data/maps/LilycoveCity_DepartmentStore_1F/scripts.pory"
+# 144 "data/maps/LilycoveCity_DepartmentStore_1F/scripts.pory"
 	.string "Wireless Communication is a\n"
 	.string "lot of fun, isn't it?\p"
 	.string "I think it lets you do things that\n"
@@ -255,6 +255,6 @@ LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun::
 	.string "I think it's going to be exciting!$"
 
 LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm::
-# 158 "data/maps/LilycoveCity_DepartmentStore_1F/scripts.pory"
+# 157 "data/maps/LilycoveCity_DepartmentStore_1F/scripts.pory"
 	.string "I want to spread the word about how\n"
 	.string "fun Wireless Communication can be.$"

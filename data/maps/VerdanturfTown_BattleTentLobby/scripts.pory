@@ -39,6 +39,7 @@ script VerdanturfTown_BattleTentLobby_EventScript_WonChallenge {
     verdanturftent_save(0)
     playse(SE_SAVE)
     waitse
+    goto(VerdanturfTown_BattleTentLobby_EventScript_GivePrize)
 }
 
 script VerdanturfTown_BattleTentLobby_EventScript_GivePrize {
