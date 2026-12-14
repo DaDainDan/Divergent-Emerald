@@ -973,7 +973,12 @@ static bool8 TryInflictRandomStatus(void)
             j++;
             species = GetMonData(mon, MON_DATA_SPECIES);
             if (!DoesAbilityPreventStatus(mon, sStatusFlags) && !DoesTypePreventStatus(species, sStatusFlags))
-                SetMonData(mon, MON_DATA_STATUS, &sStatusFlags);
+            {
+                u32 inflictedStatus = sStatusFlags;
+                if (inflictedStatus == STATUS1_TOXIC_POISON)
+                    inflictedStatus |= STATUS1_TOXIC_TURN(1);
+                SetMonData(mon, MON_DATA_STATUS, &inflictedStatus);
+            }
         }
         if (j == count)
             break;

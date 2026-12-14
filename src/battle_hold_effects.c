@@ -631,9 +631,14 @@ static enum ItemEffect TryToxicOrb(enum BattlerId battler)
 
     if (canBePoisoned) // Corrosion bypasses Poison/Steel-type poison immunity
     {
-        gBattleMons[battler].status1 = STATUS1_TOXIC_POISON;
+        if (gBattleMons[battler].status1 & STATUS1_TOXIC_POISON)
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_POISON_COUNTER;
+        else
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_STATUSED;
+
+        gBattleMons[battler].status1 |= STATUS1_TOXIC_POISON;
+        gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
         gEffectBattler = battler;
-        gBattleCommunication[MULTISTRING_CHOOSER] = 0;
         BattleScriptCall(BattleScript_ToxicOrbActivates);
         effect = ITEM_STATUS_CHANGE;
     }
@@ -641,10 +646,22 @@ static enum ItemEffect TryToxicOrb(enum BattlerId battler)
     return effect;
 }
 
+static void KeepOrbStatus(enum BattlerId battler, u32 status, u32 minTurns)
+{
+    if ((gBattleMons[battler].status1 & status) < minTurns)
+        gBattleMons[battler].status1 = (gBattleMons[battler].status1 & ~status) | minTurns;
+}
+
 static enum ItemEffect TryFlameOrb(enum BattlerId battler)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
     enum Ability ability = GetBattlerAbility(battler);
+
+    if (gBattleMons[battler].status1 & STATUS1_BURN)
+    {
+        KeepOrbStatus(battler, STATUS1_BURN, STATUS1_BURN_TURN(3));
+        return effect;
+    }
 
     gBattleStruct->ignoreOrbFailure = TRUE;
     bool32 canBeBurned = CanBeBurned(battler, battler, ability, ability);
@@ -667,6 +684,12 @@ static enum ItemEffect TryLightBall(enum BattlerId battler)
     enum ItemEffect effect = ITEM_NO_EFFECT;
     enum Ability ability = GetBattlerAbility(battler);
 
+    if (gBattleMons[battler].status1 & STATUS1_PARALYSIS)
+    {
+        KeepOrbStatus(battler, STATUS1_PARALYSIS, STATUS1_PRLZ_TURN(3));
+        return effect;
+    }
+
     gBattleStruct->ignoreOrbFailure = TRUE;
     bool32 canBeParalyzed = CanBeParalyzed(battler, battler, ability, ability);
     gBattleStruct->ignoreOrbFailure = FALSE;
@@ -687,6 +710,12 @@ static enum ItemEffect TryFrozenOrb(enum BattlerId battler)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
     enum Ability ability = GetBattlerAbility(battler);
+
+    if (gBattleMons[battler].status1 & STATUS1_FROSTBITE)
+    {
+        KeepOrbStatus(battler, STATUS1_FROSTBITE, STATUS1_FROST_TURN(3));
+        return effect;
+    }
 
     gBattleStruct->ignoreOrbFailure = TRUE;
     bool32 canBeFrozen = CanBeFrozen(battler, battler, ability, ability);

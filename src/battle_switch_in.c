@@ -393,17 +393,16 @@ static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability,
         {
             gBattleScripting.battler = battler;
             BattleScriptPushCursor();
-            if (gSideTimers[GetBattlerSide(battler)].toxicSpikesAmount >= 2)
-            {
+            u32 counters = gSideTimers[GetBattlerSide(battler)].toxicSpikesAmount;
+
+            if (counters >= 2)
                 gBattlescriptCurrInstr = BattleScript_ToxicSpikesBadlyPoisoned;
-                gBattleMons[battler].status1 |= STATUS1_TOXIC_POISON;
-                gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
-            }
             else
-            {
                 gBattlescriptCurrInstr = BattleScript_ToxicSpikesPoisoned;
-                gBattleMons[battler].status1 |= STATUS1_TOXIC_POISON;
-            }
+
+            gBattleMons[battler].status1 |= STATUS1_TOXIC_POISON;
+            for (u32 i = 0; i < counters && (gBattleMons[battler].status1 & STATUS1_TOXIC_COUNTER) != STATUS1_TOXIC_TURN(7); i++)
+                gBattleMons[battler].status1 += STATUS1_TOXIC_TURN(1);
 
             BtlController_EmitSetMonData(battler, B_COMM_TO_CONTROLLER, REQUEST_STATUS_BATTLE, 0, sizeof(gBattleMons[battler].status1), &gBattleMons[battler].status1);
             MarkBattlerForControllerExec(battler);

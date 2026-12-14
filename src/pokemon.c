@@ -856,7 +856,7 @@ static const u32 sCompressedStatuses[] =
     STATUS1_PRLZ_TURN(1),
     STATUS1_PRLZ_TURN(2),
     STATUS1_PRLZ_TURN(3),
-    STATUS1_TOXIC_POISON,
+    STATUS1_TOXIC_POISON | STATUS1_TOXIC_TURN(1),
     STATUS1_FROST_TURN(1),
     STATUS1_FROST_TURN(2),
     STATUS1_FROST_TURN(3),
@@ -932,6 +932,9 @@ STATIC_ASSERT(MAX_LEVEL_PUSHY <= 102, PokemonSubstruct0_experience_PotentiallyTo
 
 static u32 CompressStatus(u32 status)
 {
+    if (status & STATUS1_PSN_ANY)
+        status = STATUS1_TOXIC_POISON | STATUS1_TOXIC_TURN(1);
+
     switch (status)
     {
     case STATUS1_SLEEP:
@@ -958,9 +961,6 @@ static u32 CompressStatus(u32 status)
             status = STATUS1_FROST_TURN(3);
         break;
     }
-    case STATUS1_POISON:
-        status = STATUS1_TOXIC_POISON;
-        break;
     case STATUS1_FREEZE:
         status = STATUS1_FROST_TURN(3);
         break;
