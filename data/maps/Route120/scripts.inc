@@ -362,6 +362,12 @@ Route120_EventScript_Steven_14:
 	goto Route120_EventScript_Steven_12
 
 
+Route120_EventScript_BridgeKecleon::
+# 159 "data/maps/Route120/scripts.pory"
+	msgbox Kecleon_Text_SomethingUnseeable, MSGBOX_NPC
+	end
+
+
 Route120_EventScript_RouteSignFortree::
 # 164 "data/maps/Route120/scripts.pory"
 	msgbox Route120_Text_RouteSignFortree, MSGBOX_SIGN
