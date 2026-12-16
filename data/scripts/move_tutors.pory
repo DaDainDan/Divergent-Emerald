@@ -1,0 +1,92 @@
+script SlateportCity_PokemonFanClub_EventScript_SwaggerTutor {
+    lock_faceplayer
+    move_tutor(MOVE_FALSE_SWIPE, MoveTutor_Text_SwaggerTeach, MoveTutor_Text_SwaggerWhichMon, MoveTutor_Text_SwaggerDeclined, MoveTutor_Text_SwaggerTaught)
+    end
+}
+
+script MauvilleCity_EventScript_RolloutTutor {
+    lock_faceplayer
+    move_tutor(MOVE_STOCKPILE, MoveTutor_Text_RolloutTeach, MoveTutor_Text_RolloutWhichMon, MoveTutor_Text_RolloutDeclined, MoveTutor_Text_RolloutTaught)
+    end
+}
+
+script VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor {
+    lock_faceplayer
+    move_tutor(MOVE_BERRY_TOSS, MoveTutor_Text_FuryCutterTeach, MoveTutor_Text_FuryCutterWhichMon, MoveTutor_Text_FuryCutterDeclined, MoveTutor_Text_FuryCutterTaught)
+    end
+}
+
+script LavaridgeTown_House_EventScript_MimicTutor {
+    lock_faceplayer
+    move_tutor(MOVE_SWALLOW, MoveTutor_MimicTeach, MoveTutor_Text_MimicWhichMon, MoveTutor_MimicDeclined, MoveTutor_Text_MimicTaught)
+    end
+}
+
+script FallarborTown_Mart_EventScript_MetronomeTutor {
+    lock_faceplayer
+    move_tutor(MOVE_EXPEND, MoveTutor_Text_MetronomeTeach, MoveTutor_Text_MetronomeWhichMon, MoveTutor_Text_MetronomeDeclined, MoveTutor_Text_MetronomeTaught)
+    end
+}
+
+script FortreeCity_House2_EventScript_SleepTalkTutor {
+    lock_faceplayer
+    move_tutor(MOVE_SLEEP_TALK, MoveTutor_Text_SleepTalkTeach, MoveTutor_Text_SleepTalkWhichMon, MoveTutor_Text_SleepTalkDeclined, MoveTutor_Text_SleepTalkTaught)
+    end
+}
+
+script LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor {
+    lock_faceplayer
+    msgbox(MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT)
+    release_end
+    move_tutor(MOVE_SUBSTITUTE, MoveTutor_Text_SubstituteTeach, MoveTutor_Text_SubstituteWhichMon, MoveTutor_Text_SubstituteDeclined, MoveTutor_Text_SubstituteTaught, FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE)
+    end
+}
+
+script MossdeepCity_EventScript_DynamicPunchTutor {
+    lock_faceplayer
+    msgbox(MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT)
+    release_end
+    move_tutor(MOVE_DYNAMIC_PUNCH, MoveTutor_Text_DynamicPunchTeach, MoveTutor_Text_DynamicPunchWhichMon, MoveTutor_Text_DynamicPunchDeclined, MoveTutor_Text_DynamicPunchTaught, FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH)
+    end
+}
+
+script SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor {
+    lock_faceplayer
+    msgbox(MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT)
+    release_end
+    move_tutor(MOVE_DOUBLE_EDGE, MoveTutor_Text_DoubleEdgeTeach, MoveTutor_Text_DoubleEdgeWhichMon, MoveTutor_Text_DoubleEdgeDeclined, MoveTutor_Text_DoubleEdgeTaught, FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE)
+    end
+}
+
+script PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor {
+    lock_faceplayer
+    msgbox(MoveTutor_Text_ExplosionTaught, MSGBOX_DEFAULT)
+    release_end
+    move_tutor(MOVE_EXPLOSION, MoveTutor_Text_ExplosionTeach, MoveTutor_Text_ExplosionWhichMon, MoveTutor_Text_ExplosionDeclined, MoveTutor_Text_ExplosionTaught, FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION)
+    end
+}
+
+// script MoveTutor_EventScript_OpenPartyMenu {
+//     special(ChooseMonForMoveTutor)
+//     lock_faceplayer
+//     return
+// }
+
+script MoveTutor_EventScript_OpenBox {
+    chooseboxmon(SELECT_PC_MON_MOVE_TUTOR)
+    waitstate
+    lock_faceplayer
+    return
+}
+
+script MoveTutor_EventScript_CanOnlyBeLearnedOnce {
+    // msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
+    return
+}
+
+script MoveTutor_AfterChooseBoxMon {
+    waitstate
+    special(CanTeachMoveBoxMon)
+    waitstate
+    return
+}

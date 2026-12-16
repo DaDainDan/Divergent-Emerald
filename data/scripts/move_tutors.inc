@@ -1,154 +1,119 @@
 SlateportCity_PokemonFanClub_EventScript_SwaggerTutor::
+# 2 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_FALSE_SWIPE, MoveTutor_Text_SwaggerTeach, MoveTutor_Text_SwaggerWhichMon, MoveTutor_EventScript_SwaggerDeclined, MoveTutor_EventScript_SwaggerTaught
-	release_end
+# 3 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_FALSE_SWIPE, MoveTutor_Text_SwaggerTeach, MoveTutor_Text_SwaggerWhichMon, MoveTutor_Text_SwaggerDeclined, MoveTutor_Text_SwaggerTaught
+	end
 
-MoveTutor_EventScript_SwaggerDeclined::
-	msgbox MoveTutor_Text_SwaggerDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_SwaggerTaught::
-	msgbox MoveTutor_Text_SwaggerTaught, MSGBOX_DEFAULT
-	release_end
 
 MauvilleCity_EventScript_RolloutTutor::
+# 8 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_STOCKPILE, MoveTutor_Text_RolloutTeach, MoveTutor_Text_RolloutWhichMon, MoveTutor_EventScript_RolloutDeclined, MoveTutor_EventScript_RolloutTaught
-	release_end
+# 9 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_STOCKPILE, MoveTutor_Text_RolloutTeach, MoveTutor_Text_RolloutWhichMon, MoveTutor_Text_RolloutDeclined, MoveTutor_Text_RolloutTaught
+	end
 
-MoveTutor_EventScript_RolloutDeclined::
-	msgbox MoveTutor_Text_RolloutDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_RolloutTaught::
-	msgbox MoveTutor_Text_RolloutTaught, MSGBOX_DEFAULT
-	release_end
 
 VerdanturfTown_PokemonCenter_1F_EventScript_FuryCutterTutor::
+# 14 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_BERRY_TOSS, MoveTutor_Text_FuryCutterTeach, MoveTutor_Text_FuryCutterWhichMon, MoveTutor_EventScript_FuryCutterDeclined, MoveTutor_EventScript_FuryCutterTaught
+# 15 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_BERRY_TOSS, MoveTutor_Text_FuryCutterTeach, MoveTutor_Text_FuryCutterWhichMon, MoveTutor_Text_FuryCutterDeclined, MoveTutor_Text_FuryCutterTaught
 	end
 
-MoveTutor_EventScript_FuryCutterDeclined::
-	msgbox MoveTutor_Text_FuryCutterDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_FuryCutterTaught::
-	msgbox MoveTutor_Text_FuryCutterTaught, MSGBOX_DEFAULT
-	release_end
 
 LavaridgeTown_House_EventScript_MimicTutor::
+# 20 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_SWALLOW, MoveTutor_MimicTeach, MoveTutor_Text_MimicWhichMon, MoveTutor_EventScript_MimicDeclined, MoveTutor_EventScript_MimicTaught
+# 21 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_SWALLOW, MoveTutor_MimicTeach, MoveTutor_Text_MimicWhichMon, MoveTutor_MimicDeclined, MoveTutor_Text_MimicTaught
 	end
 
-MoveTutor_EventScript_MimicDeclined::
-	msgbox MoveTutor_MimicDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_MimicTaught::
-	msgbox MoveTutor_Text_MimicTaught, MSGBOX_DEFAULT
-	release_end
 
 FallarborTown_Mart_EventScript_MetronomeTutor::
+# 26 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_EXPEND, MoveTutor_Text_MetronomeTeach, MoveTutor_Text_MetronomeWhichMon, MoveTutor_EventScript_MetronomeDeclined, MoveTutor_EventScript_MetronomeTaught
+# 27 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_EXPEND, MoveTutor_Text_MetronomeTeach, MoveTutor_Text_MetronomeWhichMon, MoveTutor_Text_MetronomeDeclined, MoveTutor_Text_MetronomeTaught
 	end
 
-MoveTutor_EventScript_MetronomeDeclined::
-	msgbox MoveTutor_Text_MetronomeDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_MetronomeTaught::
-	msgbox MoveTutor_Text_MetronomeTaught, MSGBOX_DEFAULT
-	release_end
 
 FortreeCity_House2_EventScript_SleepTalkTutor::
+# 32 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	move_tutor MOVE_SLEEP_TALK, MoveTutor_Text_SleepTalkTeach, MoveTutor_Text_SleepTalkWhichMon, MoveTutor_EventScript_SleepTalkDeclined, MoveTutor_EventScript_SleepTalkTaught
+# 33 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_SLEEP_TALK, MoveTutor_Text_SleepTalkTeach, MoveTutor_Text_SleepTalkWhichMon, MoveTutor_Text_SleepTalkDeclined, MoveTutor_Text_SleepTalkTaught
 	end
 
-MoveTutor_EventScript_SleepTalkDeclined::
-	msgbox MoveTutor_Text_SleepTalkDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_SleepTalkTaught::
-	msgbox MoveTutor_Text_SleepTalkTaught, MSGBOX_DEFAULT
-	release_end
 
 LilycoveCity_DepartmentStoreRooftop_EventScript_SubstituteTutor::
+# 38 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	goto MoveTutor_EventScript_SubstituteTaught
-	move_tutor MOVE_SUBSTITUTE, MoveTutor_Text_SubstituteTeach, MoveTutor_Text_SubstituteWhichMon, MoveTutor_EventScript_SubstituteDeclined, MoveTutor_EventScript_SubstituteTaught, FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE
+# 39 "data/scripts/move_tutors.pory"
+	msgbox MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT
+# 40 "data/scripts/move_tutors.pory"
+	release_end
+# 41 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_SUBSTITUTE, MoveTutor_Text_SubstituteTeach, MoveTutor_Text_SubstituteWhichMon, MoveTutor_Text_SubstituteDeclined, MoveTutor_Text_SubstituteTaught, FLAG_MOVE_TUTOR_TAUGHT_SUBSTITUTE
 	end
 
-MoveTutor_EventScript_SubstituteDeclined::
-	msgbox MoveTutor_Text_SubstituteDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_SubstituteTaught::
-	msgbox MoveTutor_Text_SubstituteTaught, MSGBOX_DEFAULT
-	release_end
 
 MossdeepCity_EventScript_DynamicPunchTutor::
+# 46 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	goto MoveTutor_EventScript_DynamicPunchTaught
-	move_tutor MOVE_DYNAMIC_PUNCH, MoveTutor_Text_DynamicPunchTeach, MoveTutor_Text_DynamicPunchWhichMon, MoveTutor_EventScript_DynamicPunchDeclined, MoveTutor_EventScript_DynamicPunchTaught, FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH
+# 47 "data/scripts/move_tutors.pory"
+	msgbox MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT
+# 48 "data/scripts/move_tutors.pory"
+	release_end
+# 49 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_DYNAMIC_PUNCH, MoveTutor_Text_DynamicPunchTeach, MoveTutor_Text_DynamicPunchWhichMon, MoveTutor_Text_DynamicPunchDeclined, MoveTutor_Text_DynamicPunchTaught, FLAG_MOVE_TUTOR_TAUGHT_DYNAMICPUNCH
 	end
 
-MoveTutor_EventScript_DynamicPunchDeclined::
-	msgbox MoveTutor_Text_DynamicPunchDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_DynamicPunchTaught::
-	msgbox MoveTutor_Text_DynamicPunchTaught, MSGBOX_DEFAULT
-	release_end
 
 SootopolisCity_PokemonCenter_1F_EventScript_DoubleEdgeTutor::
+# 54 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	goto MoveTutor_EventScript_DoubleEdgeTaught
-	move_tutor MOVE_DOUBLE_EDGE, MoveTutor_Text_DoubleEdgeTeach, MoveTutor_Text_DoubleEdgeWhichMon, MoveTutor_EventScript_DoubleEdgeDeclined, MoveTutor_EventScript_DoubleEdgeTaught, FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE
+# 55 "data/scripts/move_tutors.pory"
+	msgbox MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
+# 56 "data/scripts/move_tutors.pory"
+	release_end
+# 57 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_DOUBLE_EDGE, MoveTutor_Text_DoubleEdgeTeach, MoveTutor_Text_DoubleEdgeWhichMon, MoveTutor_Text_DoubleEdgeDeclined, MoveTutor_Text_DoubleEdgeTaught, FLAG_MOVE_TUTOR_TAUGHT_DOUBLE_EDGE
 	end
 
-MoveTutor_EventScript_DoubleEdgeDeclined::
-	msgbox MoveTutor_Text_DoubleEdgeDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_DoubleEdgeTaught::
-	msgbox MoveTutor_Text_DoubleEdgeTaught, MSGBOX_DEFAULT
-	release_end
 
 PacifidlogTown_PokemonCenter_1F_EventScript_ExplosionTutor::
+# 62 "data/scripts/move_tutors.pory"
 	lock_faceplayer
-	goto MoveTutor_EventScript_ExplosionTaught
-	move_tutor MOVE_EXPLOSION, MoveTutor_Text_ExplosionTeach, MoveTutor_Text_ExplosionWhichMon, MoveTutor_EventScript_ExplosionDeclined, MoveTutor_EventScript_ExplosionTaught, FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION
+# 63 "data/scripts/move_tutors.pory"
+	msgbox MoveTutor_Text_ExplosionTaught, MSGBOX_DEFAULT
+# 64 "data/scripts/move_tutors.pory"
+	release_end
+# 65 "data/scripts/move_tutors.pory"
+	move_tutor MOVE_EXPLOSION, MoveTutor_Text_ExplosionTeach, MoveTutor_Text_ExplosionWhichMon, MoveTutor_Text_ExplosionDeclined, MoveTutor_Text_ExplosionTaught, FLAG_MOVE_TUTOR_TAUGHT_EXPLOSION
 	end
 
-MoveTutor_EventScript_ExplosionDeclined::
-	msgbox MoveTutor_Text_ExplosionDeclined, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_ExplosionTaught::
-	msgbox MoveTutor_Text_ExplosionTaught, MSGBOX_DEFAULT
-	release_end
-
-MoveTutor_EventScript_OpenPartyMenu::
-	special ChooseMonForMoveTutor
-	lock_faceplayer
-	return
 
 MoveTutor_EventScript_OpenBox::
+# 76 "data/scripts/move_tutors.pory"
 	chooseboxmon SELECT_PC_MON_MOVE_TUTOR
+# 77 "data/scripts/move_tutors.pory"
 	waitstate
+# 78 "data/scripts/move_tutors.pory"
 	lock_faceplayer
 	return
 
+
 MoveTutor_EventScript_CanOnlyBeLearnedOnce::
-	@ msgbox MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce, MSGBOX_YESNO
 	return
 
+
 MoveTutor_AfterChooseBoxMon::
+# 88 "data/scripts/move_tutors.pory"
 	waitstate
+# 89 "data/scripts/move_tutors.pory"
 	special CanTeachMoveBoxMon
+# 90 "data/scripts/move_tutors.pory"
 	waitstate
 	return
+

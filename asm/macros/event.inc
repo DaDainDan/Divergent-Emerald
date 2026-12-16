@@ -2726,24 +2726,29 @@
 	msgbox \tradeCompleteMsg, MSGBOX_DEFAULT
 	.endm
 
-	.macro move_tutor moveId:req, wantTeachingMsg:req, monSelectMsg:req, declinedJmp:req, taughtJmp:req, flagId=0
+	.macro move_tutor moveId:req, wantTeachingMsg:req, monSelectMsg:req, declinedMsg:req, taughtMsg:req, flagId=0
 	.if \flagId
-		goto_if_set \flagId, \taughtJmp
+		goto_if_set \flagId, MoveTutor_EventScript_Taught_\moveId
 	.endif
 	msgbox \wantTeachingMsg, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, \declinedJmp
+	goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_Declined_\moveId
 	.if \flagId
 		call MoveTutor_EventScript_CanOnlyBeLearnedOnce
-		goto_if_eq VAR_RESULT, NO, \declinedJmp
+		goto_if_eq VAR_RESULT, NO, MoveTutor_EventScript_Declined_\moveId
 	.endif
 	msgbox \monSelectMsg, MSGBOX_DEFAULT
 	setvar VAR_0x8005, \moveId
 	call MoveTutor_EventScript_OpenBox
-	goto_if_eq VAR_RESULT, FALSE, \declinedJmp
+	goto_if_eq VAR_RESULT, FALSE, MoveTutor_EventScript_Declined_\moveId
 	.if \flagId
 		setflag \flagId
 	.endif
-	goto \taughtJmp
+MoveTutor_EventScript_Taught_\moveId:
+	msgbox \taughtMsg, MSGBOX_DEFAULT
+	release_end
+MoveTutor_EventScript_Declined_\moveId:
+	msgbox \declinedMsg, MSGBOX_DEFAULT
+	release_end
 	.endm
 
 	.macro chooseboxmon selectionType=SELECT_PC_MON_NORMAL

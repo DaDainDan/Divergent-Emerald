@@ -1,240 +1,268 @@
-@ Gabby and Ty can appear in a fixed location on 3 different routes.
-@ Each time they are battled they will disappear from the route they're on
-@ and relocate to the next one, in the order Route 111 -> Route 118 -> Route 120.
-@ Gabby and Ty have 6 different parties which will get cycled on each appearance.
-@ After they're defeated 6 times they will stick to their 6th party but continue
-@ cycling between the 3 routes. To determine which trainer party gets used GF created
-@ multiple object events for Gabby and Ty on each of the 3 routes. The scripts below
-@ handle hiding and showing these objects so the correct party appears on the correct route.
-@ Route 111 and Route 118 have 3 object events each (parties 1,4,6 and 2,5,6 respectively)
-@ and Route 120 has 2 object events each (parties 3 and 6).
 GabbyAndTy_EventScript_UpdateLocation::
-	cleartrainerflag TRAINER_GABBY_AND_TY_3  @ Clear flag for their final party to allow infinite rematches.
+# 12 "data/scripts/gabby_and_ty.pory"
+	cleartrainerflag TRAINER_GABBY_AND_TY_3
+# 13 "data/scripts/gabby_and_ty.pory"
 	specialvar VAR_RESULT, GabbyAndTyGetBattleNum
+# 14 "data/scripts/gabby_and_ty.pory"
 	switch VAR_RESULT
-	case 0, GabbyAndTy_EventScript_MoveForBattle1
-	case 1, GabbyAndTy_EventScript_MoveForBattle2
-	case 2, GabbyAndTy_EventScript_MoveForBattle3
-	case 3, GabbyAndTy_EventScript_MoveForBattle4
-	case 4, GabbyAndTy_EventScript_MoveForBattle5
-	case 5, GabbyAndTy_EventScript_MoveForBattle6
-	end
-
-GabbyAndTy_EventScript_MoveForBattle1::
-	call GabbyAndTy_EventScript_ShowAtRoute111_1
+# 15 "data/scripts/gabby_and_ty.pory"
+	case 0, GabbyAndTy_EventScript_UpdateLocation_3
+# 16 "data/scripts/gabby_and_ty.pory"
+	case 1, GabbyAndTy_EventScript_UpdateLocation_4
+# 19 "data/scripts/gabby_and_ty.pory"
+	case 2, GabbyAndTy_EventScript_UpdateLocation_5
+# 22 "data/scripts/gabby_and_ty.pory"
+	case 3, GabbyAndTy_EventScript_UpdateLocation_6
+# 25 "data/scripts/gabby_and_ty.pory"
+	case 4, GabbyAndTy_EventScript_UpdateLocation_7
+# 28 "data/scripts/gabby_and_ty.pory"
+	case 5, GabbyAndTy_EventScript_UpdateLocation_8
+GabbyAndTy_EventScript_UpdateLocation_1:
 	return
 
-GabbyAndTy_EventScript_MoveForBattle2::
-	call GabbyAndTy_EventScript_ShowAtRoute118_1
-	call GabbyAndTy_EventScript_HideAtRoute111_1
-	return
-
-GabbyAndTy_EventScript_MoveForBattle3::
-	call GabbyAndTy_EventScript_ShowAtRoute120_1
-	call GabbyAndTy_EventScript_HideAtRoute118_1
-	return
-
-GabbyAndTy_EventScript_MoveForBattle4::
-	call GabbyAndTy_EventScript_ShowAtRoute111_2
-	call GabbyAndTy_EventScript_HideAtRoute120_1
-	return
-
-GabbyAndTy_EventScript_MoveForBattle5::
-	call GabbyAndTy_EventScript_ShowAtRoute118_2
-	call GabbyAndTy_EventScript_HideAtRoute111_2
-	return
-
-GabbyAndTy_EventScript_MoveForBattle6::
-	call GabbyAndTy_EventScript_ShowAtRoute120_2
-	call GabbyAndTy_EventScript_HideAtRoute118_2
-	return
-
-GabbyAndTy_EventScript_HideAtRoute111_1::
-	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute111_1::
+GabbyAndTy_EventScript_UpdateLocation_3:
+# 15 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1
-	return
+	goto GabbyAndTy_EventScript_UpdateLocation_1
 
-GabbyAndTy_EventScript_HideAtRoute118_1::
-	setflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute118_1::
+GabbyAndTy_EventScript_UpdateLocation_4:
+# 17 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1
-	return
+# 18 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_1
+	goto GabbyAndTy_EventScript_UpdateLocation_1
 
-GabbyAndTy_EventScript_HideAtRoute120_1::
-	setflag FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute120_1::
+GabbyAndTy_EventScript_UpdateLocation_5:
+# 20 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1
-	return
+# 21 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_1
+	goto GabbyAndTy_EventScript_UpdateLocation_1
 
-GabbyAndTy_EventScript_HideAtRoute111_2::
-	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute111_2::
+GabbyAndTy_EventScript_UpdateLocation_6:
+# 23 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2
-	return
+# 24 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_HIDE_ROUTE_120_GABBY_AND_TY_1
+	goto GabbyAndTy_EventScript_UpdateLocation_1
 
-GabbyAndTy_EventScript_HideAtRoute118_2::
-	setflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute118_2::
+GabbyAndTy_EventScript_UpdateLocation_7:
+# 26 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2
-	return
+# 27 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_HIDE_ROUTE_111_GABBY_AND_TY_2
+	goto GabbyAndTy_EventScript_UpdateLocation_1
 
-GabbyAndTy_EventScript_HideAtRoute120_2::
-	setflag FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2
-	return
-
-GabbyAndTy_EventScript_ShowAtRoute120_2::
+GabbyAndTy_EventScript_UpdateLocation_8:
+# 29 "data/scripts/gabby_and_ty.pory"
 	clearflag FLAG_HIDE_ROUTE_120_GABBY_AND_TY_2
-	return
+# 30 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_HIDE_ROUTE_118_GABBY_AND_TY_2
+	goto GabbyAndTy_EventScript_UpdateLocation_1
+
 
 GabbyAndTy_EventScript_GabbyBattle1::
+# 36 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_1, GabbyAndTy_Text_GabbyPreFirstBattle, GabbyAndTy_Text_GabbyDefeatFirstTime, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_FirstInterview
+# 37 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_KeepingAnEyeOutForYou, MSGBOX_DEFAULT
 	release_end
+
 
 GabbyAndTy_EventScript_TyBattle1::
+# 42 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_1, GabbyAndTy_Text_TyPreFirstBattle, GabbyAndTy_Text_TyDefeatFirstTime, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_FirstInterview
+# 43 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_TyPostBattle, MSGBOX_DEFAULT
 	release_end
+
 
 GabbyAndTy_EventScript_GabbyBattle2::
+# 48 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_2, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
+# 49 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_KeepingAnEyeOutForYou, MSGBOX_DEFAULT
 	release_end
 
+
 GabbyAndTy_EventScript_TyBattle2::
+# 54 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_2, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
+# 55 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_TyPostBattle, MSGBOX_DEFAULT
 	release_end
 
+
 GabbyAndTy_EventScript_GabbyBattle3::
+# 60 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_3, GabbyAndTy_Text_GabbyIntro, GabbyAndTy_Text_GabbyDefeat, GabbyAndTy_Text_GabbyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
+# 61 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_KeepingAnEyeOutForYou, MSGBOX_DEFAULT
 	release_end
 
+
 GabbyAndTy_EventScript_TyBattle3::
+# 66 "data/scripts/gabby_and_ty.pory"
 	trainerbattle_double TRAINER_GABBY_AND_TY_3, GabbyAndTy_Text_TyIntro, GabbyAndTy_Text_TyDefeat, GabbyAndTy_Text_TyNotEnoughMons, GabbyAndTy_EventScript_RequestInterview
+# 67 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_TyPostBattle, MSGBOX_DEFAULT
 	release_end
 
 
 GabbyAndTy_EventScript_FirstInterview::
-	special GabbyAndTyBeforeInterview
-	special GetGabbyAndTyLocalIds
-	call_if_eq VAR_FACING, DIR_NORTH, GabbyAndTy_EventScript_FacePlayerNorth
-	call_if_eq VAR_FACING, DIR_SOUTH, GabbyAndTy_EventScript_FacePlayerSouth
-	call_if_eq VAR_FACING, DIR_EAST, GabbyAndTy_EventScript_FacePlayerEast
-	goto_if_set FLAG_TEMP_SKIP_GABBY_INTERVIEW, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
+# 72 "data/scripts/gabby_and_ty.pory"
+	call GabbyAndTy_EventScript_PrepareInterview
+# 73 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_WhoAreYouInterview, MSGBOX_YESNO
+# 74 "data/scripts/gabby_and_ty.pory"
 	goto GabbyAndTy_EventScript_Interview
 	end
 
-GabbyAndTy_EventScript_FacePlayerNorth::
-	applymovement VAR_0x8004, GabbyAndTy_Movement_StepDown
-	waitmovement 0
-	return
-
-GabbyAndTy_EventScript_FacePlayerSouth::
-	applymovement VAR_0x8004, GabbyAndTy_Movement_StepUp
-	applymovement VAR_0x8005, Common_Movement_StepFasterUp
-	waitmovement 0
-	return
-
-GabbyAndTy_EventScript_FacePlayerEast::
-	applymovement VAR_0x8004, GabbyAndTy_Movement_StepLeft
-	applymovement VAR_0x8005, Common_Movement_StepFasterLeft
-	waitmovement 0
-	return
 
 GabbyAndTy_EventScript_RequestInterview::
-	special GabbyAndTyBeforeInterview
-	special GetGabbyAndTyLocalIds
-	call_if_eq VAR_FACING, DIR_NORTH, GabbyAndTy_EventScript_FacePlayerNorth
-	call_if_eq VAR_FACING, DIR_SOUTH, GabbyAndTy_EventScript_FacePlayerSouth
-	call_if_eq VAR_FACING, DIR_EAST, GabbyAndTy_EventScript_FacePlayerEast
-	goto_if_set FLAG_TEMP_SKIP_GABBY_INTERVIEW, GabbyAndTy_EventScript_KeepingAnEyeOutForYou
+# 79 "data/scripts/gabby_and_ty.pory"
+	call GabbyAndTy_EventScript_PrepareInterview
 	specialvar VAR_RESULT, GabbyAndTyGetLastQuote
-	goto_if_eq VAR_RESULT, 0, GabbyAndTy_EventScript_DidntInterviewLastTime
+# 0 "data/scripts/gabby_and_ty.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq GabbyAndTy_EventScript_RequestInterview_2
+# 83 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_QuoteFromLastInterview, MSGBOX_DEFAULT
+# 84 "data/scripts/gabby_and_ty.pory"
 	specialvar VAR_RESULT, GabbyAndTyGetLastBattleTrivia
+# 85 "data/scripts/gabby_and_ty.pory"
 	switch VAR_RESULT
-	case 0, GabbyAndTy_EventScript_RequestInterviewNoTrivia
-	case 1, GabbyAndTy_EventScript_RequestInterviewShortBattle
-	case 2, GabbyAndTy_EventScript_RequestInterviewThrewBall
-	case 3, GabbyAndTy_EventScript_RequestInterviewUsedItems
-	case 4, GabbyAndTy_EventScript_RequestInterviewLostAMon
+# 86 "data/scripts/gabby_and_ty.pory"
+	case 0, GabbyAndTy_EventScript_RequestInterview_6
+# 87 "data/scripts/gabby_and_ty.pory"
+	case 1, GabbyAndTy_EventScript_RequestInterview_7
+# 88 "data/scripts/gabby_and_ty.pory"
+	case 2, GabbyAndTy_EventScript_RequestInterview_8
+# 89 "data/scripts/gabby_and_ty.pory"
+	case 3, GabbyAndTy_EventScript_RequestInterview_9
+# 90 "data/scripts/gabby_and_ty.pory"
+	case 4, GabbyAndTy_EventScript_RequestInterview_10
+GabbyAndTy_EventScript_RequestInterview_1:
+# 93 "data/scripts/gabby_and_ty.pory"
+	goto GabbyAndTy_EventScript_Interview
 	end
 
-GabbyAndTy_Movement_StepDown:
-	step_down
-	step_end
-
-GabbyAndTy_Movement_StepUp:
-	step_up
-	step_end
-
-GabbyAndTy_Movement_StepLeft:
-	step_left
-	step_end
-
-GabbyAndTy_EventScript_DidntInterviewLastTime::
+GabbyAndTy_EventScript_RequestInterview_2:
+# 81 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_GiveUsAnInterviewThisTime, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_RequestInterviewNoTrivia::
+GabbyAndTy_EventScript_RequestInterview_6:
+# 86 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_InterviewAgain, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_RequestInterviewShortBattle::
+GabbyAndTy_EventScript_RequestInterview_7:
+# 87 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_YouStompedUsInterviewAgain, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_RequestInterviewThrewBall::
+GabbyAndTy_EventScript_RequestInterview_8:
+# 88 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_RequestInterviewUsedItems::
+GabbyAndTy_EventScript_RequestInterview_9:
+# 89 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_CleverItemSkillsInterviewAgain, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_RequestInterviewLostAMon::
+GabbyAndTy_EventScript_RequestInterview_10:
+# 90 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_WeLookedRespectableInterviewAgain, MSGBOX_YESNO
-	goto GabbyAndTy_EventScript_Interview
-	end
+	goto GabbyAndTy_EventScript_RequestInterview_1
 
-GabbyAndTy_EventScript_Interview::
-	goto_if_eq VAR_RESULT, NO, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
-	msgbox GabbyAndTy_Text_DescribeYourFeelings, MSGBOX_DEFAULT
-	setvar VAR_0x8004, EASY_CHAT_TYPE_GABBY_AND_TY
-	call Common_ShowEasyChatScreen
-	lock
-	faceplayer
-	goto_if_eq VAR_RESULT, 0, GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
-	msgbox GabbyAndTy_Text_PerfectWellBeSeeingYou, MSGBOX_DEFAULT
-	special GabbyAndTyAfterInterview
-	setflag FLAG_TEMP_SKIP_GABBY_INTERVIEW
-	release_end
 
-GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut::
-	msgbox GabbyAndTy_Text_DontGiveUpKeepingEyeOut, MSGBOX_DEFAULT
-	setflag FLAG_TEMP_SKIP_GABBY_INTERVIEW
-	release_end
+GabbyAndTy_EventScript_PrepareInterview::
+# 98 "data/scripts/gabby_and_ty.pory"
+	special GabbyAndTyBeforeInterview
+# 99 "data/scripts/gabby_and_ty.pory"
+	special GetGabbyAndTyLocalIds
+# 100 "data/scripts/gabby_and_ty.pory"
+	switch VAR_FACING
+# 101 "data/scripts/gabby_and_ty.pory"
+	case DIR_NORTH, GabbyAndTy_EventScript_PrepareInterview_3
+# 102 "data/scripts/gabby_and_ty.pory"
+	case DIR_SOUTH, GabbyAndTy_EventScript_PrepareInterview_4
+# 105 "data/scripts/gabby_and_ty.pory"
+	case DIR_EAST, GabbyAndTy_EventScript_PrepareInterview_5
+GabbyAndTy_EventScript_PrepareInterview_1:
+# 109 "data/scripts/gabby_and_ty.pory"
+	waitmovement 0
+# 110 "data/scripts/gabby_and_ty.pory"
+	goto_if_set FLAG_TEMP_SKIP_GABBY_INTERVIEW, GabbyAndTy_EventScript_PrepareInterview_7
+	return
 
-GabbyAndTy_EventScript_KeepingAnEyeOutForYou::
+GabbyAndTy_EventScript_PrepareInterview_3:
+# 101 "data/scripts/gabby_and_ty.pory"
+	applymovement VAR_0x8004, Common_Movement_StepDown
+	goto GabbyAndTy_EventScript_PrepareInterview_1
+
+GabbyAndTy_EventScript_PrepareInterview_4:
+# 103 "data/scripts/gabby_and_ty.pory"
+	applymovement VAR_0x8004, Common_Movement_StepUp
+# 104 "data/scripts/gabby_and_ty.pory"
+	applymovement VAR_0x8005, Common_Movement_StepFasterUp
+	goto GabbyAndTy_EventScript_PrepareInterview_1
+
+GabbyAndTy_EventScript_PrepareInterview_5:
+# 106 "data/scripts/gabby_and_ty.pory"
+	applymovement VAR_0x8004, Common_Movement_StepLeft
+# 107 "data/scripts/gabby_and_ty.pory"
+	applymovement VAR_0x8005, Common_Movement_StepFasterLeft
+	goto GabbyAndTy_EventScript_PrepareInterview_1
+
+GabbyAndTy_EventScript_PrepareInterview_7:
+# 111 "data/scripts/gabby_and_ty.pory"
 	msgbox GabbyAndTy_Text_KeepingAnEyeOutForYou, MSGBOX_DEFAULT
 	release_end
+
+
+GabbyAndTy_EventScript_Interview::
+# 118 "data/scripts/gabby_and_ty.pory"
+	compare VAR_RESULT, NO
+	goto_if_eq GabbyAndTy_EventScript_Interview_2
+GabbyAndTy_EventScript_Interview_1:
+# 121 "data/scripts/gabby_and_ty.pory"
+	msgbox GabbyAndTy_Text_DescribeYourFeelings, MSGBOX_DEFAULT
+# 122 "data/scripts/gabby_and_ty.pory"
+	setvar VAR_0x8004, EASY_CHAT_TYPE_GABBY_AND_TY
+# 123 "data/scripts/gabby_and_ty.pory"
+	call Common_ShowEasyChatScreen
+# 124 "data/scripts/gabby_and_ty.pory"
+	lock_faceplayer
+# 125 "data/scripts/gabby_and_ty.pory"
+	compare VAR_RESULT, 0
+	goto_if_eq GabbyAndTy_EventScript_Interview_5
+GabbyAndTy_EventScript_Interview_4:
+# 128 "data/scripts/gabby_and_ty.pory"
+	msgbox GabbyAndTy_Text_PerfectWellBeSeeingYou, MSGBOX_DEFAULT
+# 129 "data/scripts/gabby_and_ty.pory"
+	special GabbyAndTyAfterInterview
+# 130 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_TEMP_SKIP_GABBY_INTERVIEW
+	release_end
+
+GabbyAndTy_EventScript_Interview_2:
+# 119 "data/scripts/gabby_and_ty.pory"
+	goto GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
+	goto GabbyAndTy_EventScript_Interview_1
+
+GabbyAndTy_EventScript_Interview_5:
+# 126 "data/scripts/gabby_and_ty.pory"
+	goto GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut
+	goto GabbyAndTy_EventScript_Interview_4
+
+
+GabbyAndTy_EventScript_DontGiveUpKeepingEyeOut::
+# 135 "data/scripts/gabby_and_ty.pory"
+	msgbox GabbyAndTy_Text_DontGiveUpKeepingEyeOut, MSGBOX_DEFAULT
+# 136 "data/scripts/gabby_and_ty.pory"
+	setflag FLAG_TEMP_SKIP_GABBY_INTERVIEW
+	release_end
+
