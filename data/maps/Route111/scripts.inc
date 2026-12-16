@@ -51,20 +51,20 @@ Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 # 29 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_1, 34
-	goto_if_ge Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_16
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
+	goto_if_ge Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_19
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_17:
 # 34 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_1, 34
-	goto_if_lt Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_25
+	goto_if_lt Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
 # 37 "data/maps/Route111/scripts.pory"
 	setvar VAR_ROUTE111_WILD_SET, 0
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_24:
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
 # 39 "data/maps/Route111/scripts.pory"
 	call GabbyAndTy_EventScript_UpdateLocation
 # 40 "data/maps/Route111/scripts.pory"
 	checktrainerflag TRAINER_VICKY
-	goto_if 0, Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_29
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_28:
+	goto_if 0, Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_28
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_27:
 	end
 
 Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
@@ -99,32 +99,32 @@ Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_14:
 	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
 
 Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
+# 35 "data/maps/Route111/scripts.pory"
+	setvar VAR_ROUTE111_WILD_SET, 2
+	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_18:
 # 30 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_1, 72
 	goto_if_gt Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
 # 30 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_0, 8
-	goto_if_ge Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_21
-	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+	goto_if_ge Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_24
+	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
 
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_16:
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_19:
 # 29 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_1, 107
-	goto_if_le Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
-	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+	goto_if_le Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_18
+	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
 
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_21:
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_24:
 # 30 "data/maps/Route111/scripts.pory"
 	compare VAR_TEMP_0, 2000
 	goto_if_le Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
-	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
 
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_25:
-# 35 "data/maps/Route111/scripts.pory"
-	setvar VAR_ROUTE111_WILD_SET, 2
-	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_24
-
-Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_29:
+Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_28:
 # 41 "data/maps/Route111/scripts.pory"
 	clearflag FLAG_HIDE_ROUTE_111_VICTOR_WINSTRATE
 # 42 "data/maps/Route111/scripts.pory"
@@ -139,7 +139,7 @@ Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_29:
 	cleartrainerflag TRAINER_VICTORIA
 # 47 "data/maps/Route111/scripts.pory"
 	cleartrainerflag TRAINER_VIVI
-	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_28
+	goto Route111_MapScripts_MAP_SCRIPT_ON_TRANSITION_27
 
 Route111_MapScripts_MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE:
 # 52 "data/maps/Route111/scripts.pory"

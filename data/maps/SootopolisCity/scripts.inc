@@ -1038,21 +1038,19 @@ SootopolisCity_EventScript_Boy1::
 # 447 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Boy1_2
-SootopolisCity_EventScript_Boy1_1:
 # 450 "data/maps/SootopolisCity/scripts.pory"
-	goto_if_set FLAG_SYS_GAME_CLEAR, SootopolisCity_EventScript_Boy1_5
-SootopolisCity_EventScript_Boy1_4:
+	goto_if_set FLAG_SYS_GAME_CLEAR, SootopolisCity_EventScript_Boy1_3
 # 453 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 7
-	goto_if_ge SootopolisCity_EventScript_Boy1_8
+	goto_if_ge SootopolisCity_EventScript_Boy1_4
 # 453 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 2
-	goto_if_le SootopolisCity_EventScript_Boy1_8
-# 457 "data/maps/SootopolisCity/scripts.pory"
+	goto_if_le SootopolisCity_EventScript_Boy1_4
+# 456 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_GiantPokemonSuddenlyAppeared, MSGBOX_DEFAULT
-# 458 "data/maps/SootopolisCity/scripts.pory"
+# 457 "data/maps/SootopolisCity/scripts.pory"
 	goto Common_EventScript_FaceOriginalDirection
-SootopolisCity_EventScript_Boy1_7:
+SootopolisCity_EventScript_Boy1_1:
 	release_end
 
 SootopolisCity_EventScript_Boy1_2:
@@ -1060,908 +1058,908 @@ SootopolisCity_EventScript_Boy1_2:
 	msgbox SootopolisCity_Text_WhatIsThatGreenPokemon, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_Boy1_1
 
-SootopolisCity_EventScript_Boy1_5:
+SootopolisCity_EventScript_Boy1_3:
 # 451 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_WhereDidLegendariesGo, MSGBOX_DEFAULT
-	goto SootopolisCity_EventScript_Boy1_4
+	goto SootopolisCity_EventScript_Boy1_1
 
-SootopolisCity_EventScript_Boy1_8:
+SootopolisCity_EventScript_Boy1_4:
 # 454 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_PhysicallyFitLivingHere, MSGBOX_DEFAULT
-	goto SootopolisCity_EventScript_Boy1_7
+	goto SootopolisCity_EventScript_Boy1_1
 
 
 SootopolisCity_EventScript_GymSign::
-# 464 "data/maps/SootopolisCity/scripts.pory"
+# 463 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_GymSign, MSGBOX_SIGN
 	end
 
 
 SootopolisCity_EventScript_CitySign::
-# 469 "data/maps/SootopolisCity/scripts.pory"
+# 468 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_CitySign, MSGBOX_SIGN
 	end
 
 
 EventScript_ClosedSootopolisDoor::
-# 474 "data/maps/SootopolisCity/scripts.pory"
+# 473 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_DoorIsClosed, MSGBOX_SIGN
 	end
 
 
 SootopolisCity_EventScript_Steven::
-# 479 "data/maps/SootopolisCity/scripts.pory"
+# 478 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 480 "data/maps/SootopolisCity/scripts.pory"
+# 479 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_FacePlayer
-# 481 "data/maps/SootopolisCity/scripts.pory"
+# 480 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 482 "data/maps/SootopolisCity/scripts.pory"
+# 481 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_unset FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN, SootopolisCity_EventScript_Steven_2
 SootopolisCity_EventScript_Steven_1:
-# 485 "data/maps/SootopolisCity/scripts.pory"
+# 484 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 3
 	goto_if_eq SootopolisCity_EventScript_Steven_5
-# 488 "data/maps/SootopolisCity/scripts.pory"
+# 487 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 4
 	goto_if_eq SootopolisCity_EventScript_Steven_6
-# 488 "data/maps/SootopolisCity/scripts.pory"
+# 487 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 5
 	goto_if_eq SootopolisCity_EventScript_Steven_6
-# 491 "data/maps/SootopolisCity/scripts.pory"
+# 490 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_set FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_Steven_7
-# 495 "data/maps/SootopolisCity/scripts.pory"
+# 494 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_SoThatsRayquaza, MSGBOX_DEFAULT
 SootopolisCity_EventScript_Steven_4:
-# 497 "data/maps/SootopolisCity/scripts.pory"
+# 496 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Steven_2:
-# 483 "data/maps/SootopolisCity/scripts.pory"
+# 482 "data/maps/SootopolisCity/scripts.pory"
 	goto SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin
 	goto SootopolisCity_EventScript_Steven_1
 
 SootopolisCity_EventScript_Steven_5:
-# 486 "data/maps/SootopolisCity/scripts.pory"
+# 485 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_KnowWhatsNeededToHelpHim, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_Steven_4
 
 SootopolisCity_EventScript_Steven_6:
-# 489 "data/maps/SootopolisCity/scripts.pory"
+# 488 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_NeverBeenToSkyPillar, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_Steven_4
 
 SootopolisCity_EventScript_Steven_7:
-# 492 "data/maps/SootopolisCity/scripts.pory"
+# 491 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_MaxieArchieLeft, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_Steven_4
 
 
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin::
-# 502 "data/maps/SootopolisCity/scripts.pory"
+# 501 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_InvolvedWithCrisisComeWithMe, MSGBOX_DEFAULT
-# 503 "data/maps/SootopolisCity/scripts.pory"
+# 502 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 504 "data/maps/SootopolisCity/scripts.pory"
+# 503 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin
-# 505 "data/maps/SootopolisCity/scripts.pory"
+# 504 "data/maps/SootopolisCity/scripts.pory"
 	switch VAR_FACING
-# 506 "data/maps/SootopolisCity/scripts.pory"
+# 505 "data/maps/SootopolisCity/scripts.pory"
 	case DIR_WEST, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_3
-# 507 "data/maps/SootopolisCity/scripts.pory"
+# 506 "data/maps/SootopolisCity/scripts.pory"
 	case DIR_NORTH, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_4
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_1:
+# 508 "data/maps/SootopolisCity/scripts.pory"
+	waitmovement 0
 # 509 "data/maps/SootopolisCity/scripts.pory"
-	waitmovement 0
-# 510 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_DoesThisMakeYourFearPokemon, MSGBOX_DEFAULT
+# 510 "data/maps/SootopolisCity/scripts.pory"
+	closemessage
 # 511 "data/maps/SootopolisCity/scripts.pory"
-	closemessage
-# 512 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenWalkToCaveOfOrigin
-# 513 "data/maps/SootopolisCity/scripts.pory"
+# 512 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerWalkToCaveOfOrigin
+# 513 "data/maps/SootopolisCity/scripts.pory"
+	waitmovement 0
 # 514 "data/maps/SootopolisCity/scripts.pory"
-	waitmovement 0
-# 515 "data/maps/SootopolisCity/scripts.pory"
 	delay 120
-# 516 "data/maps/SootopolisCity/scripts.pory"
+# 515 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_EXPERT, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_0
+# 516 "data/maps/SootopolisCity/scripts.pory"
+	waitmovement 0
 # 517 "data/maps/SootopolisCity/scripts.pory"
-	waitmovement 0
-# 518 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenArriveCaveEntrance
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_1
+# 519 "data/maps/SootopolisCity/scripts.pory"
+	waitmovement 0
 # 520 "data/maps/SootopolisCity/scripts.pory"
-	waitmovement 0
-# 521 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_HereWereAreHelpWallace, MSGBOX_DEFAULT
-# 522 "data/maps/SootopolisCity/scripts.pory"
+# 521 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 523 "data/maps/SootopolisCity/scripts.pory"
+# 522 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN
-# 524 "data/maps/SootopolisCity/scripts.pory"
+# 523 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_PLAYER, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_2
-# 525 "data/maps/SootopolisCity/scripts.pory"
+# 524 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 526 "data/maps/SootopolisCity/scripts.pory"
+# 525 "data/maps/SootopolisCity/scripts.pory"
 	warp MAP_CAVE_OF_ORIGIN_ENTRANCE, 9, 20
-# 527 "data/maps/SootopolisCity/scripts.pory"
+# 526 "data/maps/SootopolisCity/scripts.pory"
 	waitstate
 	end
 
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_3:
-# 506 "data/maps/SootopolisCity/scripts.pory"
+# 505 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest
 	goto SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_1
 
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_4:
-# 507 "data/maps/SootopolisCity/scripts.pory"
+# 506 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth
 	goto SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_1
 
 
-# 531 "data/maps/SootopolisCity/scripts.pory"
+# 530 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin:
-# 533 "data/maps/SootopolisCity/scripts.pory"
+# 532 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 532 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 532 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 533 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 533 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 534 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 534 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 535 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 534 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 535 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 536 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 536 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 537 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 536 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 536 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 537 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 537 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 537 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 537 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
 # 538 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 538 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 538 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 539 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 538 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 539 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 540 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_down
 	step_end
 
-# 543 "data/maps/SootopolisCity/scripts.pory"
+# 542 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest:
-# 545 "data/maps/SootopolisCity/scripts.pory"
+# 544 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
-# 546 "data/maps/SootopolisCity/scripts.pory"
+# 545 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 545 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 545 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 546 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 546 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 547 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 547 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 548 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 547 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 548 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 549 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 549 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 550 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 549 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 549 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 550 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 550 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 550 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 551 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 550 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
 # 551 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 551 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 551 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 552 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 552 "data/maps/SootopolisCity/scripts.pory"
+# 551 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 	step_end
 
-# 555 "data/maps/SootopolisCity/scripts.pory"
+# 554 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth:
-# 557 "data/maps/SootopolisCity/scripts.pory"
+# 556 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 556 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 556 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 556 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 557 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 557 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 557 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 558 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 558 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 559 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 558 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 559 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 560 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 560 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 561 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 560 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 560 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 561 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 561 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_left
 # 561 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 562 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 561 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
 # 562 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 562 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_up
 # 562 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 563 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 563 "data/maps/SootopolisCity/scripts.pory"
+# 562 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 	step_end
 
-# 566 "data/maps/SootopolisCity/scripts.pory"
+# 565 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_StevenWalkToCaveOfOrigin:
-# 568 "data/maps/SootopolisCity/scripts.pory"
+# 567 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 567 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 568 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 568 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 568 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 568 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 569 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 569 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 570 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 570 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 570 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 570 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 570 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 571 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 569 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 569 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 569 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 569 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 570 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 570 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 571 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 571 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 571 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 571 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 571 "data/maps/SootopolisCity/scripts.pory"
+# 572 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 572 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 573 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 572 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 572 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 573 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 573 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 573 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 574 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
-# 574 "data/maps/SootopolisCity/scripts.pory"
+# 573 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 573 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 574 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 574 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 574 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 574 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 574 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 575 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 575 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 575 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 575 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 575 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 575 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 576 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 576 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 576 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 576 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 577 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 576 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 576 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 576 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 576 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 577 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 578 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 577 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_right
 # 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_right
 # 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_right
 # 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 578 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 579 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 579 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 579 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 579 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 580 "data/maps/SootopolisCity/scripts.pory"
 	delay_4
-# 581 "data/maps/SootopolisCity/scripts.pory"
+# 580 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_left
-# 582 "data/maps/SootopolisCity/scripts.pory"
+# 581 "data/maps/SootopolisCity/scripts.pory"
+	delay_16
+# 581 "data/maps/SootopolisCity/scripts.pory"
 	delay_16
 # 582 "data/maps/SootopolisCity/scripts.pory"
-	delay_16
-# 583 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 584 "data/maps/SootopolisCity/scripts.pory"
+# 583 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 584 "data/maps/SootopolisCity/scripts.pory"
+# 583 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 	step_end
 
-# 587 "data/maps/SootopolisCity/scripts.pory"
+# 586 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_PlayerWalkToCaveOfOrigin:
-# 589 "data/maps/SootopolisCity/scripts.pory"
+# 588 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 588 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 588 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 # 589 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
+	walk_right
 # 589 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 590 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 589 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 589 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 590 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 590 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 590 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 591 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 591 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 592 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 591 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 591 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 591 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 591 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 592 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 592 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 592 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 592 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 593 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 593 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 594 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 593 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 593 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 # 594 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 594 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 594 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 595 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
-# 595 "data/maps/SootopolisCity/scripts.pory"
+# 594 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 594 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 595 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 595 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 595 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 595 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 595 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
+# 596 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 596 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 596 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 596 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 596 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 596 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
+	walk_down
 # 597 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 597 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 597 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
+	walk_left
 # 597 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 598 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 597 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 597 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 597 "data/maps/SootopolisCity/scripts.pory"
+	walk_left
+# 597 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
+	walk_down
 # 598 "data/maps/SootopolisCity/scripts.pory"
-	walk_left
-# 599 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 598 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 599 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 600 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 600 "data/maps/SootopolisCity/scripts.pory"
+# 599 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 600 "data/maps/SootopolisCity/scripts.pory"
+# 599 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
 	step_end
 
-# 603 "data/maps/SootopolisCity/scripts.pory"
+# 602 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_StevenArriveCaveEntrance:
-# 605 "data/maps/SootopolisCity/scripts.pory"
+# 604 "data/maps/SootopolisCity/scripts.pory"
+	walk_down
+# 604 "data/maps/SootopolisCity/scripts.pory"
 	walk_down
 # 605 "data/maps/SootopolisCity/scripts.pory"
-	walk_down
-# 606 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
-# 607 "data/maps/SootopolisCity/scripts.pory"
+# 606 "data/maps/SootopolisCity/scripts.pory"
 	delay_8
+# 607 "data/maps/SootopolisCity/scripts.pory"
+	walk_right
 # 608 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 608 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 608 "data/maps/SootopolisCity/scripts.pory"
+	walk_up
+# 609 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 609 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 609 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
-# 609 "data/maps/SootopolisCity/scripts.pory"
-	walk_up
 # 610 "data/maps/SootopolisCity/scripts.pory"
-	walk_right
-# 611 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_left
 	step_end
 
 SootopolisCity_EventScript_Boy2::
-# 615 "data/maps/SootopolisCity/scripts.pory"
+# 614 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 616 "data/maps/SootopolisCity/scripts.pory"
+# 615 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_BOY_2, Common_Movement_FacePlayer
-# 617 "data/maps/SootopolisCity/scripts.pory"
+# 616 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 618 "data/maps/SootopolisCity/scripts.pory"
+# 617 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Boy2_2
-# 622 "data/maps/SootopolisCity/scripts.pory"
+# 621 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_TwoPokemonArentAngry, MSGBOX_DEFAULT
-# 623 "data/maps/SootopolisCity/scripts.pory"
+# 622 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 624 "data/maps/SootopolisCity/scripts.pory"
+# 623 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_BOY_2, Common_Movement_FaceOriginalDirection
-# 625 "data/maps/SootopolisCity/scripts.pory"
+# 624 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
 SootopolisCity_EventScript_Boy2_1:
-# 627 "data/maps/SootopolisCity/scripts.pory"
+# 626 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Boy2_2:
-# 619 "data/maps/SootopolisCity/scripts.pory"
+# 618 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_FlyingMonStoppedRampage, MSGBOX_DEFAULT
-# 620 "data/maps/SootopolisCity/scripts.pory"
+# 619 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
 	goto SootopolisCity_EventScript_Boy2_1
 
 
 SootopolisCity_EventScript_BlackBelt::
-# 632 "data/maps/SootopolisCity/scripts.pory"
+# 631 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 633 "data/maps/SootopolisCity/scripts.pory"
+# 632 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_BlackBelt_2
-# 638 "data/maps/SootopolisCity/scripts.pory"
+# 637 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_GoRedAndBlueMon, MSGBOX_DEFAULT
+# 638 "data/maps/SootopolisCity/scripts.pory"
+	closemessage
 # 639 "data/maps/SootopolisCity/scripts.pory"
-	closemessage
-# 640 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FacePlayer
-# 641 "data/maps/SootopolisCity/scripts.pory"
+# 640 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 642 "data/maps/SootopolisCity/scripts.pory"
+# 641 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_DoYouKnowMonNames, MSGBOX_DEFAULT
-# 643 "data/maps/SootopolisCity/scripts.pory"
+# 642 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 644 "data/maps/SootopolisCity/scripts.pory"
+# 643 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FaceOriginalDirection
-# 645 "data/maps/SootopolisCity/scripts.pory"
+# 644 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
 SootopolisCity_EventScript_BlackBelt_1:
-# 647 "data/maps/SootopolisCity/scripts.pory"
+# 646 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_BlackBelt_2:
-# 634 "data/maps/SootopolisCity/scripts.pory"
+# 633 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FacePlayer
-# 635 "data/maps/SootopolisCity/scripts.pory"
+# 634 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 636 "data/maps/SootopolisCity/scripts.pory"
+# 635 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_GreenOneSettlesThings, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_BlackBelt_1
 
 
 SootopolisCity_EventScript_Girl::
-# 652 "data/maps/SootopolisCity/scripts.pory"
+# 651 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 653 "data/maps/SootopolisCity/scripts.pory"
+# 652 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_GIRL, Common_Movement_FacePlayer
-# 654 "data/maps/SootopolisCity/scripts.pory"
+# 653 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 655 "data/maps/SootopolisCity/scripts.pory"
+# 654 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Girl_2
-# 659 "data/maps/SootopolisCity/scripts.pory"
+# 658 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_SootopolisWillBeWrecked, MSGBOX_DEFAULT
-# 660 "data/maps/SootopolisCity/scripts.pory"
+# 659 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 661 "data/maps/SootopolisCity/scripts.pory"
+# 660 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_GIRL, Common_Movement_FaceOriginalDirection
-# 662 "data/maps/SootopolisCity/scripts.pory"
+# 661 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
 SootopolisCity_EventScript_Girl_1:
-# 664 "data/maps/SootopolisCity/scripts.pory"
+# 663 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Girl_2:
-# 656 "data/maps/SootopolisCity/scripts.pory"
+# 655 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_SootopolisDidntGetWrecked, MSGBOX_DEFAULT
-# 657 "data/maps/SootopolisCity/scripts.pory"
+# 656 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
 	goto SootopolisCity_EventScript_Girl_1
 
 
 SootopolisCity_EventScript_Maniac::
-# 669 "data/maps/SootopolisCity/scripts.pory"
+# 668 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 670 "data/maps/SootopolisCity/scripts.pory"
+# 669 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_MANIAC, Common_Movement_FacePlayer
-# 671 "data/maps/SootopolisCity/scripts.pory"
+# 670 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 672 "data/maps/SootopolisCity/scripts.pory"
+# 671 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Maniac_2
-# 675 "data/maps/SootopolisCity/scripts.pory"
+# 674 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_SeeingLegendWithOwnEyes, MSGBOX_DEFAULT
-# 676 "data/maps/SootopolisCity/scripts.pory"
+# 675 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 677 "data/maps/SootopolisCity/scripts.pory"
+# 676 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_MANIAC, Common_Movement_FaceOriginalDirection
-# 678 "data/maps/SootopolisCity/scripts.pory"
+# 677 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
 SootopolisCity_EventScript_Maniac_1:
-# 680 "data/maps/SootopolisCity/scripts.pory"
+# 679 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Maniac_2:
-# 673 "data/maps/SootopolisCity/scripts.pory"
+# 672 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_SawLegendWithOwnEyes, MSGBOX_DEFAULT
 	goto SootopolisCity_EventScript_Maniac_1
 
 
 SootopolisCity_EventScript_Wallace::
-# 685 "data/maps/SootopolisCity/scripts.pory"
+# 684 "data/maps/SootopolisCity/scripts.pory"
 	lock_faceplayer
-# 686 "data/maps/SootopolisCity/scripts.pory"
+# 685 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 5
 	goto_if_eq SootopolisCity_EventScript_Wallace_2
-# 690 "data/maps/SootopolisCity/scripts.pory"
+# 689 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_set FLAG_RECEIVED_TM_TAKE_HEART, SootopolisCity_EventScript_Wallace_5
-# 694 "data/maps/SootopolisCity/scripts.pory"
+# 693 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_set FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_Wallace_8
 SootopolisCity_EventScript_Wallace_7:
-# 697 "data/maps/SootopolisCity/scripts.pory"
+# 696 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_AquaMagmaDidntMeanHarm, MSGBOX_DEFAULT
 	release_end
 
 SootopolisCity_EventScript_Wallace_2:
-# 687 "data/maps/SootopolisCity/scripts.pory"
+# 686 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_HaventYouScaledSkyPillar, MSGBOX_DEFAULT
 	release_end
 
 SootopolisCity_EventScript_Wallace_5:
-# 691 "data/maps/SootopolisCity/scripts.pory"
+# 690 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_DazzledByMentor, MSGBOX_DEFAULT
 	release_end
 
 SootopolisCity_EventScript_Wallace_8:
-# 695 "data/maps/SootopolisCity/scripts.pory"
+# 694 "data/maps/SootopolisCity/scripts.pory"
 	goto SootopolisCity_EventScript_GiveWaterfall
 	goto SootopolisCity_EventScript_Wallace_7
 
 
 SootopolisCity_EventScript_GiveWaterfall::
-# 702 "data/maps/SootopolisCity/scripts.pory"
+# 701 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_ThankYouForHelpAcceptThis, MSGBOX_DEFAULT
-# 703 "data/maps/SootopolisCity/scripts.pory"
+# 702 "data/maps/SootopolisCity/scripts.pory"
 	giveitem ITEM_TM_TAKE_HEART
-# 704 "data/maps/SootopolisCity/scripts.pory"
+# 703 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_RECEIVED_TM_TAKE_HEART
-# 705 "data/maps/SootopolisCity/scripts.pory"
+# 704 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_ExplainWaterfallGoToGym, MSGBOX_DEFAULT
-# 706 "data/maps/SootopolisCity/scripts.pory"
+# 705 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
-# 707 "data/maps/SootopolisCity/scripts.pory"
+# 706 "data/maps/SootopolisCity/scripts.pory"
 	setvar VAR_SOOTOPOLIS_CITY_STATE, 7
-# 708 "data/maps/SootopolisCity/scripts.pory"
+# 707 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_FACING, DIR_WEST
 	goto_if_eq SootopolisCity_EventScript_GiveWaterfall_2
-# 714 "data/maps/SootopolisCity/scripts.pory"
+# 713 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_GiveWaterfall_Movement_1
-# 715 "data/maps/SootopolisCity/scripts.pory"
+# 714 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 716 "data/maps/SootopolisCity/scripts.pory"
+# 715 "data/maps/SootopolisCity/scripts.pory"
 	copyobjectxytoperm LOCALID_SOOTOPOLIS_WALLACE
-# 717 "data/maps/SootopolisCity/scripts.pory"
+# 716 "data/maps/SootopolisCity/scripts.pory"
 	setvar VAR_SOOTOPOLIS_WALLACE_STATE, 1
 SootopolisCity_EventScript_GiveWaterfall_1:
 	release_end
 
 SootopolisCity_EventScript_GiveWaterfall_2:
-# 709 "data/maps/SootopolisCity/scripts.pory"
+# 708 "data/maps/SootopolisCity/scripts.pory"
 	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_EventScript_GiveWaterfall_Movement_0
-# 710 "data/maps/SootopolisCity/scripts.pory"
+# 709 "data/maps/SootopolisCity/scripts.pory"
 	waitmovement 0
-# 711 "data/maps/SootopolisCity/scripts.pory"
+# 710 "data/maps/SootopolisCity/scripts.pory"
 	copyobjectxytoperm LOCALID_SOOTOPOLIS_WALLACE
-# 712 "data/maps/SootopolisCity/scripts.pory"
+# 711 "data/maps/SootopolisCity/scripts.pory"
 	setvar VAR_SOOTOPOLIS_WALLACE_STATE, 2
 	goto SootopolisCity_EventScript_GiveWaterfall_1
 
 
 SootopolisCity_EventScript_Maxie::
-# 723 "data/maps/SootopolisCity/scripts.pory"
+# 722 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 724 "data/maps/SootopolisCity/scripts.pory"
+# 723 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Maxie_2
-# 731 "data/maps/SootopolisCity/scripts.pory"
+# 730 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_GroudonPleaseStop, MSGBOX_DEFAULT
-# 732 "data/maps/SootopolisCity/scripts.pory"
+# 731 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
 SootopolisCity_EventScript_Maxie_1:
-# 734 "data/maps/SootopolisCity/scripts.pory"
+# 733 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Maxie_2:
-# 725 "data/maps/SootopolisCity/scripts.pory"
+# 724 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_AfterAllOurScheming, MSGBOX_DEFAULT
-# 726 "data/maps/SootopolisCity/scripts.pory"
+# 725 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_MET_MAXIE_SOOTOPOLIS
-# 727 "data/maps/SootopolisCity/scripts.pory"
+# 726 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_set FLAG_MET_ARCHIE_SOOTOPOLIS, SootopolisCity_EventScript_Maxie_5
 	goto SootopolisCity_EventScript_Maxie_1
 
 SootopolisCity_EventScript_Maxie_5:
-# 728 "data/maps/SootopolisCity/scripts.pory"
+# 727 "data/maps/SootopolisCity/scripts.pory"
 	goto SootopolisCity_EventScript_MaxieArchieLeave
 	goto SootopolisCity_EventScript_Maxie_1
 
 
 SootopolisCity_EventScript_Archie::
-# 739 "data/maps/SootopolisCity/scripts.pory"
+# 738 "data/maps/SootopolisCity/scripts.pory"
 	lockall
-# 740 "data/maps/SootopolisCity/scripts.pory"
+# 739 "data/maps/SootopolisCity/scripts.pory"
 	compare VAR_SOOTOPOLIS_CITY_STATE, 6
 	goto_if_eq SootopolisCity_EventScript_Archie_2
-# 747 "data/maps/SootopolisCity/scripts.pory"
+# 746 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_KyogreCalmDown, MSGBOX_DEFAULT
-# 748 "data/maps/SootopolisCity/scripts.pory"
+# 747 "data/maps/SootopolisCity/scripts.pory"
 	closemessage
 SootopolisCity_EventScript_Archie_1:
-# 750 "data/maps/SootopolisCity/scripts.pory"
+# 749 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 SootopolisCity_EventScript_Archie_2:
-# 741 "data/maps/SootopolisCity/scripts.pory"
+# 740 "data/maps/SootopolisCity/scripts.pory"
 	msgbox SootopolisCity_Text_TryingMeaninglessToPokemon, MSGBOX_DEFAULT
-# 742 "data/maps/SootopolisCity/scripts.pory"
+# 741 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_MET_ARCHIE_SOOTOPOLIS
-# 743 "data/maps/SootopolisCity/scripts.pory"
+# 742 "data/maps/SootopolisCity/scripts.pory"
 	goto_if_set FLAG_MET_MAXIE_SOOTOPOLIS, SootopolisCity_EventScript_Archie_5
 	goto SootopolisCity_EventScript_Archie_1
 
 SootopolisCity_EventScript_Archie_5:
-# 744 "data/maps/SootopolisCity/scripts.pory"
+# 743 "data/maps/SootopolisCity/scripts.pory"
 	goto SootopolisCity_EventScript_MaxieArchieLeave
 	goto SootopolisCity_EventScript_Archie_1
 
 
 SootopolisCity_EventScript_MaxieArchieLeave::
-# 755 "data/maps/SootopolisCity/scripts.pory"
+# 754 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
-# 756 "data/maps/SootopolisCity/scripts.pory"
+# 755 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
-# 757 "data/maps/SootopolisCity/scripts.pory"
+# 756 "data/maps/SootopolisCity/scripts.pory"
 	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
-# 758 "data/maps/SootopolisCity/scripts.pory"
+# 757 "data/maps/SootopolisCity/scripts.pory"
 	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
-# 759 "data/maps/SootopolisCity/scripts.pory"
+# 758 "data/maps/SootopolisCity/scripts.pory"
 	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
-# 760 "data/maps/SootopolisCity/scripts.pory"
+# 759 "data/maps/SootopolisCity/scripts.pory"
 	setvar VAR_MT_PYRE_STATE, 2
-# 761 "data/maps/SootopolisCity/scripts.pory"
+# 760 "data/maps/SootopolisCity/scripts.pory"
 	warpsilent MAP_SOOTOPOLIS_CITY, 31, 34
-# 762 "data/maps/SootopolisCity/scripts.pory"
+# 761 "data/maps/SootopolisCity/scripts.pory"
 	waitstate
-# 763 "data/maps/SootopolisCity/scripts.pory"
+# 762 "data/maps/SootopolisCity/scripts.pory"
 	releaseall
 	end
 
 
-# 768 "data/maps/SootopolisCity/scripts.pory"
+# 767 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_Levitate:
-# 770 "data/maps/SootopolisCity/scripts.pory"
+# 769 "data/maps/SootopolisCity/scripts.pory"
 	levitate
 	step_end
 
-# 774 "data/maps/SootopolisCity/scripts.pory"
+# 773 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_Movement_DestroyTask:
-# 776 "data/maps/SootopolisCity/scripts.pory"
+# 775 "data/maps/SootopolisCity/scripts.pory"
 	destroy_extra_task
 	step_end
 
@@ -2229,88 +2227,88 @@ SootopolisCity_EventScript_RayquazaScene_Movement_1:
 	sprint_up
 	step_end
 
-# 516 "data/maps/SootopolisCity/scripts.pory"
+# 515 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_0:
-# 516 "data/maps/SootopolisCity/scripts.pory"
+# 515 "data/maps/SootopolisCity/scripts.pory"
 	creep_left
-# 516 "data/maps/SootopolisCity/scripts.pory"
+# 515 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_right
 	step_end
 
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_1:
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	delay_16
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	delay_16
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	delay_16
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	delay_8
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 519 "data/maps/SootopolisCity/scripts.pory"
+# 518 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_right
 	step_end
 
-# 524 "data/maps/SootopolisCity/scripts.pory"
+# 523 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin_Movement_2:
-# 524 "data/maps/SootopolisCity/scripts.pory"
+# 523 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
-# 524 "data/maps/SootopolisCity/scripts.pory"
+# 523 "data/maps/SootopolisCity/scripts.pory"
 	walk_up
 	step_end
 
-# 709 "data/maps/SootopolisCity/scripts.pory"
+# 708 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_EventScript_GiveWaterfall_Movement_0:
-# 709 "data/maps/SootopolisCity/scripts.pory"
+# 708 "data/maps/SootopolisCity/scripts.pory"
 	walk_left
-# 709 "data/maps/SootopolisCity/scripts.pory"
+# 708 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_down
 	step_end
 
-# 714 "data/maps/SootopolisCity/scripts.pory"
+# 713 "data/maps/SootopolisCity/scripts.pory"
 SootopolisCity_EventScript_GiveWaterfall_Movement_1:
-# 714 "data/maps/SootopolisCity/scripts.pory"
+# 713 "data/maps/SootopolisCity/scripts.pory"
 	walk_right
-# 714 "data/maps/SootopolisCity/scripts.pory"
+# 713 "data/maps/SootopolisCity/scripts.pory"
 	step_faster_down
 	step_end
 
 SootopolisCity_Text_GymSign::
-# 779 "data/maps/SootopolisCity/scripts.pory"
+# 778 "data/maps/SootopolisCity/scripts.pory"
 	.string "SOOTOPOLIS CITY POKéMON GYM\n"
 	.string "LEADER: JUAN\p"
 	.string "“The GYM LEADER with the beauty\n"
 	.string "of pure water!”$"
 
 SootopolisCity_Text_CitySign::
-# 787 "data/maps/SootopolisCity/scripts.pory"
+# 786 "data/maps/SootopolisCity/scripts.pory"
 	.string "SOOTOPOLIS CITY\p"
 	.string "“The mystical city where history\n"
 	.string "slumbers.”$"
 
 SootopolisCity_Text_DoorIsClosed::
-# 794 "data/maps/SootopolisCity/scripts.pory"
+# 793 "data/maps/SootopolisCity/scripts.pory"
 	.string "The door is closed.$"
 
 SootopolisCity_Text_PhysicallyFitLivingHere::
-# 798 "data/maps/SootopolisCity/scripts.pory"
+# 797 "data/maps/SootopolisCity/scripts.pory"
 	.string "Diving in the sea. Climbing up and\n"
 	.string "down stairs all the time…\p"
 	.string "If you live in this town, you end up\n"
 	.string "getting physically fit.$"
 
 SootopolisCity_Text_GiantPokemonSuddenlyAppeared::
-# 806 "data/maps/SootopolisCity/scripts.pory"
+# 805 "data/maps/SootopolisCity/scripts.pory"
 	.string "These giant POKéMON suddenly appeared\n"
 	.string "in the middle of the city!\p"
 	.string "And, I've never seen them before!\p"
@@ -2320,66 +2318,66 @@ SootopolisCity_Text_GiantPokemonSuddenlyAppeared::
 	.string "POKéMON?$"
 
 SootopolisCity_Text_WhatIsThatGreenPokemon::
-# 819 "data/maps/SootopolisCity/scripts.pory"
+# 818 "data/maps/SootopolisCity/scripts.pory"
 	.string "What? What? What?\n"
 	.string "What is that green POKéMON?!$"
 
 SootopolisCity_Text_WhereDidLegendariesGo::
-# 824 "data/maps/SootopolisCity/scripts.pory"
+# 823 "data/maps/SootopolisCity/scripts.pory"
 	.string "GROUDON and KYOGRE…\n"
 	.string "Where did they go?\p"
 	.string "Will they cause droughts or downpours\n"
 	.string "somewhere else?$"
 
 SootopolisCity_Text_TwoPokemonArentAngry::
-# 832 "data/maps/SootopolisCity/scripts.pory"
+# 831 "data/maps/SootopolisCity/scripts.pory"
 	.string "I just get this sense somehow that\n"
 	.string "the two POKéMON aren't angry.\p"
 	.string "I think… They probably can't control\n"
 	.string "their own power…$"
 
 SootopolisCity_Text_FlyingMonStoppedRampage::
-# 840 "data/maps/SootopolisCity/scripts.pory"
+# 839 "data/maps/SootopolisCity/scripts.pory"
 	.string "That flying POKéMON came down from\n"
 	.string "the sky and stopped the rampaging\l"
 	.string "POKéMON…$"
 
 SootopolisCity_Text_WonderWhatWorldIsLike::
-# 846 "data/maps/SootopolisCity/scripts.pory"
+# 845 "data/maps/SootopolisCity/scripts.pory"
 	.string "I… I've never been out of this city.\p"
 	.string "I wonder what the world is like on\n"
 	.string "the other side of this round sky?$"
 
 SootopolisCity_Text_ThisIsWicked::
-# 853 "data/maps/SootopolisCity/scripts.pory"
+# 852 "data/maps/SootopolisCity/scripts.pory"
 	.string "Wow!\n"
 	.string "This is wicked!$"
 
 SootopolisCity_Text_ThatWasWicked::
-# 858 "data/maps/SootopolisCity/scripts.pory"
+# 857 "data/maps/SootopolisCity/scripts.pory"
 	.string "Wow!\n"
 	.string "That was wicked!$"
 
 SootopolisCity_Text_GoRedAndBlueMon::
-# 863 "data/maps/SootopolisCity/scripts.pory"
+# 862 "data/maps/SootopolisCity/scripts.pory"
 	.string "Go for it, red POKéMON!\n"
 	.string "Don't back off, blue POKéMON!$"
 
 SootopolisCity_Text_DoYouKnowMonNames::
-# 868 "data/maps/SootopolisCity/scripts.pory"
+# 867 "data/maps/SootopolisCity/scripts.pory"
 	.string "… … … … … …\p"
 	.string "Hi, do you know the names of those\n"
 	.string "POKéMON fighting over there?$"
 
 SootopolisCity_Text_GreenOneSettlesThings::
-# 875 "data/maps/SootopolisCity/scripts.pory"
+# 874 "data/maps/SootopolisCity/scripts.pory"
 	.string "I was wondering which one would win,\n"
 	.string "the red one or the blue one, but, oh no,\l"
 	.string "it's the green one that settles things!\p"
 	.string "Talk about a huge turn of events!$"
 
 SootopolisCity_Text_SeeingLegendWithOwnEyes::
-# 883 "data/maps/SootopolisCity/scripts.pory"
+# 882 "data/maps/SootopolisCity/scripts.pory"
 	.string "There's an ancient legend that claims\n"
 	.string "the land and sea were shaped by\l"
 	.string "a colossal battle between POKéMON.\p"
@@ -2389,7 +2387,7 @@ SootopolisCity_Text_SeeingLegendWithOwnEyes::
 	.string "witness to something this huge!$"
 
 SootopolisCity_Text_SawLegendWithOwnEyes::
-# 895 "data/maps/SootopolisCity/scripts.pory"
+# 894 "data/maps/SootopolisCity/scripts.pory"
 	.string "There's an ancient legend that claims\n"
 	.string "the land and sea were shaped by\l"
 	.string "a colossal battle between POKéMON.\p"
@@ -2399,27 +2397,27 @@ SootopolisCity_Text_SawLegendWithOwnEyes::
 	.string "witness to something this huge!$"
 
 SootopolisCity_Text_BigPokemonFighting::
-# 907 "data/maps/SootopolisCity/scripts.pory"
+# 906 "data/maps/SootopolisCity/scripts.pory"
 	.string "A big POKéMON is fighting with\n"
 	.string "another big POKéMON!\p"
 	.string "Please, someone make them stop!$"
 
 SootopolisCity_Text_PrettyMonCameFromSky::
-# 914 "data/maps/SootopolisCity/scripts.pory"
+# 913 "data/maps/SootopolisCity/scripts.pory"
 	.string "A pretty POKéMON came down from\n"
 	.string "the sky…$"
 
 SootopolisCity_Text_SootopolisWillBeWrecked::
-# 919 "data/maps/SootopolisCity/scripts.pory"
+# 918 "data/maps/SootopolisCity/scripts.pory"
 	.string "Oh, no!\n"
 	.string "SOOTOPOLIS CITY will get wrecked!$"
 
 SootopolisCity_Text_SootopolisDidntGetWrecked::
-# 924 "data/maps/SootopolisCity/scripts.pory"
+# 923 "data/maps/SootopolisCity/scripts.pory"
 	.string "SOOTOPOLIS CITY didn't get wrecked!$"
 
 SootopolisCity_Text_NoOrdinaryTourist::
-# 928 "data/maps/SootopolisCity/scripts.pory"
+# 927 "data/maps/SootopolisCity/scripts.pory"
 	.string "Hm!\n"
 	.string "You've come all the way to SOOTOPOLIS?\l"
 	.string "You're no ordinary tourist.\p"
@@ -2427,11 +2425,11 @@ SootopolisCity_Text_NoOrdinaryTourist::
 	.string "an extraordinary tourist, either.$"
 
 SootopolisCity_Text_CityRegainedCalm::
-# 937 "data/maps/SootopolisCity/scripts.pory"
+# 936 "data/maps/SootopolisCity/scripts.pory"
 	.string "The city has regained its calm…$"
 
 SootopolisCity_Text_CaveOfOriginPleaseLeave::
-# 941 "data/maps/SootopolisCity/scripts.pory"
+# 940 "data/maps/SootopolisCity/scripts.pory"
 	.string "Who might you be?\p"
 	.string "This is the CAVE OF ORIGIN.\p"
 	.string "The spirits of POKéMON, becalmed at\n"
@@ -2439,7 +2437,7 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave::
 	.string "Please leave.$"
 
 SootopolisCity_Text_LeadSuperiorTrainerToCave::
-# 952 "data/maps/SootopolisCity/scripts.pory"
+# 951 "data/maps/SootopolisCity/scripts.pory"
 	.string "A person with a strong will and\n"
 	.string "superior talent…\p"
 	.string "A TRAINER who has knowledge and\n"
@@ -2449,20 +2447,20 @@ SootopolisCity_Text_LeadSuperiorTrainerToCave::
 	.string "TRAINER to this CAVE.$"
 
 SootopolisCity_Text_AwakenedPokemonClash::
-# 964 "data/maps/SootopolisCity/scripts.pory"
+# 963 "data/maps/SootopolisCity/scripts.pory"
 	.string "Oh, my…\p"
 	.string "The clash between the two awakened\n"
 	.string "POKéMON was quelled by the awakening\l"
 	.string "of a third POKéMON…$"
 
 SootopolisCity_Text_CaveOfOriginSleepsToo::
-# 972 "data/maps/SootopolisCity/scripts.pory"
+# 971 "data/maps/SootopolisCity/scripts.pory"
 	.string "This is the CAVE OF ORIGIN…\p"
 	.string "With the passing of the crisis,\n"
 	.string "the cave, too, shall sleep…$"
 
 SootopolisCity_Text_SootopolisSkyBeautiful::
-# 979 "data/maps/SootopolisCity/scripts.pory"
+# 978 "data/maps/SootopolisCity/scripts.pory"
 	.string "SOOTOPOLIS sprang up as a town in\n"
 	.string "the crater of a volcano.\p"
 	.string "If you look up at the sky, the lip of\n"
@@ -2472,18 +2470,18 @@ SootopolisCity_Text_SootopolisSkyBeautiful::
 	.string "SOOTOPOLIS the most beautiful.$"
 
 SootopolisCity_Text_GiganticPokemonFight::
-# 991 "data/maps/SootopolisCity/scripts.pory"
+# 990 "data/maps/SootopolisCity/scripts.pory"
 	.string "When two POKéMON that gigantic\n"
 	.string "are fighting that savagely, there's\l"
 	.string "not much that we can do.$"
 
 SootopolisCity_Text_FearedWorstWhenPokemonFlewDown::
-# 997 "data/maps/SootopolisCity/scripts.pory"
+# 996 "data/maps/SootopolisCity/scripts.pory"
 	.string "When that third POKéMON flew down,\n"
 	.string "I feared the worst.$"
 
 SootopolisCity_Text_NightSkyFavoriteScenery::
-# 1002 "data/maps/SootopolisCity/scripts.pory"
+# 1001 "data/maps/SootopolisCity/scripts.pory"
 	.string "A circle of a night sky framed by\n"
 	.string "the crater of a volcano…\p"
 	.string "And in that ring, stars flicker and\n"
@@ -2491,7 +2489,7 @@ SootopolisCity_Text_NightSkyFavoriteScenery::
 	.string "It's my favorite scenery.$"
 
 SootopolisCity_Text_WeatherWentWild::
-# 1011 "data/maps/SootopolisCity/scripts.pory"
+# 1010 "data/maps/SootopolisCity/scripts.pory"
 	.string "The weather was clear this morning,\n"
 	.string "but…\p"
 	.string "All of a sudden, dark clouds brewed up,\n"
@@ -2503,14 +2501,14 @@ SootopolisCity_Text_WeatherWentWild::
 	.string "POKéMON?$"
 
 SootopolisCity_Text_YouBroughtFlyingMon::
-# 1026 "data/maps/SootopolisCity/scripts.pory"
+# 1025 "data/maps/SootopolisCity/scripts.pory"
 	.string "Oh?\p"
 	.string "It was you who brought that flying\n"
 	.string "POKéMON here?\p"
 	.string "Well, aren't you amazing!$"
 
 SootopolisCity_Text_GroudonPleaseStop::
-# 1035 "data/maps/SootopolisCity/scripts.pory"
+# 1034 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_MAXIE}G… GROUDON…\n"
 	.string "Please! Stop what you're doing!\p"
 	.string "I know the extent of your power now!\p"
@@ -2518,7 +2516,7 @@ SootopolisCity_Text_GroudonPleaseStop::
 	.string "SOOTOPOLIS, will be utterly ruined!$"
 
 SootopolisCity_Text_AfterAllOurScheming::
-# 1045 "data/maps/SootopolisCity/scripts.pory"
+# 1044 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_MAXIE}So the super-ancient POKéMON\n"
 	.string "weren't only GROUDON and KYOGRE…\p"
 	.string "After all our fruitless scheming and\n"
@@ -2529,7 +2527,7 @@ SootopolisCity_Text_AfterAllOurScheming::
 	.string "Fuhahaha…$"
 
 SootopolisCity_Text_KyogreCalmDown::
-# 1058 "data/maps/SootopolisCity/scripts.pory"
+# 1057 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_ARCHIE}KYOGRE! What's wrong?!\n"
 	.string "Look over here! It's the RED ORB!\l"
 	.string "Calm down! KYOGRE!\p"
@@ -2539,7 +2537,7 @@ SootopolisCity_Text_KyogreCalmDown::
 	.string "It's not responding at all!$"
 
 SootopolisCity_Text_TryingMeaninglessToPokemon::
-# 1070 "data/maps/SootopolisCity/scripts.pory"
+# 1069 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_ARCHIE}KYOGRE and GROUDON both\n"
 	.string "flew off to who knows where.\p"
 	.string "The weather in HOENN has returned\n"
@@ -2551,7 +2549,7 @@ SootopolisCity_Text_TryingMeaninglessToPokemon::
 	.string "to POKéMON…$"
 
 SootopolisCity_Text_InvolvedWithCrisisComeWithMe::
-# 1085 "data/maps/SootopolisCity/scripts.pory"
+# 1084 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}Those POKéMON fighting…\n"
 	.string "GROUDON… And KYOGRE…\p"
 	.string "The two super-ancient POKéMON\n"
@@ -2567,7 +2565,7 @@ SootopolisCity_Text_InvolvedWithCrisisComeWithMe::
 	.string "Come with me, please.$"
 
 SootopolisCity_Text_DoesThisMakeYourFearPokemon::
-# 1107 "data/maps/SootopolisCity/scripts.pory"
+# 1106 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}Listen, {PLAYER}{KUN}.\p"
 	.string "Does seeing GROUDON and KYOGRE make\n"
 	.string "you think POKéMON are to be feared?\p"
@@ -2577,7 +2575,7 @@ SootopolisCity_Text_DoesThisMakeYourFearPokemon::
 	.string "You already know.$"
 
 SootopolisCity_Text_HereWereAreHelpWallace::
-# 1120 "data/maps/SootopolisCity/scripts.pory"
+# 1119 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}Okay, here we are!\p"
 	.string "Inside here you'll find someone named\n"
 	.string "WALLACE.\p"
@@ -2585,31 +2583,31 @@ SootopolisCity_Text_HereWereAreHelpWallace::
 	.string "help him…$"
 
 SootopolisCity_Text_KnowWhatsNeededToHelpHim::
-# 1130 "data/maps/SootopolisCity/scripts.pory"
+# 1129 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}I think you have what's\n"
 	.string "needed to help him…$"
 
 SootopolisCity_Text_NeverBeenToSkyPillar::
-# 1135 "data/maps/SootopolisCity/scripts.pory"
+# 1134 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}The SKY PILLAR…\p"
 	.string "I've never been there.\n"
 	.string "I wonder where it could be?$"
 
 SootopolisCity_Text_SoThatsRayquaza::
-# 1142 "data/maps/SootopolisCity/scripts.pory"
+# 1141 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}So that's RAYQUAZA…\p"
 	.string "It's incredible how the two rampaging\n"
 	.string "POKéMON would flee from it in fear…$"
 
 SootopolisCity_Text_MaxieArchieLeft::
-# 1149 "data/maps/SootopolisCity/scripts.pory"
+# 1148 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_STEVEN}It looks like both MAXIE and\n"
 	.string "ARCHIE have gone away somewhere.\p"
 	.string "Perhaps they've gone to MT. PYRE to\n"
 	.string "return those ORBS…$"
 
 SootopolisCity_Text_HaventYouScaledSkyPillar::
-# 1157 "data/maps/SootopolisCity/scripts.pory"
+# 1156 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_WALLACE}Oh?\n"
 	.string "{PLAYER}{KUN}?\p"
 	.string "Haven't you scaled the SKY PILLAR\n"
@@ -2618,7 +2616,7 @@ SootopolisCity_Text_HaventYouScaledSkyPillar::
 	.string "the top of the SKY PILLAR…$"
 
 SootopolisCity_Text_AquaMagmaDidntMeanHarm::
-# 1168 "data/maps/SootopolisCity/scripts.pory"
+# 1167 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_WALLACE}{PLAYER}{KUN}…\p"
 	.string "The leaders of TEAM MAGMA and AQUA,\n"
 	.string "I don't think they meant harm.\p"
@@ -2626,7 +2624,7 @@ SootopolisCity_Text_AquaMagmaDidntMeanHarm::
 	.string "have to say for themselves.$"
 
 SootopolisCity_Text_ThankYouForHelpAcceptThis::
-# 1178 "data/maps/SootopolisCity/scripts.pory"
+# 1177 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_WALLACE}{PLAYER}{KUN}…\n"
 	.string "My eyes didn't deceive me.\p"
 	.string "Thanks to your help, SOOTOPOLIS…\n"
@@ -2636,7 +2634,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis::
 	.string "Please accept it.$"
 
 SootopolisCity_Text_ExplainWaterfallGoToGym::
-# 1191 "data/maps/SootopolisCity/scripts.pory"
+# 1190 "data/maps/SootopolisCity/scripts.pory"
 	.string "That HIDDEN MACHINE contains\n"
 	.string "WATERFALL.\p"
 	.string "If you have the RAIN BADGE, a POKéMON\n"
@@ -2650,7 +2648,7 @@ SootopolisCity_Text_ExplainWaterfallGoToGym::
 	.string "that door.$"
 
 SootopolisCity_Text_DazzledByMentor::
-# 1209 "data/maps/SootopolisCity/scripts.pory"
+# 1208 "data/maps/SootopolisCity/scripts.pory"
 	.string "{SPEAKER NAME_WALLACE}I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"

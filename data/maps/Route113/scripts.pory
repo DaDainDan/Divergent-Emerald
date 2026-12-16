@@ -6,7 +6,7 @@ mapscripts Route113_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         clearflag(FLAG_FORCE_MIRAGE_TOWER_VISIBLE)
 		getplayerxy(VAR_TEMP_0, VAR_TEMP_1)
-		if (var(VAR_TEMP_0) >= 19 || var(VAR_TEMP_0) <= 84) {
+		if (var(VAR_TEMP_0) >= 19 && var(VAR_TEMP_0) <= 84) {
 			setweather(WEATHER_VOLCANIC_ASH)
 		}
 		end

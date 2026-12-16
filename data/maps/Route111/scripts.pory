@@ -31,7 +31,7 @@ mapscripts Route111_MapScripts {
 			setweather(WEATHER_SANDSTORM)
 			setvar(VAR_ROUTE111_WILD_SET, 1)
 		}
-		if (var(VAR_TEMP_1) < 34) {
+		elif (var(VAR_TEMP_1) < 34) {
 			setvar(VAR_ROUTE111_WILD_SET, 2)
 		} else {
 			setvar(VAR_ROUTE111_WILD_SET, 0)

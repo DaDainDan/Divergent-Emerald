@@ -447,16 +447,15 @@ script SootopolisCity_EventScript_Boy1 {
     if (var(VAR_SOOTOPOLIS_CITY_STATE) == 6) {
         msgbox(SootopolisCity_Text_WhatIsThatGreenPokemon, MSGBOX_DEFAULT)
     }
-    if (flag(FLAG_SYS_GAME_CLEAR)) {
+    elif (flag(FLAG_SYS_GAME_CLEAR)) {
         msgbox(SootopolisCity_Text_WhereDidLegendariesGo, MSGBOX_DEFAULT)
     }
-    if (var(VAR_SOOTOPOLIS_CITY_STATE) >= 7 || var(VAR_SOOTOPOLIS_CITY_STATE) <= 2) {
+    elif (var(VAR_SOOTOPOLIS_CITY_STATE) >= 7 || var(VAR_SOOTOPOLIS_CITY_STATE) <= 2) {
         msgbox(SootopolisCity_Text_PhysicallyFitLivingHere, MSGBOX_DEFAULT)
+    } else {
+        msgbox(SootopolisCity_Text_GiantPokemonSuddenlyAppeared, MSGBOX_DEFAULT)
+        goto(Common_EventScript_FaceOriginalDirection)
     }
-	else {
-		msgbox(SootopolisCity_Text_GiantPokemonSuddenlyAppeared, MSGBOX_DEFAULT)
-    	goto(Common_EventScript_FaceOriginalDirection)
-	}
     release_end
 }
 

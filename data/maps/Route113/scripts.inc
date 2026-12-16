@@ -17,16 +17,19 @@ Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION:
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 # 9 "data/maps/Route113/scripts.pory"
 	compare VAR_TEMP_0, 19
-	goto_if_ge Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 9 "data/maps/Route113/scripts.pory"
-	compare VAR_TEMP_0, 84
-	goto_if_le Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+	goto_if_ge Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
 Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 	end
 
 Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
 # 10 "data/maps/Route113/scripts.pory"
 	setweather WEATHER_VOLCANIC_ASH
+	goto Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+
+Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
+# 9 "data/maps/Route113/scripts.pory"
+	compare VAR_TEMP_0, 84
+	goto_if_le Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 	goto Route113_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
 
