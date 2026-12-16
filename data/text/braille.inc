@@ -1,308 +1,302 @@
-@ NOTE: The brailleformat macro in this file is leftover from RS.
-@       The numbers are simply skipped over. If you'd like to omit
-@       this macro you must also stop it from skipping over this
-@       section by editing ScrCmd_braillemessage.
 Underwater_SealedChamber_Braille_GoUpHere:
-	brailleformat 4, 6, 26, 13, 7, 9
+# 1 "data/text/braille.pory"
 	.braille "GO UP HERE.$"
 
 SealedChamber_OuterRoom_Braille_ABC:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 5 "data/text/braille.pory"
 	.braille "ABC$"
 
 SealedChamber_OuterRoom_Braille_GHI:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 9 "data/text/braille.pory"
 	.braille "GHI$"
 
 SealedChamber_OuterRoom_Braille_MNO:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 13 "data/text/braille.pory"
 	.braille "MNO$"
 
 SealedChamber_OuterRoom_Braille_TUV:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 17 "data/text/braille.pory"
 	.braille "TUV$"
 
 SealedChamber_OuterRoom_Braille_DEF:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 21 "data/text/braille.pory"
 	.braille "DEF$"
 
 SealedChamber_OuterRoom_Braille_JKL:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 25 "data/text/braille.pory"
 	.braille "JKL$"
 
 SealedChamber_OuterRoom_Braille_PQRS:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 29 "data/text/braille.pory"
 	.braille "PQRS$"
 
 SealedChamber_OuterRoom_Braille_Period:
-	brailleformat 9, 6, 19, 13, 12, 9
+# 33 "data/text/braille.pory"
 	.braille ".$"
 
 SealedChamber_OuterRoom_Braille_WXYZ:
-	brailleformat 7, 6, 21, 13, 10, 9
+# 37 "data/text/braille.pory"
 	.braille "WXYZ$"
 
 SealedChamber_OuterRoom_Braille_Comma:
-	brailleformat 9, 6, 19, 13, 12, 9
+# 41 "data/text/braille.pory"
 	.braille ",$"
 
 SealedChamber_OuterRoom_Braille_DigHere:
-	brailleformat 7, 4, 23, 15, 10, 7
+# 45 "data/text/braille.pory"
 	.braille "DIG HERE.$"
 
 SealedChamber_InnerRoom_Braille_FirstWailordLastRelicanth:
-	brailleformat 0, 0, 29, 19, 3, 3
+# 49 "data/text/braille.pory"
 	.braille "FIRST COMES\n"
 	.braille "WAILORD.\n"
 	.braille "LAST COMES\n"
 	.braille "RELICANTH.$"
 
 SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived:
-	brailleformat 2, 0, 26, 19, 5, 3
+# 56 "data/text/braille.pory"
 	.braille "IN THIS\n"
 	.braille "CAVE WE\n"
 	.braille "HAVE\n"
 	.braille "LIVED.$"
 
 SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon:
-	brailleformat 7, 2, 23, 17, 10, 5
+# 63 "data/text/braille.pory"
 	.braille "WE OWE ALL\n"
 	.braille "TO THE\n"
 	.braille "POKEMON.$"
 
 SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 69 "data/text/braille.pory"
 	.braille "BUT, WE\n"
 	.braille "SEALED THE\n"
 	.braille "POKEMON\n"
 	.braille "AWAY.$"
 
 SealedChamber_InnerRoom_Braille_WeFearedIt:
-	brailleformat 5, 6, 25, 13, 8, 9
+# 76 "data/text/braille.pory"
 	.braille "WE FEARED IT.$"
 
 SealedChamber_InnerRoom_Braille_ThoseWithCourageHope:
-	brailleformat 6, 0, 24, 19, 9, 3
+# 80 "data/text/braille.pory"
 	.braille "THOSE WITH\n"
 	.braille "COURAGE,\n"
 	.braille "THOSE WITH\n"
 	.braille "HOPE.$"
 
 SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits:
-	brailleformat 3, 2, 27, 17, 6, 5
+# 87 "data/text/braille.pory"
 	.braille "OPEN A DOOR.\n"
 	.braille "AN ETERNAL\n"
 	.braille "POKEMON\n"
 	.braille "WAITS.$"
 
 DesertRuins_Braille_UseRockSmash:
-	brailleformat 1, 0, 27, 19, 4, 3
+# 94 "data/text/braille.pory"
 	.braille "LEFT, LEFT,\n"
 	.braille "DOWN, DOWN.\n"
 	.braille "THEN, USE\n"
 	.braille "ROCK SMASH.$"
 
 IslandCave_Braille_RunLapAroundWall:
-	brailleformat 5, 0, 25, 19, 8, 3
+# 101 "data/text/braille.pory"
 	.braille "STAY CLOSE\n"
 	.braille "TO THE WALL.\n"
 	.braille "RUN AROUND\n"
 	.braille "ONE LAP.$"
 
 AncientTomb_Braille_ShineInTheMiddle:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 108 "data/text/braille.pory"
 	.braille "THOSE WHO\n"
 	.braille "INHERIT OUR\n"
 	.braille "WILL, SHINE\n"
 	.braille "IN THE MIDDLE.$"
 
 ScorchedSlab_B1F_Braille_PowerOfThree:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 115 "data/text/braille.pory"
 	.braille "THREE SLABS,\n"
 	.braille "THREE SOULS,\n"
 	.braille "ONE GOD.$"
 
 ScorchedSlab_B1F_Braille_GodAndCreator:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 121 "data/text/braille.pory"
 	.braille "ONE CREATOR,\n"
 	.braille "ONE BUILDER,\n"
 	.braille "ONE WORLD.$"
 
 ScorchedSlab_B1F_Braille_PaveTheWay:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 127 "data/text/braille.pory"
 	.braille "ONLY THOSE\n"
 	.braille "WITH POWER\n"
 	.braille "CAN PAVE THE\n"
 	.braille "WAY FORWARD.$"
 
 ScorchedSlab_B1F_Braille_RevealSecrets:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 134 "data/text/braille.pory"
 	.braille "NO SECRET\n"
 	.braille "CAN EVER BE\n"
 	.braille "REVEALED IN\n"
 	.braille "DARKNESS.$"
 
 ScorchedSlab_B1F_Braille_CrushTheDebris:
-	brailleformat 3, 0, 25, 19, 6, 3
+# 141 "data/text/braille.pory"
 	.braille "OBSTRUCTION\n"
 	.braille "MUST BE MET\n"
 	.braille "WITH UTTER\n"
 	.braille "DESTRUCTION.$"
 
-@ FRLG
 Braille_Text_Up::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 149 "data/text/braille.pory"
 	.braille "UP$"
 
 Braille_Text_Down::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 153 "data/text/braille.pory"
 	.braille "DOWN$"
 
 Braille_Text_Right::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 157 "data/text/braille.pory"
 	.braille "RIGHT$"
 
 Braille_Text_Left::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 161 "data/text/braille.pory"
 	.braille "LEFT$"
 
 Braille_Text_Cut::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 165 "data/text/braille.pory"
 	.braille "CUT$"
 
 Braille_Text_ABC::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 169 "data/text/braille.pory"
 	.braille "ABC$"
 
 Braille_Text_GHI::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 173 "data/text/braille.pory"
 	.braille "GHI$"
 
 Braille_Text_MNO::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 177 "data/text/braille.pory"
 	.braille "MNO$"
 
 Braille_Text_TUV::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 181 "data/text/braille.pory"
 	.braille "TUV$"
 
 Braille_Text_DEF::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 185 "data/text/braille.pory"
 	.braille "DEF$"
 
 Braille_Text_JKL::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 189 "data/text/braille.pory"
 	.braille "JKL$"
 
 Braille_Text_PQRS::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 193 "data/text/braille.pory"
 	.braille "PQRS$"
 
 Braille_Text_WXYZ::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 197 "data/text/braille.pory"
 	.braille "WXYZ$"
 
 Braille_Text_Period::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 201 "data/text/braille.pory"
 	.braille ".$"
 
 Braille_Text_Comma::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 205 "data/text/braille.pory"
 	.braille ",$"
 
 Braille_Text_Everything::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 209 "data/text/braille.pory"
 	.braille "EVERYTHING$"
 
 Braille_Text_HasMeaning1::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 213 "data/text/braille.pory"
 	.braille "HAS MEANING$"
 
 Braille_Text_Existence::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 217 "data/text/braille.pory"
 	.braille "EXISTENCE$"
 
 Braille_Text_HasMeaning2::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 221 "data/text/braille.pory"
 	.braille "HAS MEANING$"
 
 Braille_Text_BeingAlive::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 225 "data/text/braille.pory"
 	.braille "BEING ALIVE$"
 
 Braille_Text_HasMeaning3::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 229 "data/text/braille.pory"
 	.braille "HAS MEANING$"
 
 Braille_Text_HaveDreams::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 233 "data/text/braille.pory"
 	.braille "HAVE DREAMS$"
 
 Braille_Text_UsePower::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 237 "data/text/braille.pory"
 	.braille "USE POWER.$"
 
 Braille_Text_LetTheTwo::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 241 "data/text/braille.pory"
 	.braille "LET THE TWO$"
 
 Braille_Text_Glittering::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 245 "data/text/braille.pory"
 	.braille "GLITTERING$"
 
 Braille_Text_Stones::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 249 "data/text/braille.pory"
 	.braille "STONES$"
 
 Braille_Text_OneInRed::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 253 "data/text/braille.pory"
 	.braille "ONE IN RED$"
 
 Braille_Text_OneInBlue::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 257 "data/text/braille.pory"
 	.braille "ONE IN BLUE$"
 
 Braille_Text_ConnectThe::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 261 "data/text/braille.pory"
 	.braille "CONNECT THE$"
 
 Braille_Text_Past::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 265 "data/text/braille.pory"
 	.braille "PAST.$"
 
 Braille_Text_TwoFriends::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 269 "data/text/braille.pory"
 	.braille "TWO FRIENDS$"
 
 Braille_Text_Sharing::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 273 "data/text/braille.pory"
 	.braille "SHARING$"
 
 Braille_Text_PowerOpen::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 277 "data/text/braille.pory"
 	.braille "POWER OPEN$"
 
 Braille_Text_AWindowTo::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 281 "data/text/braille.pory"
 	.braille "A WINDOW TO$"
 
 Braille_Text_ANewWorld::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 285 "data/text/braille.pory"
 	.braille "A NEW WORLD$"
 
 Braille_Text_ThatGlows::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 289 "data/text/braille.pory"
 	.braille "THAT GLOWS.$"
 
 Braille_Text_TheNext::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 293 "data/text/braille.pory"
 	.braille "THE NEXT$"
 
 Braille_Text_WorldWaits::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 297 "data/text/braille.pory"
 	.braille "WORLD WAITS$"
 
 Braille_Text_ForYou::
-	brailleformat 3, 0, 25, 19, 6, 3
+# 301 "data/text/braille.pory"
 	.braille "FOR YOU.$"
-

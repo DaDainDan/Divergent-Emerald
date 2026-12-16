@@ -1,0 +1,303 @@
+text(local) Underwater_SealedChamber_Braille_GoUpHere {
+	braille"GO UP HERE."
+}
+
+text(local) SealedChamber_OuterRoom_Braille_ABC {
+	braille"ABC"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_GHI {
+	braille"GHI"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_MNO {
+	braille"MNO"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_TUV {
+	braille"TUV"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_DEF {
+	braille"DEF"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_JKL {
+	braille"JKL"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_PQRS {
+	braille"PQRS"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_Period {
+	braille"."
+}
+
+text(local) SealedChamber_OuterRoom_Braille_WXYZ {
+	braille"WXYZ"
+}
+
+text(local) SealedChamber_OuterRoom_Braille_Comma {
+	braille","
+}
+
+text(local) SealedChamber_OuterRoom_Braille_DigHere {
+	braille"DIG HERE."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_FirstWailordLastRelicanth {
+	braille"FIRST COMES\n"
+	"WAILORD.\n"
+	"LAST COMES\n"
+	"RELICANTH."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_InThisCaveWeHaveLived {
+	braille"IN THIS\n"
+	"CAVE WE\n"
+	"HAVE\n"
+	"LIVED."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_WeOweAllToThePokemon {
+	braille"WE OWE ALL\n"
+	"TO THE\n"
+	"POKEMON."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_ButWeSealedThePokemonAway {
+	braille"BUT, WE\n"
+	"SEALED THE\n"
+	"POKEMON\n"
+	"AWAY."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_WeFearedIt {
+	braille"WE FEARED IT."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_ThoseWithCourageHope {
+	braille"THOSE WITH\n"
+	"COURAGE,\n"
+	"THOSE WITH\n"
+	"HOPE."
+}
+
+text(local) SealedChamber_InnerRoom_Braille_OpenDoorEternalPokemonWaits {
+	braille"OPEN A DOOR.\n"
+	"AN ETERNAL\n"
+	"POKEMON\n"
+	"WAITS."
+}
+
+text(local) DesertRuins_Braille_UseRockSmash {
+	braille"LEFT, LEFT,\n"
+	"DOWN, DOWN.\n"
+	"THEN, USE\n"
+	"ROCK SMASH."
+}
+
+text(local) IslandCave_Braille_RunLapAroundWall {
+	braille"STAY CLOSE\n"
+	"TO THE WALL.\n"
+	"RUN AROUND\n"
+	"ONE LAP."
+}
+
+text(local) AncientTomb_Braille_ShineInTheMiddle {
+	braille"THOSE WHO\n"
+	"INHERIT OUR\n"
+	"WILL, SHINE\n"
+	"IN THE MIDDLE."
+}
+
+text(local) ScorchedSlab_B1F_Braille_PowerOfThree {
+	braille"THREE SLABS,\n"
+	"THREE SOULS,\n"
+	"ONE GOD."
+}
+
+text(local) ScorchedSlab_B1F_Braille_GodAndCreator {
+	braille"ONE CREATOR,\n"
+	"ONE BUILDER,\n"
+	"ONE WORLD."
+}
+
+text(local) ScorchedSlab_B1F_Braille_PaveTheWay {
+	braille"ONLY THOSE\n"
+	"WITH POWER\n"
+	"CAN PAVE THE\n"
+	"WAY FORWARD."
+}
+
+text(local) ScorchedSlab_B1F_Braille_RevealSecrets {
+	braille"NO SECRET\n"
+	"CAN EVER BE\n"
+	"REVEALED IN\n"
+	"DARKNESS."
+}
+
+text(local) ScorchedSlab_B1F_Braille_CrushTheDebris {
+	braille"OBSTRUCTION\n"
+	"MUST BE MET\n"
+	"WITH UTTER\n"
+	"DESTRUCTION."
+}
+
+// FRLG
+text Braille_Text_Up {
+	braille"UP"
+}
+
+text Braille_Text_Down {
+	braille"DOWN"
+}
+
+text Braille_Text_Right {
+	braille"RIGHT"
+}
+
+text Braille_Text_Left {
+	braille"LEFT"
+}
+
+text Braille_Text_Cut {
+	braille"CUT"
+}
+
+text Braille_Text_ABC {
+	braille"ABC"
+}
+
+text Braille_Text_GHI {
+	braille"GHI"
+}
+
+text Braille_Text_MNO {
+	braille"MNO"
+}
+
+text Braille_Text_TUV {
+	braille"TUV"
+}
+
+text Braille_Text_DEF {
+	braille"DEF"
+}
+
+text Braille_Text_JKL {
+	braille"JKL"
+}
+
+text Braille_Text_PQRS {
+	braille"PQRS"
+}
+
+text Braille_Text_WXYZ {
+	braille"WXYZ"
+}
+
+text Braille_Text_Period {
+	braille"."
+}
+
+text Braille_Text_Comma {
+	braille","
+}
+
+text Braille_Text_Everything {
+	braille"EVERYTHING"
+}
+
+text Braille_Text_HasMeaning1 {
+	braille"HAS MEANING"
+}
+
+text Braille_Text_Existence {
+	braille"EXISTENCE"
+}
+
+text Braille_Text_HasMeaning2 {
+	braille"HAS MEANING"
+}
+
+text Braille_Text_BeingAlive {
+	braille"BEING ALIVE"
+}
+
+text Braille_Text_HasMeaning3 {
+	braille"HAS MEANING"
+}
+
+text Braille_Text_HaveDreams {
+	braille"HAVE DREAMS"
+}
+
+text Braille_Text_UsePower {
+	braille"USE POWER."
+}
+
+text Braille_Text_LetTheTwo {
+	braille"LET THE TWO"
+}
+
+text Braille_Text_Glittering {
+	braille"GLITTERING"
+}
+
+text Braille_Text_Stones {
+	braille"STONES"
+}
+
+text Braille_Text_OneInRed {
+	braille"ONE IN RED"
+}
+
+text Braille_Text_OneInBlue {
+	braille"ONE IN BLUE"
+}
+
+text Braille_Text_ConnectThe {
+	braille"CONNECT THE"
+}
+
+text Braille_Text_Past {
+	braille"PAST."
+}
+
+text Braille_Text_TwoFriends {
+	braille"TWO FRIENDS"
+}
+
+text Braille_Text_Sharing {
+	braille"SHARING"
+}
+
+text Braille_Text_PowerOpen {
+	braille"POWER OPEN"
+}
+
+text Braille_Text_AWindowTo {
+	braille"A WINDOW TO"
+}
+
+text Braille_Text_ANewWorld {
+	braille"A NEW WORLD"
+}
+
+text Braille_Text_ThatGlows {
+	braille"THAT GLOWS."
+}
+
+text Braille_Text_TheNext {
+	braille"THE NEXT"
+}
+
+text Braille_Text_WorldWaits {
+	braille"WORLD WAITS"
+}
+
+text Braille_Text_ForYou {
+	braille"FOR YOU."
+}
