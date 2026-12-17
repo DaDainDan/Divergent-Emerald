@@ -412,8 +412,8 @@ struct SpeciesInfo /*0xC4*/
     enum Type types[2];
     u8 catchRate;
     u8 forceTeraType;
-    u16 expYield:12; // Unused: EXP yields are computed by GetSpeciesExpYield
-    u16 expYieldModifier:4; // In eighths, see EXP_MODIFIER and GetSpeciesExpYield
+    u16 expYield:12; // Unused, kept so upstream species data compiles. EXP yields are computed by GetSpeciesExpYield (see tools/misc/exp_yields.py)
+    u16 expYieldModifier:4; // Multiplier scaled in eighths, see EXP_MODIFIER
     u16 evYield_HP:2;
     u16 evYield_Attack:2;
     u16 evYield_Defense:2;

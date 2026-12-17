@@ -14,7 +14,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GRASS, TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 77,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -84,7 +83,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_GRASS, TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 142 : 141,
         .evYield_Defense = 1,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -153,13 +151,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 252, //263
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 236,
-    #else
-        .expYield = 208,
-    #endif
         .evYield_SpAttack = 1,
         .evYield_SpDefense = 2,
         .genderRatio = PERCENT_FEMALE(50),
@@ -243,7 +234,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 115,
         .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
         .catchRate = 45,
-        .expYield = 263,
         .evYield_Defense = 1,
         .evYield_SpDefense = 2,
         .genderRatio = PERCENT_FEMALE(12.5),
@@ -305,7 +295,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 38,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 79, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 62 : 65,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -376,7 +365,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 58,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 131,
         .evYield_Speed = 1,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -449,13 +437,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 78,
         .types = MON_TYPES(TYPE_FIRE, TYPE_NORMAL),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 247, //267
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 240,
-    #else
-        .expYield = 209,
-    #endif
         .evYield_SpAttack = 2,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -527,7 +508,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 78,
         .types = MON_TYPES(TYPE_FIRE, TYPE_GHOST),
         .catchRate = 45,
-        .expYield = 267,
         .evYield_SpAttack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -597,7 +577,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 43,
         .types = MON_TYPES(TYPE_WATER, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = 75, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 63 : 66,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -670,7 +649,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_WATER, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = 112, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 142 : 143,
         .evYield_Attack = 1,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -740,13 +718,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 78,
         .types = MON_TYPES(TYPE_WATER, TYPE_DRAGON),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 220,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 239,
-    #else
-        .expYield = 210,
-    #endif
         .evYield_Attack = 2,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -820,7 +791,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 93,
         .types = MON_TYPES(TYPE_WATER, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = 265,
         .evYield_Attack = 2,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(12.5),
@@ -882,7 +852,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 43,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
-        .expYield = 79, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 43 : 57,
         .evYield_HP = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -953,7 +922,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 83,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 90,
-        .expYield = 169, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 145 : 116,
         .evYield_Speed = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -1022,7 +990,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 66,
         .types = MON_TYPES(TYPE_GHOST, TYPE_FLYING),
         .catchRate = 255,
-        .expYield = 98, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 52 : 58,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -1103,13 +1070,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GHOST, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 90,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 240,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 155,
-    #else
-        .expYield = 162,
-    #endif
         .evYield_Attack = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1180,7 +1140,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG),
         .airborne = TRUE,
         .catchRate = 255,
-        .expYield = 102, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 53 : 54,
         .evYield_HP = 1,
         .itemRare = ITEM_LUCKY_SEED,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1266,7 +1225,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_FIGHTING),
         .airborne = TRUE,
         .catchRate = 90,
-        .expYield = 236, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 137 : 134,
         .evYield_SpDefense = 1,
         .evYield_Speed = 1,
         .itemCommon = ITEM_LUCKY_SEED,
@@ -1354,7 +1312,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 57,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 255,
-        .expYield = 65, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 50 : 54,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 15,
@@ -1429,13 +1386,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 92,
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .catchRate = 90,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 198,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 137,
-    #else
-        .expYield = 134,
-    #endif
         .evYield_Attack = 1,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1507,7 +1457,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_OCEAN, TYPE_ELECTRIC),
         .catchRate = 190,
-        .expYield = 74, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 66 : 90,
         .evYield_SpDefense = 1,
         .itemRare = ITEM_DEEP_SEA_SCALE,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1580,7 +1529,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 93,
         .types = MON_TYPES(TYPE_OCEAN, TYPE_ELECTRIC),
         .catchRate = 75,
-        .expYield = 168, //(P_UPDATED_EXP_YIELDS >= GEN_5) ? 161 : 156,
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
         .itemRare = ITEM_DEEP_SEA_SCALE,
@@ -1656,7 +1604,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 72,
         .types = MON_TYPES(TOGEPI_FAMILY_TYPE1),
         .catchRate = 190,
-        .expYield = 66, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 49 : 74,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 10,
@@ -1728,7 +1675,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TOGEPI_FAMILY_TYPE1, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 75,
-        .expYield = 96, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 142 : 114,
         .evYield_SpDefense = 1,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1803,13 +1749,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TOGEPI_FAMILY_TYPE1, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 30,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 273,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 245,
-    #else
-        .expYield = 220,
-    #endif
         .evYield_SpDefense = 2,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -1887,7 +1826,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FLYING),
         .catchRate = 190,
-        .expYield = 60, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 64 : 73,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -1961,7 +1899,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FLYING),
         .catchRate = 75,
-        .expYield = 212, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 165 : 171,
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2047,7 +1984,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 63,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FAIRY),
         .catchRate = 235,
-        .expYield = 79, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 56 : 59,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2122,7 +2058,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 83,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FAIRY),
         .catchRate = 120,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 129 : 117,
         .evYield_SpAttack = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2194,15 +2129,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 98,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_FAIRY),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 203,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 230,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 225,
-    #else
-        .expYield = 194,
-    #endif
         .evYield_SpAttack = 2,
         .evYield_SpDefense = 2,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2275,7 +2201,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 305 : 275,
         .evYield_SpAttack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2356,7 +2281,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_NORMAL),
     #endif
         .catchRate = 150,
-        .expYield = 45, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 38 : 33,
         .evYield_SpDefense = 1,
         .itemRare = ITEM_KELPSY_BERRY,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2436,7 +2360,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_WATER),
     #endif
         .catchRate = 190,
-        .expYield = 70, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 88 : 58,
         .evYield_SpDefense = 2,
         .itemRare = ITEM_KELPSY_BERRY,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2511,15 +2434,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_WATER),
     #endif
         .catchRate = 75,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 173,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_6
-        .expYield = 189,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 185,
-    #else
-        .expYield = 153,
-    #endif
         .evYield_SpDefense = 3,
         .itemCommon = ITEM_KELPSY_BERRY,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2594,7 +2508,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_ROCK, TYPE_GRASS),
         .catchRate = 255,
-        .expYield = 52, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 58 : 68,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2667,7 +2580,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 68,
         .types = MON_TYPES(TYPE_ROCK, TYPE_GRASS),
         .catchRate = 65,
-        .expYield = 169, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 144 : 135,
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2755,7 +2667,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
         .airborne = TRUE,
         .catchRate = 255,
-        .expYield = 78, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 50 : 74,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2832,7 +2743,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
         .airborne = TRUE,
         .catchRate = 120,
-        .expYield = 127, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 119 : 136,
         .evYield_Speed = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2913,15 +2823,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GRASS, TYPE_FAIRY),
         .airborne = TRUE,
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 160,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_6
-        .expYield = 207,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 203,
-    #else
-        .expYield = 176,
-    #endif
         .evYield_Speed = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -2999,7 +2900,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 72 : 94,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3083,7 +2983,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 66,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 169 : 186,
         .evYield_Speed = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3166,7 +3065,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 48,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 235,
-        .expYield = 41, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 36 : 52,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3243,7 +3141,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 83,
         .types = MON_TYPES(TYPE_GRASS),
         .catchRate = 120,
-        .expYield = 132, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 149 : 146,
         .evYield_SpAttack = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3319,7 +3216,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG),
         .airborne = TRUE,
         .catchRate = 75,
-        .expYield = 104, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 78 : 147,
         .evYield_Speed = (P_UPDATED_EVS >= GEN_4) ? 1 : 2,
         .itemRare = ITEM_WIDE_LENS,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3414,7 +3310,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_DRAGON),
         .airborne = TRUE,
         .catchRate = 30,
-        .expYield = 270, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 180 : 198,
         .evYield_Speed = 3,
         .itemRare = ITEM_WIDE_LENS,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3510,7 +3405,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 46,
         .types = MON_TYPES(TYPE_WATER, TYPE_MUD),
         .catchRate = 255,
-        .expYield = 65, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 42 : 52,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3595,7 +3489,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 71,
         .types = MON_TYPES(TYPE_WATER, TYPE_MUD),
         .catchRate = 90,
-        .expYield = 178, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 151 : 137,
         .evYield_HP = 1,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3679,7 +3572,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 25,
         .types = MON_TYPES(TYPE_POISON, TYPE_GROUND),
         .catchRate = 255,
-        .expYield = 65, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 42 : 52,
         .evYield_HP = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3748,7 +3640,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_POISON, TYPE_GROUND),
         .catchRate = 90,
-        .expYield = 178,
         .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3819,7 +3710,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 30,
-        .expYield = 73, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 81 : 107,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -3911,7 +3801,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_DARK, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 30,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 187,
         .evYield_Attack = 1,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -3985,7 +3874,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GHOST, TYPE_FAIRY),
         .airborne = TRUE,
         .catchRate = 45,
-        .expYield = 102, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 87 : 147,
         .evYield_SpAttack = (P_UPDATED_EVS >= GEN_4) ? 0 : 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -4068,7 +3956,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_GHOST, TYPE_FAIRY),
         .airborne = TRUE,
         .catchRate = 45,
-        .expYield = 168, //(P_UPDATED_EXP_YIELDS >= GEN_5) ? 173 : 187,
         .evYield_SpDefense = 2,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -4149,8 +4036,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_PSYCHIC),                                                               \
         .airborne = TRUE,                                                                               \
         .catchRate = 225,                                                                               \
-        .expYield = 280,                                                                                \
-        .expYieldModifier = EXP_MODIFIER(1),                                                            \
+        .expYieldModifier = EXP_MODIFIER(2.0),                                                          \
         .evYield_Attack = 1,                                                                            \
         .evYield_SpAttack = 1,                                                                          \
         .genderRatio = MON_GENDERLESS,                                                                  \
@@ -4248,7 +4134,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 58,
         .types = MON_TYPES(TYPE_FAIRY, TYPE_PSYCHIC),
         .catchRate = 125,
-        .expYield = 75, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 52 : 44,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4322,7 +4207,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 88,
         .types = MON_TYPES(TYPE_FAIRY, TYPE_PSYCHIC),
         .catchRate = 45,
-        .expYield = 173, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 142 : 177,
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4412,7 +4296,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 87,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_PSYCHIC),
         .catchRate = 60,
-        .expYield = 203, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 159 : 149,
         .evYield_Attack = 1,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -4499,7 +4382,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 97,
         .types = MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
         .catchRate = 45,
-        .expYield = 248,
         .evYield_HP = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4566,7 +4448,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
         .catchRate = 190,
-        .expYield = 76, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 58 : 60,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4642,7 +4523,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
         .airborne = TRUE,
         .catchRate = 75,
-        .expYield = 214, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 163 : 118,
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4713,13 +4593,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 93,
         .types = MON_TYPES(TYPE_DRAGON, TYPE_BUG),
         .catchRate = 190,
-    #if P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 169,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_4
-        .expYield = 125,
-    #else
-        .expYield = 75,
-    #endif
         .evYield_SpDefense = 1,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -4796,7 +4669,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 182,
         .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4861,7 +4733,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 182,
         .evYield_HP = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -4930,7 +4801,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_POISON),
         .airborne = TRUE,
         .catchRate = 60,
-        .expYield = 95, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 86 : 108,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -5018,7 +4888,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_BUG, TYPE_DARK),
         .airborne = TRUE,
         .catchRate = 30,
-        .expYield = 211, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 179 : 192,
         .evYield_Attack = 1,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5096,7 +4965,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_NORMAL),
     #endif
         .catchRate = 190,
-        .expYield = 80, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 60 : 63,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -5169,7 +5037,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_NORMAL),
     #endif
         .catchRate = 75,
-        .expYield = 176, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 158 : 178,
         .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -5242,13 +5109,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 55,
         .types = MON_TYPES(TYPE_OCEAN, TYPE_POISON),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 135,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 86,
-    #else
-        .expYield = 100,
-    #endif
         .evYield_Attack = 1,
         .itemRare = ITEM_POISON_BARB,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5326,7 +5186,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 73,
         .types = MON_TYPES(TYPE_POISON, TYPE_OCEAN),
         .catchRate = 45,
-        .expYield = 135,
         .evYield_Attack = 1,
         .itemRare = ITEM_POISON_BARB,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5399,7 +5258,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 83,
         .types = MON_TYPES(TYPE_POISON, TYPE_OCEAN),
         .catchRate = 45,
-        .expYield = 205,
         .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -5467,7 +5325,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_BUG, TYPE_ROCK),
         .catchRate = 190,
-        .expYield = 159, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 177 : 80,
         .evYield_Defense = 1,
         .evYield_SpDefense = 1,
         .itemCommon = ITEM_BERRY_JUICE,
@@ -5545,7 +5402,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_BUG, TYPE_FIGHTING),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 174 : 200,
         .evYield_Attack = 1,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5633,7 +5489,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 105,
         .types = MON_TYPES(TYPE_BUG, TYPE_FIGHTING),
         .catchRate = 45,
-        .expYield = 210,
         .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 25,
@@ -5710,7 +5565,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_DARK, TYPE_FROST),
         .catchRate = 60,
-        .expYield = 128, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 86 : 132,
         .evYield_Speed = 1,
         .itemRare = ITEM_QUICK_CLAW,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5804,7 +5658,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 90,
         .types = MON_TYPES(TYPE_DARK, TYPE_FROST),
         .catchRate = 45,
-        .expYield = 170, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 179 : 199,
         .evYield_Attack = 1,
         .evYield_Speed = 1,
         .itemRare = ITEM_QUICK_CLAW,
@@ -5890,7 +5743,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_POISON),
         .catchRate = 60,
-        .expYield = 128, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 86 : 132,
         .evYield_Speed = 1,
         .itemRare = ITEM_QUICK_CLAW,
         .genderRatio = PERCENT_FEMALE(50),
@@ -5975,7 +5827,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_FIGHTING, TYPE_POISON),
         .catchRate = 20,
-        .expYield = 170,
         .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6046,7 +5897,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 47,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 120,
-        .expYield = 76, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 66 : 124,
         .evYield_Speed = 1,
         .itemCommon = ITEM_HONEY,
         .genderRatio = PERCENT_FEMALE(50),
@@ -6121,7 +5971,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 82,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 60,
-        .expYield = 210, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 189,
         .evYield_Attack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6210,7 +6059,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 80,
         .types = MON_TYPES(TYPE_GROUND, TYPE_NORMAL),
         .catchRate = 20,
-        .expYield = 275,
         .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6274,7 +6122,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_GROUND, TYPE_NORMAL),
         .catchRate = 5,
-        .expYield = 278,
         .evYield_SpAttack = 3,
         .genderRatio = MON_MALE,
         .eggCycles = 20,
@@ -6343,7 +6190,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 45,
         .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 190,
-        .expYield = 80, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 50 : 78,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6415,13 +6261,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_FIRE, TYPE_ROCK),
         .catchRate = 75,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 199,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 144,
-    #else
-        .expYield = 154,
-    #endif
         .evYield_Defense = 1,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -6495,7 +6334,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 33,
         .types = MON_TYPES(TYPE_FROST, TYPE_TERRA),
         .catchRate = 225,
-        .expYield = 77, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 50 : 78,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6570,7 +6408,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 58,
         .types = MON_TYPES(TYPE_FROST, TYPE_TERRA),
         .catchRate = 75,
-        .expYield = 140, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 158 : 160,
         .evYield_HP = 1,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -6661,13 +6498,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 68,
         .types = MON_TYPES(TYPE_FROST, TYPE_TERRA),
         .catchRate = 50,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 226,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 239,
-    #else
-        .expYield = 207,
-    #endif
         .evYield_Attack = 2,
         .evYield_HP = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -6740,7 +6570,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #endif //P_FAMILY_SWINUB
 
 #if P_FAMILY_CORSOLA
-
     [SPECIES_CORSOLA] =
     {
         .baseHP        = 62,
@@ -6751,13 +6580,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 108,
         .types = MON_TYPES(TYPE_OCEAN, TYPE_ROCK),
         .catchRate = 60,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 163,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 133,
-    #else
-        .expYield = 113,
-    #endif
         .evYield_Defense = 1,
         .evYield_SpDefense = 1,
         .itemRare = ITEM_LUMINOUS_MOSS,
@@ -6833,7 +6655,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_GHOST),
         .catchRate = 60,
-        .expYield = 163,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6903,7 +6724,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 130,
         .types = MON_TYPES(TYPE_GHOST),
         .catchRate = 30,
-        .expYield = 179,
         .evYield_SpAttack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -6971,7 +6791,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 41,
         .types = MON_TYPES(TYPE_OCEAN),
         .catchRate = 190,
-        .expYield = 97, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 60 : 78,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -7045,7 +6864,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 88,
         .types = MON_TYPES(TYPE_OCEAN, TYPE_FLAME),
         .catchRate = 75,
-        .expYield = 209, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 168 : 164,
         .evYield_Defense = 1,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7135,7 +6953,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_FROST, TYPE_FLYING),
         .catchRate = 45,
-        .expYield = 199, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 116 : 183,
         .evYield_SpDefense = 1,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7210,7 +7027,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_OCEAN),
         .airborne = TRUE,
         .catchRate = 25,
-        .expYield = 98, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 69 : 108,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 25,
@@ -7284,13 +7100,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_OCEAN),
         .airborne = TRUE,
         .catchRate = 25,
-    #if P_UPDATED_EXP_YIELDS >= GEN_7
-        .expYield = 202,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 163,
-    #else
-        .expYield = 168,
-    #endif
         .evYield_Speed = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7366,7 +7175,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_STEEL, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 25,
-        .expYield = 239, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 163 : 168,
         .evYield_Defense = 2,
         .itemRare = ITEM_METAL_COAT,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7438,7 +7246,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 100,
         .types = MON_TYPES(TYPE_STEEL, TYPE_FLYING),
         .catchRate = 25,
-        .expYield = 163,
         .evYield_Defense = 2,
         .itemRare = ITEM_METAL_COAT,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7501,7 +7308,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 70,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLAME),
         .catchRate = 120,
-        .expYield = 101, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 66 : 114,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -7570,7 +7376,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLAME),
         .catchRate = 45,
-        .expYield = 207, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 204,
         .evYield_SpAttack = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7655,7 +7460,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 110,
         .types = MON_TYPES(TYPE_DARK, TYPE_FLAME),
         .catchRate = 45,
-        .expYield = 290,
         .evYield_SpAttack = 1,
         .evYield_Attack = 1,
         .evYield_SpDefense = 1,
@@ -7732,7 +7536,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 47,
         .types = MON_TYPES(TYPE_TERRA, TYPE_NORMAL),
         .catchRate = 120,
-        .expYield = 80, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 66 : 124,
         .evYield_Attack = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -7806,7 +7609,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 72,
         .types = MON_TYPES(TYPE_TERRA, TYPE_ROCK),
         .catchRate = 60,
-        .expYield = 206, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 189,
         .evYield_Attack = 1,
         .evYield_Defense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -7890,7 +7692,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 73,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FROST),
         .catchRate = 45,
-        .expYield = 170, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 163 : 165,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -7966,7 +7767,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 93,
         .types = MON_TYPES(TYPE_FROST, TYPE_PSYCHIC),
         .catchRate = 45,
-        .expYield = 245,
         .evYield_Attack = 1,
         .evYield_SpDefense = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -8034,7 +7834,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 75,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
-        .expYield = 162, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 88 : 106,
         .evYield_Speed = 1,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
@@ -8111,7 +7910,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 89,
         .types = MON_TYPES(TYPE_NORMAL, TYPE_FAIRY),
         .catchRate = 45,
-        .expYield = 177, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 172 : 200,
         .evYield_Defense = 2,
         .itemCommon = ITEM_BOTTLE_CAP,
         .itemRare = ITEM_MOOMOO_MILK,
@@ -8187,14 +7985,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_ELECTRIC, TYPE_NORMAL),
         .catchRate = 3,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 541,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 261,
-    #else
-        .expYield = 216,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(0.75),
+        .expYieldModifier = EXP_MODIFIER(1.75),
         .evYield_Speed = 1,
         .evYield_SpAttack = 1,
         .evYield_Attack = 1,
@@ -8272,14 +8063,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 95,
         .types = MON_TYPES(TYPE_FLAME, TYPE_NORMAL),
         .catchRate = 3,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 549,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 261,
-    #else
-        .expYield = 217,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(0.75),
+        .expYieldModifier = EXP_MODIFIER(1.75),
         .evYield_HP = 1,
         .evYield_Attack = 1,
         .evYield_SpAttack = 1,
@@ -8356,14 +8140,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 112,
         .types = MON_TYPES(TYPE_FROST, TYPE_NORMAL),
         .catchRate = 3,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 548,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 261,
-    #else
-        .expYield = 215,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(0.75),
+        .expYieldModifier = EXP_MODIFIER(1.75),
         .evYield_Speed = 1,
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
@@ -8440,8 +8217,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 47,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = 126, // (P_UPDATED_EXP_YIELDS >= GEN_5) ? 60 : 67,
-        .expYieldModifier = EXP_MODIFIER(0.5),
+        .expYieldModifier = EXP_MODIFIER(1.5),
         .evYield_Defense = 1,
         .itemRare = ITEM_GREEN_SHARD,
         .genderRatio = PERCENT_FEMALE(50),
@@ -8513,8 +8289,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 67,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DRAGON),
         .catchRate = 45,
-        .expYield = 231,
-        .expYieldModifier = EXP_MODIFIER(0.5),
+        .expYieldModifier = EXP_MODIFIER(1.5),
         .evYield_Defense = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 40,
@@ -8582,14 +8357,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 87,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DRAGON),
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 427,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 270,
-    #else
-        .expYield = 218,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(0.5),
+        .expYieldModifier = EXP_MODIFIER(1.5),
         .evYield_Defense = 2,
         .evYield_Attack = 1,
         .itemCommon = ITEM_GREEN_SHARD,
@@ -8663,7 +8431,6 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .baseSpDefense = 120,
         .types = MON_TYPES(TYPE_ROCK, TYPE_DARK),
         .catchRate = 45,
-        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 350 : 315,
         .evYield_Attack = 3,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 40,
@@ -8740,14 +8507,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_FLYING, TYPE_DRAGON),
         .airborne = TRUE,
         .catchRate = 3,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 773,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 306,
-    #else
-        .expYield = 220,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(1),
+        .expYieldModifier = EXP_MODIFIER(2.0),
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
         .evYield_HP = 1,
@@ -8834,14 +8594,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_FLAME, TYPE_FLYING),
         .airborne = TRUE,
         .catchRate = 3,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 773,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 306,
-    #else
-        .expYield = 220,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(1),
+        .expYieldModifier = EXP_MODIFIER(2.0),
         .evYield_SpDefense = 1,
         .evYield_SpAttack = 1,
         .evYield_HP = 1,
@@ -8919,14 +8672,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .types = MON_TYPES(TYPE_FAIRY, TYPE_GRASS),
         .airborne = TRUE,
         .catchRate = 45,
-    #if P_UPDATED_EXP_YIELDS >= GEN_8
-        .expYield = 589,
-    #elif P_UPDATED_EXP_YIELDS >= GEN_5
-        .expYield = 270,
-    #else
-        .expYield = 64,
-    #endif
-        .expYieldModifier = EXP_MODIFIER(1),
+        .expYieldModifier = EXP_MODIFIER(2.0),
         .evYield_HP = 3,
         .itemCommon = ITEM_LUM_BERRY,
         .itemRare = ITEM_LUM_BERRY,
